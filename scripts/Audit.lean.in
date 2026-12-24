@@ -1,0 +1,24 @@
+import Lean
+-- MODULE_IMPORTS
+
+open Lean in
+run_elab do
+  let env ← getEnv
+  let mods : List Name := [-- MODULE_NAMES
+    ]
+  let mut total := 0
+  for mod in mods do
+    let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
+    let data := env.header.moduleData[idx.toNat]!
+    for info in data.constants do
+      if info.isUnsafe || info.isAxiom then throwError "unexpected declaration {info.name}"
+      if info.isPartial then IO.println s!"runtime {mod} {info.name}"
+      for dep in ← collectAxioms info.name do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains dep do
+          throwError "unexpected assumption {dep} in {info.name}"
+    total := total + data.constants.size
+  if total == 0 then throwError "empty audit"
+  IO.println s!"Axiom audit passed for {total} declarations across {mods.length} modules"
+
+#print axioms R5WEquality.endpoint
+#print axioms R5WEquality.expand3211
