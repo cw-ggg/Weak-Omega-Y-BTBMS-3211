@@ -1,16 +1,20 @@
-# 无提取弱岩浆 ω-Y 在原版 iBLP 与普通 BTBMS 中的精确位置
+# 无提取弱岩浆 ω-Y、iBLP 030111 与 BTBMS 3211
 
-Lean 无条件证明了三个良序的序型相等。无提取弱岩浆 ω-Y 取整个标准域，原版 iBLP 和普通 BTBMS 分别取 `030111` 和 `3211` 以下的全部标准式，两个端点均不计入。记弱侧全序型为 $`W`$，两侧的严格初段秩分别为 $`R`$ 和 $`\rho_{\mathrm B}`$。
+## iBLP 更新
+
+在原有的普通 BTBMS `3211` 等式上，新增了原版 iBLP `030111` 的 [Lean 4 证明](Proof/R5TriFinal.lean#L46)。无提取弱岩浆 ω-Y 的全序型 $`W`$ 同时等于这两个点的严格初段序型。
 
 ```math
 R(030111)=W=\rho_{\mathrm B}(3211).
 ```
 
-[三域主定理](Proof/R5TriFinal.lean#L46) · [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧中文证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
+这里 $`R`$ 是原版 iBLP 的秩，$`\rho_{\mathrm B}`$ 是普通 BTBMS 的秩。两个初段都不含端点。[三个序同构](Proof/R5TriFinal.lean#L55-L66)逐点保秩，使用经典选择，尚未给出全域可计算的互译算法。
+
+[三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
 
 ## `030111` 是哪个点
 
-从原版 iBLP 的 `030` 出发，连续三次取下标 1，得到 `fromLimit 0 [3,0,1,1,1]`。[`address_path`](Proof/R5TriFinal.lean#L28) 给出原生路径。[`ranks`](Proof/R5TriFinal.lean#L68) 证明三域间的序同构逐点保秩，沿弱侧复合与直接映射一致。同构使用经典选择，未给出逐词翻译算法。
+从原版 iBLP 的 `030` 出发，连续三次取下标 1，得到 `fromLimit 0 [3,0,1,1,1]`。[`address_path`](Proof/R5TriFinal.lean#L28) 验证这条路径。[`ranks`](Proof/R5TriFinal.lean#L68) 证明从 iBLP 直接映到普通 BTBMS，与先经过弱侧再映到普通 BTBMS 得到同一标准式。
 
 从有限树读入原版图的构造归功于 HZY 的[《弱 ω-Y 的 iBLP 地址与有限树读入》](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。本仓库取每列固定五叶，证明[逐层严格界与共尾性](Proof/R5TriFinal.lean#L78)，由此补全 $`W\le R(030111)`$。一般叶数的证明范围见 [TRIAD.md](TRIAD.md)。
 
