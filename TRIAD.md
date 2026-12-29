@@ -162,6 +162,67 @@ import R5PointWeak
 
 [弱侧样例](Proof/R5TriAnchorSamples.lean)仅核算有限个例子。上面的高位等秩定理直接比较两条基本列，无须使用这两条条件推论。
 
+## 种子之后的等秩对应
+
+取 <i>k</i> ≥ 1。令 <i>V</i> = (1,<i>k</i> + 3,2,<i>k</i> + 5)，<i>L</i> = <i>L</i><sub><i>k</i></sub>。下文的下标 <i>m</i>、<i>n</i> 均从 0 开始。用 <i>U</i><sub><i>m</i></sub> 表示在 <i>V</i> 后写 <i>m</i> + 1 个 4，用 <i>J</i><sub><i>m</i></sub> 表示在 <i>L</i> 后写同样多列 `(1,1)`。其中每列的父号都从 1 编号。用 <i>X</i> 和 <i>M</i> 分别表示在 <i>U</i><sub>0</sub> 后添 5 和在 <i>J</i><sub>0</sub> 后添一列 `(3)` 所得的点。
+
+从种子的秩开始，反复取严格大于当前值的最小 ε 数，得到序列 α<sub>0</sub>、α<sub>1</sub>、…。用 ε<sup>+</sup> 表示这个运算。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/series-rank-dark.svg">
+    <img alt="α₀ = ρ_ω(1,k+3) = ρ_B(L)，αₘ₊₁ = ε⁺(αₘ) = ρ_ω(Uₘ) = ρ_B(Jₘ)，ρ_ω(X) = ρ_B(M) = supₘ αₘ₊₁。" src="equations/series-rank-light.svg">
+  </picture>
+</p>
+
+证明还给出 <i>X</i>&#91;<i>m</i>&#93; = <i>U</i><sub><i>m</i></sub> 及 <i>M</i>&#91;<i>m</i>&#93; = <i>J</i><sub><i>m</i></sub>。见[弱词的值](Proof/R5SeriesFive.lean#L116)、[普通森林的各列](Proof/R5SeriesOrd.lean#L59-L81)、[迭代公式](Proof/R5SeriesIterate.lean#L67-L101)和[两侧的等秩定理](Proof/R5SeriesRise.lean#L18-L39)。在 `m_row K m`、`m_value K` 中取 `K = k − 1`。当 <i>k</i> = 1 时，[`J4`](Proof/R5SeriesMatch.lean#L46) 把弱词 (1,4,2,6,4) 与下节的普通点 <i>J</i> 对应起来。
+
+### 基本列的下标
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/series-shift-dark.svg">
+    <img alt="U₀[n] ↔ J₀[n+1]，Uₘ[n+1] ↔ Jₘ[n+2]。" src="equations/series-shift-light.svg">
+  </picture>
+</p>
+
+双向箭头表示等秩。两行分别由 [`J_shift`](Proof/R5SeriesMatch.lean#L42-L44) 与 [`interior`](Proof/R5SeriesRise.lean#L72) 给出。其余小下标可以直接读出。
+
+- <i>J</i><sub>0</sub>&#91;0&#93; 是 <i>L</i>，对应弱种子。<i>U</i><sub>0</sub>&#91;0&#93; 是 <i>V</i>，对应 <i>J</i><sub>0</sub>&#91;1&#93;。
+- <i>m</i> ≥ 1 时，两边取下标 0 都删掉最后一个 4 或最后一列 `(1,1)`，回到前一对。普通侧见 [`double_zero`](Proof/R5PointAnchorDouble.lean#L70) 和 [`M_succ`](Proof/R5SeriesOrd.lean#L80)。
+- <i>m</i> ≥ 1 时，为求 <i>J</i><sub><i>m</i></sub>&#91;1&#93; 的弱侧原像，把 <i>U</i><sub><i>m</i></sub> 的最后一个 4 改成 3，再取下标 1。这个中间词由[实际下降路径](Proof/R5SeriesThree.lean#L23-L34)生成，[`bridge`](Proof/R5SeriesThree.lean#L84) 证明结果等秩。
+
+例如 <i>k</i> = 1 时，<i>J</i><sub>1</sub> 的前三个子项分别对应 (1,4,2,6,4)、(1,4,2,6,4,2,6,4)、(1,4,2,6,4,3,7,5)。
+
+这给出两个方向的完整覆盖。以末添 5 的 <i>X</i> 和普通点 <i>M</i> 为起点，[`top` 与 `first_generation`](Proof/R5SeriesAll.lean#L19-L21) 处理起点和全部子项，[`second_Y` 与 `second_B`](Proof/R5SeriesAll.lean#L31-L55) 分别处理两侧任意再展开一次所得的项。第二代单独列出两种方向，是因为普通侧有些下标的逆像并不沿用弱侧相同的两步地址。
+
+### 末项为二的对应
+
+仍取 <i>k</i> ≥ 1，令 <i>S</i> = (1,<i>k</i> + 3,2)，<i>T</i> = <i>L</i><sub><i>k</i></sub>(1)。记 α<sub>0</sub> 为弱种子 (1,<i>k</i> + 3) 的秩。这时两个基本列的下标完全一致。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/series-single-dark.svg">
+    <img alt="ρ_ω(S) = ρ_B(T) = α₀·ω，ρ_ω(S[n]) = ρ_B(T[n]) = α₀·(n+1)。" src="equations/series-single-light.svg">
+  </picture>
+</p>
+
+[`W_val` 与 `B_code`](Proof/R5SeriesSingle.lean#L20-L42) 确定两个标准式，[`rank` 和 `children`](Proof/R5SeriesSingle.lean#L47-L59) 给出秩等式。[`Single.pair`](Proof/R5SeriesSingleRun.lean#L95-L100) 在原始输入上同时给出互译结果和等秩证明。取下标 0 得到种子对应。
+
+### 局部秩与互译程序
+
+1. 在无提取弱岩浆 ω-Y 的祖先表上，从第 <i>d</i> 列起计算[局部秩](Proof/R5SeriesCut.lean#L11-L40)。若复制根在此列之前，就只允许删尾。起点为 0 时，[`core`](Proof/R5SeriesWeak.lean#L18) 把局部秩还原为实际生成词的秩。
+2. 当跨越起点的祖先关系满足 `Cross` 时，可以在后面的一列再切开。若两段之间没有祖先边，[`wt_add`](Proof/R5SeriesAdd.lean#L16-L26) 给出序数加法。若每个后段点在前段仅连到底行起点，[`wt_power`](Proof/R5SeriesPower.lean#L13-L17) 给出前段秩乘以 ω 的后段秩次幂。由此计算[首个 ε 数](Proof/R5SeriesJump.lean#L29-L43)和后续各次迭代。
+3. 普通侧先由 [`band_path`](Proof/R5SeriesPath.lean#L72) 和 [`row_path`](Proof/R5SeriesOrd.lean#L14) 取得真实标准式，再用[逐项递推](Proof/R5SeriesRise.lean#L42-L69)与弱侧计算的局部秩比较。
+
+[五类参数](Proof/R5SeriesCodes.lean#L14-L44)分别表示种子、末添 5 的词、末尾连续写 4 的词、普通下标 1 和普通下标至少为 2 的子项。[`readY`](Proof/R5SeriesReadY.lean#L9-L19) 读取弱词的第二个数、连续 4 的个数、紧接着的数字和总长。[`readB`](Proof/R5SeriesReadB.lean#L11-L28) 读取原生森林的内层宽度和各列长度。两个方向都会按所得参数重新生成输入，只有完全一致才输出另一侧的值。
+
+[`graph`、`inverse` 与 `translated`](Proof/R5SeriesTranslate.lean#L25-L47) 对任意输入证明了程序的成功条件、双向互逆性和保秩性。证明还指出，不论选取哪个从弱侧全域到普通 `3211` 严格初段的序同构，它在这些点上的值都与程序相同。
+
+### 统一的双向算法
+
+[`R5Translator`](Proof/R5Translator.lean#L57-L69) 先尝试末添 5 的点及其两代所用的程序，再尝试末添 2 的点及其基本列所用的程序。两者都能识别种子。若一个输入有两个输出，两者的秩相同，且都在同一良序域中，所以[必定是同一个输出](Proof/R5Translator.lean#L16-L25)。由此得到[成功集合恰为并集、两个方向互逆](Proof/R5Translator.lean#L71-L77)以及[与任一全域序同构一致](Proof/R5Translator.lean#L79-L84)。
+
 ## 普通侧的七个点
 
 仍记 <i>F</i> = 3211，父号按通常写法从一开始。令

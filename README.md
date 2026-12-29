@@ -26,19 +26,43 @@
   </picture>
 </p>
 
-例如，弱词 (1,4) 对应普通地址 `3211110100`，弱词 (1,5) 对应 `321121001000`。地址的首位是种子号。每个弱种子的像都严格位于 `3211` 的两个相邻基本列项之间。这些像在 `3211` 以下共尾。
+例如，弱词 (1,4) 对应普通地址 `3211110100`，弱词 (1,5) 对应 `321121001000`。地址的首位是种子号。每个这样的弱种子的像都严格位于 `3211` 的两个相邻基本列项之间。这些像在 `3211` 以下共尾。
 
-[`toOrdinary` 和 `toWeak`](Proof/R5HighIntegrateTranslate.lean#L12-L24) 直接读写这两族的结构。Lean 证明了[成功条件与互逆性](Proof/R5HighIntegrateTranslate.lean#L36-L54)，以及结果与[任一全域序同构](Proof/R5HighIntegrateTranslate.lean#L93-L101)在这些点上一致。[互译导读](TRIAD.md#高位种子的等秩与互译)给出地址、逐项严格界与证明方法。
+## 种子之后的双向互译
+
+从弱词 (1,4,2,6,4) 出发，每多添一个 4，就在普通侧多添一列 `(1,1)`。两边的秩都变成严格大于原秩的最小 ε 数。记 <i>J</i> = <i>L</i><sub>1</sub>(1,1)，则有以下[等秩对应](TRIAD.md#种子之后的等秩对应)。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/series-example-dark.svg">
+    <img alt="(1,4,2,6,4) ↔ J，(1,4,2,6,4,4) ↔ J(1,1)，(1,4,2,6,4,5) ↔ J(3)。" src="equations/series-example-light.svg">
+  </picture>
+</p>
+
+这组公式对每个 <i>k</i> ≥ 1 都成立。把开头的 (1,4,2,6) 换成 (1,<i>k</i> + 3,2,<i>k</i> + 5)，普通侧相应地从 <i>L</i><sub><i>k</i></sub>(1,1) 开始。在第一个词后添 5 所得的点，其秩是这列 ε 数的上确界，两边的基本列逐项等秩。
+
+还有一族更短的对应。弱词 (1,<i>k</i> + 3,2) 对应 <i>L</i><sub><i>k</i></sub>(1)，两侧的第 <i>n</i> 个子项也[逐项等秩](TRIAD.md#末项为二的对应)。
+
+### 直接计算
+
+[`toOrdinary` 和 `toWeak`](Proof/R5Translator.lean#L57-L58) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项。
 
 ```lean
-import R5HighIntegrateTranslate
-open R5HighIntegrate R5TriProbe
+import R5Translator
+open R5Translator
 
-#eval (toOrdinary [1,6]).bind toWeak
-#eval toWeak (L 10)
+#eval toWeak R5TriAnchor.jump
+#eval (toOrdinary [1,4,2]).bind toWeak
 ```
 
-两行依次返回 `some [1, 6]` 和 `some [1, 13]`。这两个函数恰好在上述种子族和对应的森林族上成功。
+两行分别返回
+
+```text
+some [1, 4, 2, 6, 4]
+some [1, 4, 2]
+```
+
+程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5Translator.lean#L71-L84)。每次成功都与三域定理中的序同构一致。
 
 ## 原版 iBLP 的地址 `030111`
 
@@ -53,18 +77,20 @@ open R5HighIntegrate R5TriProbe
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="equations/rank-dark.svg">
-    <img alt="W = ρBTBMS(3211)，其中 3211 表示 (0)(1^(2,2)(3))" src="equations/rank-light.svg">
+    <img alt="W = ρ_B(F) = ρ_B(3211)，F = (0)(1^(2,2)(3))。" src="equations/rank-light.svg">
   </picture>
 </p>
+
+记 <i>Y</i><sub>w</sub> 为所有种子经有限次合法展开生成的弱岩浆词，按字典序排列。记 ℬ<sub>&lt;<i>F</i></sub> 为普通 BTBMS 标准域中严格小于 <i>F</i> 的部分，沿用普通标准域的序。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="equations/isomorphism-dark.svg">
-    <img alt="所有种子生成的弱岩浆词按字典序排列，与普通 BTBMS 标准域中 F 的严格初段序同构" src="equations/isomorphism-light.svg">
+    <img alt="弱岩浆词按字典序排列，与普通 BTBMS 的 F 严格初段序同构。" src="equations/isomorphism-light.svg">
   </picture>
 </p>
 
-左侧取所有种子经有限次合法展开得到的弱岩浆词，按字典序排列。右侧不含 <i>F</i> 本身。证明同时给出这个严格初段的良序性，无须假设普通 BTBMS 整体良序或弱 Mahlo 基数存在。
+证明同时给出这个严格初段的良序性，无须假设普通 BTBMS 整体良序或弱 Mahlo 基数存在。
 
 ## 种子附近的高位点
 
@@ -85,6 +111,7 @@ open R5HighIntegrate R5TriProbe
 - 普通侧各层的地址、首代和秩界见 [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52)。
 - 各弱种子和普通森林同下标子项的严格比较见 [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29)。
 - 高位种子等秩见 [`seed`](Proof/R5HighIntegrate.lean#L57)，同一个同构在各层的取值见 [`endpoint`](Proof/R5HighIntegrateTranslate.lean#L103)。
+- 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，统一程序与序同构的一致性见 [`translated`](Proof/R5Translator.lean#L79-L84)。
 
 ## 构建与复验
 

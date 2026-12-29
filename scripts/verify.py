@@ -59,11 +59,36 @@ GROUPS = [
     ('R5HighIntegrateTranslate', 'R5HighIntegrate', 'def', 'toOrdinary index toWeak'),
     ('R5HighIntegrateTranslate', 'R5HighIntegrate', 'thm',
      'toOrdinary_root index_L toWeak_L ordinary_iff inverse equality rank forward backward between translated endpoint'),
+    ('R5SeriesCut', 'R5Series', 'thm', 'wt_all wt_limit'),
+    ('R5SeriesAdd', 'R5Series', 'thm', 'wt_add wt_repeat'),
+    ('R5SeriesPower', 'R5Series', 'thm', 'wt_power wt_tower'),
+    ('R5SeriesWeak', 'R5Series', 'thm', 'core'),
+    ('R5SeriesLift', 'R5Series', 'thm', 'lifted'),
+    ('R5SeriesJump', 'R5Series', 'thm', 'entry_child entry_rank a4_child a4_rank'),
+    ('R5SeriesPath', 'R5Series.Ord', 'thm', 'band_path jump_path'),
+    ('R5SeriesOrd', 'R5Series.Ord', 'thm', 'codeJ codeM M_children M_zero M_succ addressM'),
+    ('R5SeriesMatch', 'R5Series', 'thm', 'jump_eq J_zero J_term J_shift J4 J4_child J_band J_eval'),
+    ('R5SeriesFive', 'R5Series', 'thm', 'wrow_val'),
+    ('R5SeriesIterate', 'R5Series', 'thm', 'level_succ level_fixed level_strict wrow_rank'),
+    ('R5SeriesRise', 'R5Series', 'thm', 'm_row m_value m_fixed orow_step orow_base interior'),
+    ('R5SeriesCodes', 'R5Series.Program', 'def', 'weak ordinary'),
+    ('R5SeriesCodes', 'R5Series.Program', 'thm', 'ranks weak_val ordinary_val'),
+    ('R5SeriesReadY', 'R5Series.Program', 'thm', 'readY_val'),
+    ('R5SeriesReadB', 'R5Series.Program', 'thm', 'readB_val'),
+    ('R5SeriesTranslate', 'R5Series.Program', 'def', 'toOrdinary toWeak'),
+    ('R5SeriesTranslate', 'R5Series.Program', 'thm', 'graph inverse translated pair a4'),
+    ('R5SeriesThree', 'R5Series', 'thm', 'val_three three_steps three_rank bridge'),
+    ('R5SeriesAll', 'R5Series.Program', 'thm', 'top first_generation dropY dropB second_Y second_B bounds'),
+    ('R5SeriesSingle', 'R5Series.Single', 'thm', 'W_val B_code W_rank rank W_ch children'),
+    ('R5SeriesSingleRun', 'R5Series.Single', 'def', 'toOrdinary toWeak'),
+    ('R5SeriesSingleRun', 'R5Series.Single', 'thm', 'rank_pair pair graph inverse'),
+    ('R5Translator', 'R5Translator', 'def', 'toOrdinary toWeak'),
+    ('R5Translator', 'R5Translator', 'thm', 'EqualRank.identify forward backward inverse graph translated'),
 ]
 ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
 NO_CHOICE = {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
-    'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step'}
+    'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step', 'R5Series.Program.ordinary'}
 
 # Only these compiler-generated partial implementations may be omitted by
 # Replay.lean. No exceptions are made in any proof closure.
@@ -97,10 +122,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 1058 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1086 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 27 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules and 30 point modules')
-    if len({n for _, n, _ in ROOTS}) != 136 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 27 series modules and the combined translator')
+    if len({n for _, n, _ in ROOTS}) != 220 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():

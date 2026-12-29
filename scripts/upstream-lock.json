@@ -26,6 +26,11 @@
       "rev": "d736642700645d84b608f9cf264a91f80889d543",
       "file": "iblp/030/lean/IBLP030.lean",
       "sha256": "28b8869f9dbaaa5b11a345910c929b152cf422ac64396d96023313d407ccc146"
+    },
+    "normalization": {
+      "github": "Phyrion1343/1Y-OmegaY-Normalization-Lean",
+      "rev": "9f424b41abc55520f2f99bd2564f9bcb27d81f40",
+      "treeSHA256": "1280f281150e4e6ffb52bee7d0141e7df913f549e3874c70974cfdfb13110a24"
     }
   },
   "externalRevisions": {
@@ -58,9 +63,652 @@
     "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean": [],
     "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared": [],
     "tb1/tbms-y/btbms-lean": [],
-    "tb1/tbms-y/lean": []
+    "tb1/tbms-y/lean": [],
+    "normalization/omega-y/normalization/lean": [],
+    "normalization/y1/normalization": []
   },
   "modules": {
+    "Absorb": {
+      "path": "normalization/y1/normalization/Absorb.lean",
+      "sha256": "e554266916231e88eaf49efe1b6a35cd8267db58bf1c312e08afe63eea625d19",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Uniform",
+        "Held"
+      ]
+    },
+    "Accelerate": {
+      "path": "normalization/y1/normalization/Accelerate.lean",
+      "sha256": "32b3fbf63c0c49eee5ac5cad1019569d3c77d88e35991d91219c6cadc04b99ed",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Termination"
+      ]
+    },
+    "Accept": {
+      "path": "normalization/y1/normalization/Accept.lean",
+      "sha256": "389b4b14330dc95aec645fa83416a9f2b2991160c624257615baafbd2d88837f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tree",
+        "OrderedMove"
+      ]
+    },
+    "AcrossRun": {
+      "path": "normalization/y1/normalization/AcrossRun.lean",
+      "sha256": "bb65f480b0e451194b0241be80342be96216cbe24f6d106669cc477756e3f60b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Forest"
+      ]
+    },
+    "Addresses": {
+      "path": "normalization/y1/normalization/Addresses.lean",
+      "sha256": "fc4b433ee1edbe53f705b8be1307cb4f7fec90814fa9c736e7f93a6ce0bdd08a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Depth",
+        "Digits"
+      ]
+    },
+    "Adjacent": {
+      "path": "normalization/y1/normalization/Adjacent.lean",
+      "sha256": "959a39b3e8222dee7b935d7737431ea8e4bc7c37d2a3607c76b953c24df05d3f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Code",
+        "OneY.PseudoSelection"
+      ]
+    },
+    "Adopt": {
+      "path": "normalization/y1/normalization/Adopt.lean",
+      "sha256": "746a5cf6b6dc25cdc16ac230483237af6366fccc54bf9a172969ea628bd645b3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Division"
+      ]
+    },
+    "AfterHead": {
+      "path": "normalization/y1/normalization/AfterHead.lean",
+      "sha256": "73238f291fa2e5d89422e4995b859314904e3d86364953be2d0b98b71cc7549a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "RearFunds"
+      ]
+    },
+    "Alert": {
+      "path": "normalization/y1/normalization/Alert.lean",
+      "sha256": "82dbc18d13460b82d8ffb9749b3b81fce9dfad73cda828cbb3ba7a348e79cc1a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tall",
+        "Pay"
+      ]
+    },
+    "AlgoAccept": {
+      "path": "normalization/y1/normalization/AlgoAccept.lean",
+      "sha256": "10370ac50b8e03a4ec8043aa1ebbd45e4eb4628ed08b3c83e99b720857edaa90",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoCursor"
+      ]
+    },
+    "AlgoBelow": {
+      "path": "normalization/y1/normalization/AlgoBelow.lean",
+      "sha256": "6bc5dcdc41742b2e570f2ada40ccdc60d147af58841cd38131e21ac734164d92",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSearch"
+      ]
+    },
+    "AlgoBisection": {
+      "path": "normalization/y1/normalization/AlgoBisection.lean",
+      "sha256": "05cc4b1430b532f7750d9a9a48128fcbcbf0b2b97e7579eb068dcd6685dc629f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoGreedy"
+      ]
+    },
+    "AlgoCache": {
+      "path": "normalization/y1/normalization/AlgoCache.lean",
+      "sha256": "74a45b73b48b5d39d25ce1efaff464507d9842ca1c6925caa6d23d8a5936d0ac",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoMass"
+      ]
+    },
+    "AlgoChange": {
+      "path": "normalization/y1/normalization/AlgoChange.lean",
+      "sha256": "98e7a69700db9572310463555fe6130fc892bddb65ff5fad8e47e84456702245",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSpacer",
+        "AlgoSelect",
+        "AlgoInsert",
+        "Rewrite"
+      ]
+    },
+    "AlgoCodec": {
+      "path": "normalization/y1/normalization/AlgoCodec.lean",
+      "sha256": "e7ac3aa0dfb578286a18907206c051c6cc0381f07c1ba13cd24bbd1cff11d600",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoProfiles",
+        "AlgoGreedy",
+        "AlgoReadValue"
+      ]
+    },
+    "AlgoCompare": {
+      "path": "normalization/y1/normalization/AlgoCompare.lean",
+      "sha256": "45d2d890a0d4b583ebcc4bc3ca156b6acc99d4cb31a5230d0de636e1ec0b6dcb",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSearch"
+      ]
+    },
+    "AlgoCopy": {
+      "path": "normalization/y1/normalization/AlgoCopy.lean",
+      "sha256": "22b5bf70752f0664750d361c3f15be50e357b11cf2df01c46d90d6a1a63948d7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLower",
+        "Routes"
+      ]
+    },
+    "AlgoCore": {
+      "path": "normalization/y1/normalization/AlgoCore.lean",
+      "sha256": "9e8f654f89d3347dd91abd2f742cb6bf9d6e70c86f1564351b9bfef2fe43b696",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoChange",
+        "AlgoAccept",
+        "FiniteRun"
+      ]
+    },
+    "AlgoCursor": {
+      "path": "normalization/y1/normalization/AlgoCursor.lean",
+      "sha256": "5f59cb21891f4e3492faa2964f4d65ab43130d4c937ee702c0c0886cb1033ec7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoPredict",
+        "Returns"
+      ]
+    },
+    "AlgoCuts": {
+      "path": "normalization/y1/normalization/AlgoCuts.lean",
+      "sha256": "d39981b7bc83fb473862a82ab385f05ee046da41e139f9f2fde7982a7e75a963",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoDiff"
+      ]
+    },
+    "AlgoDegree": {
+      "path": "normalization/y1/normalization/AlgoDegree.lean",
+      "sha256": "217f3585e970b33ddc3dde71e2dca045c6fa799373e46a1698c790722701e106",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoCuts"
+      ]
+    },
+    "AlgoDiff": {
+      "path": "normalization/y1/normalization/AlgoDiff.lean",
+      "sha256": "bb0c19e930d0fd30eb7bd5edeb4cc365867c925d8a6f931357a21f9489f17ad8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoMass"
+      ]
+    },
+    "AlgoFastCodec": {
+      "path": "normalization/y1/normalization/AlgoFastCodec.lean",
+      "sha256": "e6726899b9e08107332a8eb7451731448a56ff4a9e173b58b5a216826ce4395b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoJoin",
+        "AlgoBisection",
+        "AlgoCodec"
+      ]
+    },
+    "AlgoFlags": {
+      "path": "normalization/y1/normalization/AlgoFlags.lean",
+      "sha256": "c98d81f3cc9e047c6408101c0489e8d4511feb94b247e5d4bcfcea15c664ef4e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoReach"
+      ]
+    },
+    "AlgoFold": {
+      "path": "normalization/y1/normalization/AlgoFold.lean",
+      "sha256": "3807d062f3383d543750c52dcc9185c05136cb4405fdc8f2c58276eeeb05dec8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLocal"
+      ]
+    },
+    "AlgoGate": {
+      "path": "normalization/y1/normalization/AlgoGate.lean",
+      "sha256": "280f4a610da54e8aa54c84b2b3c7731da1a321ded84c903f5987edb33eb089f0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoRestore",
+        "SeamRows"
+      ]
+    },
+    "AlgoGreedy": {
+      "path": "normalization/y1/normalization/AlgoGreedy.lean",
+      "sha256": "98b0289f1ccddb5e231b69a414a991cc7fa6a68b81d224c293fb321de11cb253",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoInterval"
+      ]
+    },
+    "AlgoGuard": {
+      "path": "normalization/y1/normalization/AlgoGuard.lean",
+      "sha256": "af2220d145b394d0741cae459acf7dac7f97e97e4b31397e42f9753aeb4e40cd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoFlags",
+        "Space"
+      ]
+    },
+    "AlgoIncrement": {
+      "path": "normalization/y1/normalization/AlgoIncrement.lean",
+      "sha256": "955108f0348a707e2ff07856cc006e0b78ace5bf013cc4bd142cf5df528d3da3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoMass"
+      ]
+    },
+    "AlgoInsert": {
+      "path": "normalization/y1/normalization/AlgoInsert.lean",
+      "sha256": "1b4986c8c0b65cc4e03030f625d6f68dbc051b0fecbe8e740e20fe2003430f7a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoTrim",
+        "AlgoSheet"
+      ]
+    },
+    "AlgoInterval": {
+      "path": "normalization/y1/normalization/AlgoInterval.lean",
+      "sha256": "c0736302175b92f36e3efb3f8721eb35d8f6a178f834a4720a33300f8da3e9fd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoIncrement"
+      ]
+    },
+    "AlgoJoin": {
+      "path": "normalization/y1/normalization/AlgoJoin.lean",
+      "sha256": "0880869239c23777da0264a3bec33fc1452b888725d12b7cf5697d6a820c7f0e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoWindow"
+      ]
+    },
+    "AlgoLabels": {
+      "path": "normalization/y1/normalization/AlgoLabels.lean",
+      "sha256": "9f55fc8a2cc38cf84a6b29e8bcc1cf8a50bfa7af5cbe9745395afdfdf3770ceb",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Strength"
+      ]
+    },
+    "AlgoLarge": {
+      "path": "normalization/y1/normalization/AlgoLarge.lean",
+      "sha256": "37f9eb7fe1e54516506c204854e469b9be08f939e2ed1be4ec075de8beccd957",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoFastCodec",
+        "AlgoNormalize"
+      ]
+    },
+    "AlgoLater": {
+      "path": "normalization/y1/normalization/AlgoLater.lean",
+      "sha256": "b3564a6056dc8e86c0d1e95e3d663f8f6742f041511c1d7092f513b752f5fab8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLocal"
+      ]
+    },
+    "AlgoLocal": {
+      "path": "normalization/y1/normalization/AlgoLocal.lean",
+      "sha256": "f7d5f50c671ed0e47518f56f12a97bb63466f4e7f6cc69ac01048769e60e8150",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoCore"
+      ]
+    },
+    "AlgoLower": {
+      "path": "normalization/y1/normalization/AlgoLower.lean",
+      "sha256": "d463b3a321b209c5d16bfc1ffe1c353bb66c4b238628708e825ce876f7bad8ad",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoBelow",
+        "AlgoTop"
+      ]
+    },
+    "AlgoMass": {
+      "path": "normalization/y1/normalization/AlgoMass.lean",
+      "sha256": "5c0db46976d58d6bdc1d619de72d8f3c46717a8c6a828025dbe85913f78b629f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoRaise"
+      ]
+    },
+    "AlgoNewton": {
+      "path": "normalization/y1/normalization/AlgoNewton.lean",
+      "sha256": "c8e8a84284ddecace78c7e350b7bd02cfec15b569bcb47db329dfefc606cf4a9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoDiff",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    "AlgoNext": {
+      "path": "normalization/y1/normalization/AlgoNext.lean",
+      "sha256": "51932ef6a2690e533b9228e32dd78fea40d3a73fb056e25ffc244b056bb995b1",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoBelow"
+      ]
+    },
+    "AlgoNormalize": {
+      "path": "normalization/y1/normalization/AlgoNormalize.lean",
+      "sha256": "1098d61932943b60390b80ef75d68bcf3c32cc178cd67585db2bbdec75268a16",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoRun",
+        "AlgoFold",
+        "AlgoLater"
+      ]
+    },
+    "AlgoPredict": {
+      "path": "normalization/y1/normalization/AlgoPredict.lean",
+      "sha256": "ba9d7e550b5be89c0cb8b72f90e60c2a7afc9476e34496e1ecd76d9b1b146930",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoRaise",
+        "AlgoCopy"
+      ]
+    },
+    "AlgoProfiles": {
+      "path": "normalization/y1/normalization/AlgoProfiles.lean",
+      "sha256": "0ba10cd6df9ee1984b91e0216ac884f1a2d686b72c3517300c6215ab2c7a9b5a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoCache"
+      ]
+    },
+    "AlgoProject": {
+      "path": "normalization/y1/normalization/AlgoProject.lean",
+      "sha256": "d3c58e026e220bc2941c9eebb4f10342fb5c855ca33126298d649a53b0e21565",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoProfiles",
+        "AlgoPredict"
+      ]
+    },
+    "AlgoRaise": {
+      "path": "normalization/y1/normalization/AlgoRaise.lean",
+      "sha256": "aa6ccb9ab2ddc94d0ea931c77f89d636e98158cc3d3bcac42d1b118125ce2d67",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLower",
+        "AlgoNext",
+        "AlgoCompare"
+      ]
+    },
+    "AlgoReach": {
+      "path": "normalization/y1/normalization/AlgoReach.lean",
+      "sha256": "cb672456505292c9ed02e30cf2f7c84591720a48da3258cab4deac47b6f7a7e3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoGate"
+      ]
+    },
+    "AlgoReadValue": {
+      "path": "normalization/y1/normalization/AlgoReadValue.lean",
+      "sha256": "6c3c06cce6bd76741c7f69a91f36c233f736e5abeac1d0493ca21a6a4090ea5f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoIncrement",
+        "ScanPath"
+      ]
+    },
+    "AlgoRestore": {
+      "path": "normalization/y1/normalization/AlgoRestore.lean",
+      "sha256": "465ed30848aed208dd1182eb760547165e7473ceecfa6f1555dd494946e64eb0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoStrip"
+      ]
+    },
+    "AlgoRun": {
+      "path": "normalization/y1/normalization/AlgoRun.lean",
+      "sha256": "c0b422a29fa387384c19d4f3232f2661520751743f600678e993108c7a2216f6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoState",
+        "AlgoCodec"
+      ]
+    },
+    "AlgoSamples": {
+      "path": "normalization/y1/normalization/AlgoSamples.lean",
+      "sha256": "8d14ad38c2b66a3c2f4a08c0a32bd8acbfb236d5840a2684a27a808292871658",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoNewton"
+      ]
+    },
+    "AlgoSearch": {
+      "path": "normalization/y1/normalization/AlgoSearch.lean",
+      "sha256": "5f9d6a462ae8688eedd9c790f4f79fa530a0735649babc7a2daac40268b0a4f7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLabels"
+      ]
+    },
+    "AlgoSelect": {
+      "path": "normalization/y1/normalization/AlgoSelect.lean",
+      "sha256": "e60ba864d7129ee8b1711ee791f814e100bc224218b91bebafc3b7f75a54cde0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoGuard"
+      ]
+    },
+    "AlgoSheet": {
+      "path": "normalization/y1/normalization/AlgoSheet.lean",
+      "sha256": "5838fa47512e3159e177e878fd725bf51ef31b3258aba46c7769ea68c5cecdc4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoGate"
+      ]
+    },
+    "AlgoSpacer": {
+      "path": "normalization/y1/normalization/AlgoSpacer.lean",
+      "sha256": "0ff3d07044cfd94588614e29b03eddd09efcaeab592213282606faaa5d734aa1",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSheet",
+        "AlgoFlags",
+        "Extended"
+      ]
+    },
+    "AlgoState": {
+      "path": "normalization/y1/normalization/AlgoState.lean",
+      "sha256": "373e816e45c733dc6eba044b51305acabb7b5cc80a7adb8aef7d847e147c8a15",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoCore",
+        "Accelerate"
+      ]
+    },
+    "AlgoStrip": {
+      "path": "normalization/y1/normalization/AlgoStrip.lean",
+      "sha256": "abd7a11084efe514075c1244afe05e20c7177b0c85554b55eb8b48cb9dcc2739",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoProject",
+        "Pay"
+      ]
+    },
+    "AlgoTop": {
+      "path": "normalization/y1/normalization/AlgoTop.lean",
+      "sha256": "6807ef48603f2afb864d55331950a58573dadf6ca284373783f76e396cf9230a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSearch"
+      ]
+    },
+    "AlgoTrim": {
+      "path": "normalization/y1/normalization/AlgoTrim.lean",
+      "sha256": "c9d1a9dcd2fa6a2166c0ac8817ae57158de99b6a31c7b36fff9b627222f14af3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoGuard",
+        "Ending"
+      ]
+    },
+    "AlgoWindow": {
+      "path": "normalization/y1/normalization/AlgoWindow.lean",
+      "sha256": "01b7c27df3b105c4c280eb39c2d998e6ef9c2bde8bf9c0dbac9e88105a48de34",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoSamples",
+        "AlgoDegree",
+        "AlgoCache"
+      ]
+    },
+    "AlignMap": {
+      "path": "normalization/y1/normalization/AlignMap.lean",
+      "sha256": "4aa2bc184adfd9fa522ec5dc54e11bb209925055810d717ce701be366d045050",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Reach"
+      ]
+    },
+    "AlignPeak": {
+      "path": "normalization/y1/normalization/AlignPeak.lean",
+      "sha256": "a49f58795857532f21e163cf29fcf99a0f913b8b374c7672de07f84484c40c56",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TableRank"
+      ]
+    },
+    "Allotment": {
+      "path": "normalization/y1/normalization/Allotment.lean",
+      "sha256": "29384558526a4d681c7f1cca14fc1a1b0f51fd0bc0f7ad4b8e25b28567cd2406",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Gauge"
+      ]
+    },
+    "Anchor": {
+      "path": "normalization/y1/normalization/Anchor.lean",
+      "sha256": "8ee1f11b7bcc48f0fea435c340a4d8b35f8fdd26bd15f416663e2f134562047e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Glue"
+      ]
+    },
+    "ApplyClone": {
+      "path": "normalization/y1/normalization/ApplyClone.lean",
+      "sha256": "587bd0fcf64be740fffaa86ebb5aa25cc3e31e88944cc5f2b9011c7896649507",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ClonePath"
+      ]
+    },
+    "Arc": {
+      "path": "normalization/y1/normalization/Arc.lean",
+      "sha256": "9ab2b37f918bbc1a9473a65fdb955beacccffe3dafce2cee34bac6fcc56a63be",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Control"
+      ]
+    },
+    "Assembly": {
+      "path": "normalization/y1/normalization/Assembly.lean",
+      "sha256": "1665b0e7f26a1ab6db69f309c4c47d78eedba1c8d3b406ca4baf347f5137f11d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "CrossMark"
+      ]
+    },
+    "Available": {
+      "path": "normalization/y1/normalization/Available.lean",
+      "sha256": "1f10f082c2d4f4846035f4b644f70b19d1db7acfb8c68845f48f44536090fb0b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Erase",
+        "Stages"
+      ]
+    },
     "BFBlocks": {
       "stage": 2,
       "path": "tb1/tbms-y/btbms-lean/BFBlocks.lean",
@@ -2227,6 +2875,15 @@
         "BTClosed"
       ]
     },
+    "Band": {
+      "path": "normalization/y1/normalization/Band.lean",
+      "sha256": "5ac8016886798b4746928d673c97e74e76e1eee50d483fcf4074ad2f808f4fb2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Arc"
+      ]
+    },
     "BandAbsorb": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/BandAbsorb.lean",
@@ -2246,6 +2903,16 @@
       "imports": [
         "Init",
         "BandSeam"
+      ]
+    },
+    "BandActual": {
+      "path": "normalization/y1/normalization/BandActual.lean",
+      "sha256": "c15495faa96747866544d7aa0afa669be8324fe6fe0c057f29e085af05686d18",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Band",
+        "Seam"
       ]
     },
     "BandAxis": {
@@ -3099,6 +3766,15 @@
         "BMSeparateRank"
       ]
     },
+    "Bar": {
+      "path": "normalization/y1/normalization/Bar.lean",
+      "sha256": "5ab6432415960b4440aa3e32c69baf3b4d07d46000d23d523686edc6348326d3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Fee"
+      ]
+    },
     "Bisection": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/Bisection.lean",
@@ -3106,6 +3782,15 @@
       "imports": [
         "Init",
         "DigitAudit"
+      ]
+    },
+    "Blocks": {
+      "path": "normalization/y1/normalization/Blocks.lean",
+      "sha256": "5af5e0b71ba1c4d3000732a0537a9379a32295555e6b2846d7e029a5ce37e48e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Rank"
       ]
     },
     "BottomColumn": {
@@ -3379,6 +4064,15 @@
         "BranchSeals"
       ]
     },
+    "BranchLow": {
+      "path": "normalization/y1/normalization/BranchLow.lean",
+      "sha256": "a55abab275aca20d1847676ea76ec4b10fb1871874b5ba956a9e87bd925cfa52",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SeamRows"
+      ]
+    },
     "BranchPalette": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/BranchPalette.lean",
@@ -3529,6 +4223,25 @@
         "BranchStamp"
       ]
     },
+    "Branches": {
+      "path": "normalization/y1/normalization/Branches.lean",
+      "sha256": "0681ed2a1f34ed8939cc9aba8e0d74c1647d31af70e595a3837168334ad4df42",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Period",
+        "Duplicate"
+      ]
+    },
+    "Bridge": {
+      "path": "normalization/y1/normalization/Bridge.lean",
+      "sha256": "0e7901be65d9135a8efa559d792e242328d71574b04b4c19be72048af301d8eb",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Exact"
+      ]
+    },
     "Bridge.Dimensions": {
       "stage": 1,
       "path": "iblp_latest/lean/Bridge/Dimensions.lean",
@@ -3665,6 +4378,15 @@
         "OneYTruth.Gap.RowRecRows"
       ]
     },
+    "Brighter": {
+      "path": "normalization/y1/normalization/Brighter.lean",
+      "sha256": "ae7a7d375fa64464df1c45036e5658c293d9cc389ee94b246f85f6f48b059695",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Addresses"
+      ]
+    },
     "CachedCopy": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/CachedCopy.lean",
@@ -3763,6 +4485,16 @@
         "CachedRows"
       ]
     },
+    "Cancel": {
+      "path": "normalization/y1/normalization/Cancel.lean",
+      "sha256": "13fe7607c8e4c9f06283a6040086e08ea4c2a80e606b9bb71f17c46e1c764f8b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Commuting",
+        "Period"
+      ]
+    },
     "CanonicalRank": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/CanonicalRank.lean",
@@ -3782,6 +4514,15 @@
         "PhysicalTranslation"
       ]
     },
+    "Cap": {
+      "path": "normalization/y1/normalization/Cap.lean",
+      "sha256": "c08ff3e2df2d0157e7c53a846465baaee02d32ed10cd42521594998e11c712ea",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed"
+      ]
+    },
     "CarrierChange": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/CarrierChange.lean",
@@ -3789,6 +4530,15 @@
       "imports": [
         "Init",
         "StandardCarrier"
+      ]
+    },
+    "Carry": {
+      "path": "normalization/y1/normalization/Carry.lean",
+      "sha256": "a2cd3edca6cadcbc6163eed140c60ad4952b2de431002a7e3c12bd39f8173653",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Division"
       ]
     },
     "Carry.Absorb": {
@@ -5390,6 +6140,53 @@
         "MachineDomain"
       ]
     },
+    "ChildTags": {
+      "path": "normalization/y1/normalization/ChildTags.lean",
+      "sha256": "ec2ba7c6888748e48cdfcc71d173114429d21d15cf7a6cb0d65fc6a61384a7da",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Assembly"
+      ]
+    },
+    "Classify": {
+      "path": "normalization/y1/normalization/Classify.lean",
+      "sha256": "7624efa5a60687ae99266ae184b344cc22a60de21b77e358bd0ee61f3fe8b3d6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Cross",
+        "Saturated"
+      ]
+    },
+    "Clone": {
+      "path": "normalization/y1/normalization/Clone.lean",
+      "sha256": "f939320f60930cfe8f4857c00de9a93ef20e800de902a89793ff6d27378d455d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Pin",
+        "OrderedSlide"
+      ]
+    },
+    "CloneEdge": {
+      "path": "normalization/y1/normalization/CloneEdge.lean",
+      "sha256": "5611a34cd91a0525eb5e2d6b4e733e37aa126e48e0a04c411b2f5f008ec5c7eb",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Ending"
+      ]
+    },
+    "ClonePath": {
+      "path": "normalization/y1/normalization/ClonePath.lean",
+      "sha256": "f1c3e42dfb098071294a62da8af448f582fc60dcac692cd4a06e0874badf0cd7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Joint"
+      ]
+    },
     "ClosedIsomorphism": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/ClosedIsomorphism.lean",
@@ -5408,6 +6205,35 @@
         "ClosedIsomorphism"
       ]
     },
+    "Code": {
+      "path": "normalization/y1/normalization/Code.lean",
+      "sha256": "3130f6f5122acbcd3223bcd500d29e883dad3608cd7264a7b141f37d63df56a9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "BandActual",
+        "Diagonal",
+        "Peak"
+      ]
+    },
+    "Commuting": {
+      "path": "normalization/y1/normalization/Commuting.lean",
+      "sha256": "c65f128605a510701c2a832d8d55fc4d0877b9bbb921d077821b1e20f4bbac3c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed"
+      ]
+    },
+    "CompareCols": {
+      "path": "normalization/y1/normalization/CompareCols.lean",
+      "sha256": "c19aafabafec9cb823d6837355e20ed5eedbcad9660fe6a049fababf5c950d3e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OrderCols"
+      ]
+    },
     "ComparisonTable": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/ComparisonTable.lean",
@@ -5415,6 +6241,88 @@
       "imports": [
         "Init",
         "RelativeBridge"
+      ]
+    },
+    "Composition": {
+      "path": "normalization/y1/normalization/Composition.lean",
+      "sha256": "8d6c3a88facad72d389c1849a1862b70722589b92b6a25259b5a0ff637728af1",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Packing"
+      ]
+    },
+    "Context": {
+      "path": "normalization/y1/normalization/Context.lean",
+      "sha256": "6e5029d797a08dd0083e12240a94b482a605cf6a908a07e949c773b1b89c26d8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stability"
+      ]
+    },
+    "Control": {
+      "path": "normalization/y1/normalization/Control.lean",
+      "sha256": "15dbb1db568431655ef06f8b7d5560bd0824b3fd56b192a4b8d14151901ed691",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "CopyLinks"
+      ]
+    },
+    "Controlled": {
+      "path": "normalization/y1/normalization/Controlled.lean",
+      "sha256": "263eb3db6944393ef98299894a4e2c2cab2edc796d6edd78a2f676a1d970e864",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Supply"
+      ]
+    },
+    "CopyLinks": {
+      "path": "normalization/y1/normalization/CopyLinks.lean",
+      "sha256": "6bd4c109de26eb6cf971512de2140c5ca9fc375b92abecd8c35a51ea424e3290",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlignMap"
+      ]
+    },
+    "Cover": {
+      "path": "normalization/y1/normalization/Cover.lean",
+      "sha256": "370c915fc542e0cb545b55e2cec1952f2c2f1259b08b576a8b265c27e2f3f109",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Control",
+        "Rank"
+      ]
+    },
+    "Criterion": {
+      "path": "normalization/y1/normalization/Criterion.lean",
+      "sha256": "ee5db968a8075e6d841bbe737358f17c5157a04ddd2e349eaef98af7c9da1eb6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Growing"
+      ]
+    },
+    "Cross": {
+      "path": "normalization/y1/normalization/Cross.lean",
+      "sha256": "babeba28d4b13e247f3294d715de7311153dfcd65bbe797f9d00cb4ac4a88a15",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Pivot"
+      ]
+    },
+    "CrossMark": {
+      "path": "normalization/y1/normalization/CrossMark.lean",
+      "sha256": "afef1e8bbe0b9668c693e47196666a14f2345586f672245c46b261f5e1d40cb7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OldAtCut"
       ]
     },
     "CutAudit": {
@@ -5437,6 +6345,42 @@
         "TBMS.WellOrdering"
       ]
     },
+    "CutSlide": {
+      "path": "normalization/y1/normalization/CutSlide.lean",
+      "sha256": "62777ffbb58eb2e758824ba64c45d0830774df541948444f10efc48b9bd0b937",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Insertion"
+      ]
+    },
+    "Deep": {
+      "path": "normalization/y1/normalization/Deep.lean",
+      "sha256": "0cd88964e5d85445af4dde5922b0b4671eff1055a42ff030017262be8a552884",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Remedy"
+      ]
+    },
+    "Depth": {
+      "path": "normalization/y1/normalization/Depth.lean",
+      "sha256": "d56526d7e8c77dd8b3ff468ab311a715dd3cb562a21bb392cab3cbbac2dda06f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FanSize"
+      ]
+    },
+    "DescendantType": {
+      "path": "normalization/y1/normalization/DescendantType.lean",
+      "sha256": "c87cdb214b6231fb881021017c61d73137c565dfdeac68bcfb68d7eeebcd999c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FromAbove"
+      ]
+    },
     "DeterministicInverse": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/DeterministicInverse.lean",
@@ -5447,6 +6391,15 @@
         "LexicographicTranslation"
       ]
     },
+    "Diagonal": {
+      "path": "normalization/y1/normalization/Diagonal.lean",
+      "sha256": "d8e9ac4b3bda50152f52a403c5091d0db99aed41f9171ca8ecede9a3bdb24046",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Control"
+      ]
+    },
     "DiagramSimulation": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/DiagramSimulation.lean",
@@ -5454,6 +6407,15 @@
       "imports": [
         "Init",
         "NativeRank"
+      ]
+    },
+    "DiffOrder": {
+      "path": "normalization/y1/normalization/DiffOrder.lean",
+      "sha256": "3132c44582b5338e80c1edfb297c60306735b3a30d47702f1912ad2f0cc0ae3e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "NoBetween"
       ]
     },
     "DigitAudit": {
@@ -5475,6 +6437,90 @@
         "OneY.PairPTO.LowerLast"
       ]
     },
+    "Digits": {
+      "path": "normalization/y1/normalization/Digits.lean",
+      "sha256": "caf1344d69bf90ce7634faeb4c907087f7be51b2b634b11abeacc80a3ee21107",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Strength"
+      ]
+    },
+    "Division": {
+      "path": "normalization/y1/normalization/Division.lean",
+      "sha256": "d0f07d3464a05119afa563d97ec0c35d536321006717eefcebb8ccc40c949bd3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowerMove"
+      ]
+    },
+    "Duplicate": {
+      "path": "normalization/y1/normalization/Duplicate.lean",
+      "sha256": "7ec02d31ee5812c36f90201ee82149a7dc2f76f65c1df59f8e6feadfcf686c26",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stability",
+        "Touch"
+      ]
+    },
+    "EarlyRoot": {
+      "path": "normalization/y1/normalization/EarlyRoot.lean",
+      "sha256": "aecbe731c73c369f314692bc72c9b25dbacf7d2ca5b2ea3d6df99abe196c0dd3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ChildTags"
+      ]
+    },
+    "Embedding": {
+      "path": "normalization/y1/normalization/Embedding.lean",
+      "sha256": "bdff458dd871f21768eeab457eae4cf40ac29bbcb982bf2012012cca07b986fc",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tiles",
+        "AlignMap"
+      ]
+    },
+    "EndClass": {
+      "path": "normalization/y1/normalization/EndClass.lean",
+      "sha256": "12eca567d9f1fe5cfac3de50866a8f62792b6ede86f92694ee00d6283ad2fa3c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Classify",
+        "OrderedSlide"
+      ]
+    },
+    "EndStay": {
+      "path": "normalization/y1/normalization/EndStay.lean",
+      "sha256": "6ec3584bb5f4ee6c93881ddd0cc210a5d2f1473c4ef14b3dbbe124dc3a5edccd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ShieldEnd"
+      ]
+    },
+    "Ending": {
+      "path": "normalization/y1/normalization/Ending.lean",
+      "sha256": "4a323fc9b5e90a61b4bef21b7f78c397b0871325e6efdd339ceb3f24fee9a72c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Finish"
+      ]
+    },
+    "Erase": {
+      "path": "normalization/y1/normalization/Erase.lean",
+      "sha256": "726653e7b50743363d5e95c2600fc111ecd73aff0b689983c257ebcac29daa00",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Alert"
+      ]
+    },
     "EveryFloor": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/EveryFloor.lean",
@@ -5483,6 +6529,15 @@
         "Init",
         "NativeFloor",
         "TBMS.PhysicalAccessibility"
+      ]
+    },
+    "Exact": {
+      "path": "normalization/y1/normalization/Exact.lean",
+      "sha256": "86296d62f866f3ca23a3f156040d94fd028dec7a95d68dbc4343d9484ea6d88a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Cancel"
       ]
     },
     "ExecutableTranslation": {
@@ -5494,6 +6549,80 @@
         "MachineNormalize",
         "MachineSeek",
         "VerifiedTranslation"
+      ]
+    },
+    "Existence": {
+      "path": "normalization/y1/normalization/Existence.lean",
+      "sha256": "fb79e0b9bdcf84b0897e778cd08ba8adee6b85023a52acc36ee5b1345c496c78",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Cover",
+        "Diagonal"
+      ]
+    },
+    "Extended": {
+      "path": "normalization/y1/normalization/Extended.lean",
+      "sha256": "12534effc6f00c4d681e02e7b38d18cc834dd35a8f5aa91d141b80b544553206",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Twig"
+      ]
+    },
+    "ExtraLeaf": {
+      "path": "normalization/y1/normalization/ExtraLeaf.lean",
+      "sha256": "5dba7c28aec0d06d2b20d3bbedca00ac09687758f0dd0ba28595e69369f5f739",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Projected"
+      ]
+    },
+    "ExtraRows": {
+      "path": "normalization/y1/normalization/ExtraRows.lean",
+      "sha256": "ce807aea30a32d563df862092b68f1be29d9ff22fca5cfc9164e2f7302632ad6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Frame",
+        "Bridge"
+      ]
+    },
+    "Factor": {
+      "path": "normalization/y1/normalization/Factor.lean",
+      "sha256": "bdf4eadb9bc4ed43398a863a50b23f87bb45795a352d9a01c6017776b4477a47",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Returns"
+      ]
+    },
+    "FanSize": {
+      "path": "normalization/y1/normalization/FanSize.lean",
+      "sha256": "a156022a7296cdf913207433473fc5189b60422ac80819083a1d470301276102",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Score"
+      ]
+    },
+    "Fee": {
+      "path": "normalization/y1/normalization/Fee.lean",
+      "sha256": "74e230da2f6190810938479083d9944b5184ffa9f784090c99e7d90f44042e00",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Price"
+      ]
+    },
+    "Finish": {
+      "path": "normalization/y1/normalization/Finish.lean",
+      "sha256": "5a75c9a20effcaae168c8e1652ecef7663681b3244cad545930bffc5764ac9fa",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Trimmed"
       ]
     },
     "FiniteDemandClosedSupply": {
@@ -5597,6 +6726,27 @@
         "Mathlib.Data.Countable.Basic"
       ]
     },
+    "FiniteRun": {
+      "path": "normalization/y1/normalization/FiniteRun.lean",
+      "sha256": "9a2ba3b3a50d1d5400a555699642e97fb6664490b606511d996b3a64a62e2554",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Launch",
+        "Rewrite",
+        "Existence"
+      ]
+    },
+    "FirstChild": {
+      "path": "normalization/y1/normalization/FirstChild.lean",
+      "sha256": "16de1e23b22de22de1f409ee1626511dbdd0b200e6de28da6634d379bf2ff8b5",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Sample",
+        "MoveLower"
+      ]
+    },
     "FixedCopy": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/FixedCopy.lean",
@@ -5624,6 +6774,24 @@
         "BottomLaw"
       ]
     },
+    "FixedLast": {
+      "path": "normalization/y1/normalization/FixedLast.lean",
+      "sha256": "91448fcc06f0da1b5b5c0e0210ece55fd3484548a1dce4e9af6045df1a2aa730",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FixedPre"
+      ]
+    },
+    "FixedMark": {
+      "path": "normalization/y1/normalization/FixedMark.lean",
+      "sha256": "36579591db3346f4425cae520066c1b9f6998d7035d78877cab6f7ae2a8f5fd3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LeftPart"
+      ]
+    },
     "FixedPower": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/FixedPower.lean",
@@ -5632,6 +6800,15 @@
         "Init",
         "FixedGrowth",
         "FixedRank"
+      ]
+    },
+    "FixedPre": {
+      "path": "normalization/y1/normalization/FixedPre.lean",
+      "sha256": "533910ef50cdb57b80212f3d70e12844d9b7fba85eec389145bf5a2ddcdcaa3e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "EndStay"
       ]
     },
     "FixedRank": {
@@ -5643,6 +6820,15 @@
         "FixedGuard"
       ]
     },
+    "Forest": {
+      "path": "normalization/y1/normalization/Forest.lean",
+      "sha256": "b96775499e207fef1b54016632237b3513880bed60291d91d749fbfed359222e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Funds"
+      ]
+    },
     "ForestWidths": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/ForestWidths.lean",
@@ -5651,6 +6837,43 @@
         "Init",
         "NativeRank",
         "Mathlib.SetTheory.Ordinal.Principal"
+      ]
+    },
+    "Frame": {
+      "path": "normalization/y1/normalization/Frame.lean",
+      "sha256": "1f31ed00958cd2e5fb89afdb4f817c83ecff500bc68ab99934aeb05e696a9090",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Exact"
+      ]
+    },
+    "FreeRun": {
+      "path": "normalization/y1/normalization/FreeRun.lean",
+      "sha256": "b59a91d80fdb29d265068b29eeb669f1c446d7a932b58b3e5ee910b83128f0a4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Runs"
+      ]
+    },
+    "FromAbove": {
+      "path": "normalization/y1/normalization/FromAbove.lean",
+      "sha256": "36d0c8ee7fbed4f8cc3f3b3bdd26b828e14223137b819a6aa3c032198e03f21e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Greatest"
+      ]
+    },
+    "Funds": {
+      "path": "normalization/y1/normalization/Funds.lean",
+      "sha256": "52df6033cc6c39919752470d1a9382ea35ee677fb586379ed6258fcf14119c3a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Allotment",
+        "Criterion"
       ]
     },
     "GapBridge.FiniteAlloc": {
@@ -6878,6 +8101,51 @@
         "GapNext.LocalBudget"
       ]
     },
+    "GapOrigin": {
+      "path": "normalization/y1/normalization/GapOrigin.lean",
+      "sha256": "a0cfa1dea2247f23e57e70d0b90e365b9c10ed054b7b5228b5eb102cab2d6de3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed"
+      ]
+    },
+    "Gate": {
+      "path": "normalization/y1/normalization/Gate.lean",
+      "sha256": "492eaff39f62f289a88c687a2342f1c1fb2e2842db1344acca6468f358620bfb",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Separate"
+      ]
+    },
+    "Gauge": {
+      "path": "normalization/y1/normalization/Gauge.lean",
+      "sha256": "7265ea37bf326e1d98b3fc6a72735a5561b72e7f70f50bd51b663599d188388f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Brighter"
+      ]
+    },
+    "Glue": {
+      "path": "normalization/y1/normalization/Glue.lean",
+      "sha256": "6a34cfb6cc391d1478f8af20c97d75b3191bb6effeb5208f999b678d22061a15",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Bridge"
+      ]
+    },
+    "Greatest": {
+      "path": "normalization/y1/normalization/Greatest.lean",
+      "sha256": "48e753ca2550c7784515f7e5aebb533329577613c9eb6fb287383a41dd20015d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Y1Normalization"
+      ]
+    },
     "GridCopy": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/GridCopy.lean",
@@ -6964,6 +8232,54 @@
         "Init",
         "GridCuts",
         "BottomColumn"
+      ]
+    },
+    "Group": {
+      "path": "normalization/y1/normalization/Group.lean",
+      "sha256": "a9ee72d4dbeb0a0f14ba5452d6f8d8218a7c2472ce72a0b12021bb9caf24c317",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Table"
+      ]
+    },
+    "Growing": {
+      "path": "normalization/y1/normalization/Growing.lean",
+      "sha256": "e264c29689064b6a3f61ed3806ba39179affd0ca29ff69d0cd40af53e496a3e6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Levels"
+      ]
+    },
+    "Guard": {
+      "path": "normalization/y1/normalization/Guard.lean",
+      "sha256": "8d8b3386449bacd892228438e2a7dbdffc2d9478da72c494b9f520b3c6c67a47",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tracks",
+        "Cap"
+      ]
+    },
+    "Held": {
+      "path": "normalization/y1/normalization/Held.lean",
+      "sha256": "640f47aed046488709e1fb6de30d5ef84b8b849fcf2b6291ddf869c26ffc3d04",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stability"
+      ]
+    },
+    "HighAt": {
+      "path": "normalization/y1/normalization/HighAt.lean",
+      "sha256": "a0e80b9936c2a1e4cc11d68702447a28283627915a59c15071862dbab30ea8aa",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Guard",
+        "OrderedMove",
+        "AlignPeak"
       ]
     },
     "IBLP030": {
@@ -7450,6 +8766,35 @@
         "IBLPShift.Run"
       ]
     },
+    "Independent": {
+      "path": "normalization/y1/normalization/Independent.lean",
+      "sha256": "b79344a98d088458dc7fccdea7953a07c77aa7995c3050bbdc3b23f6b302649b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PassShift"
+      ]
+    },
+    "Insertion": {
+      "path": "normalization/y1/normalization/Insertion.lean",
+      "sha256": "161e4ef1ccaa53d3009fb55e677bf07580e233b8120084d1110bdb03cab6d3b0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "RebaseStep",
+        "Virtual"
+      ]
+    },
+    "Inside": {
+      "path": "normalization/y1/normalization/Inside.lean",
+      "sha256": "bc2763c950b015a630b0eede9d33b1a780e02890b143695dd020f85f54639629",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Controlled",
+        "Lower"
+      ]
+    },
     "IntrinsicSections": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/IntrinsicSections.lean",
@@ -7467,6 +8812,25 @@
         "Init",
         "Translation",
         "IntrinsicSections"
+      ]
+    },
+    "Isolated": {
+      "path": "normalization/y1/normalization/Isolated.lean",
+      "sha256": "affc76545b4f0517eb21b9772f84d10a5d6ea88cc3726e877e70e5f17c733405",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Cap"
+      ]
+    },
+    "Joint": {
+      "path": "normalization/y1/normalization/Joint.lean",
+      "sha256": "454f9d8a272693c512d413ff1af041d80e801e20b3747d1fd62e802aafee873f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Clone",
+        "Erase"
       ]
     },
     "Joint.Low": {
@@ -8793,6 +10157,44 @@
         "KPSep.Second"
       ]
     },
+    "KeepLock": {
+      "path": "normalization/y1/normalization/KeepLock.lean",
+      "sha256": "a9ba72e60d3cb4fc85b481fbf5025cd177cc89f73be847eebd8b054114e6c776",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OldLock"
+      ]
+    },
+    "LateChild": {
+      "path": "normalization/y1/normalization/LateChild.lean",
+      "sha256": "36a3c64201b0cb3704d097130503db8aa65426ee164202d370bec045eba3b208",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Redirect",
+        "AfterHead"
+      ]
+    },
+    "Launch": {
+      "path": "normalization/y1/normalization/Launch.lean",
+      "sha256": "554531627051113ceb810341d0c71f550a277af901fdfb05460ad4cc1e811860",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LocalReach",
+        "Gate"
+      ]
+    },
+    "LeftPart": {
+      "path": "normalization/y1/normalization/LeftPart.lean",
+      "sha256": "7d8a2be19308b1c7cf2c707700fd8de261b1cabaf929c351581242b172a018bd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PerColumn"
+      ]
+    },
     "LegalCanonical": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/LegalCanonical.lean",
@@ -8821,6 +10223,15 @@
         "GridPrefix"
       ]
     },
+    "Levels": {
+      "path": "normalization/y1/normalization/Levels.lean",
+      "sha256": "3e766975e493af695cc12f4dcf895e2c26af50a0de4020ee8fb7ff7c26f746c0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FiniteRun"
+      ]
+    },
     "LexicographicTranslation": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/LexicographicTranslation.lean",
@@ -8829,6 +10240,15 @@
         "Init",
         "OrderTypes",
         "TargetOrigin"
+      ]
+    },
+    "LiftEmbedding": {
+      "path": "normalization/y1/normalization/LiftEmbedding.lean",
+      "sha256": "cf85bb6c3d1af9d79220114ead24e2d8795f7e7720d30cabab589984091b403e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Rebase"
       ]
     },
     "LiftFormula": {
@@ -8848,6 +10268,35 @@
       "imports": [
         "Init",
         "RegularLower"
+      ]
+    },
+    "Lineage": {
+      "path": "normalization/y1/normalization/Lineage.lean",
+      "sha256": "a89c70a44c302cade122a6c8d97eb222d2bda69f6db8ebc4f54649c615442072",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FixedLast"
+      ]
+    },
+    "LocalGate": {
+      "path": "normalization/y1/normalization/LocalGate.lean",
+      "sha256": "115f2cf53379ac6488c28e21f371659afa1d6c35f1ab2abe05de977c2a9539ee",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tree",
+        "Mismatch",
+        "NextCol"
+      ]
+    },
+    "LocalReach": {
+      "path": "normalization/y1/normalization/LocalReach.lean",
+      "sha256": "26976c02925d634fd0cafcd3b7701d06e885e7ea44337de88d873fb20583b712",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Shortest"
       ]
     },
     "LocateCap": {
@@ -8930,6 +10379,316 @@
       "imports": [
         "Init",
         "LocateChains"
+      ]
+    },
+    "LowAfter": {
+      "path": "normalization/y1/normalization/LowAfter.lean",
+      "sha256": "325471cdddd3aa3bf4f8b04d8fcbeb37a858b773c5701739e0232d18d59f9bf9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowRaise"
+      ]
+    },
+    "LowAllOrdered": {
+      "path": "normalization/omega-y/normalization/lean/LowAllOrdered.lean",
+      "sha256": "affb4f010231ace7161bccedb1fc03be6603b537c0f5f95fd573be4d39da198c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowOrdered"
+      ]
+    },
+    "LowAnchor": {
+      "path": "normalization/omega-y/normalization/lean/LowAnchor.lean",
+      "sha256": "95da7e0c6ead4ab9e711d34e18116156319518dd6f3e47f609f16e20229a2160",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowFlat"
+      ]
+    },
+    "LowBoard": {
+      "path": "normalization/omega-y/normalization/lean/LowBoard.lean",
+      "sha256": "cfde4b7d70683c5b4c74fd01b50712d6ef545c812083bf4acccac8cbe9fc6aff",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowLayers"
+      ]
+    },
+    "LowBranch": {
+      "path": "normalization/omega-y/normalization/lean/LowBranch.lean",
+      "sha256": "2179912cc9e8f3c8e7dd95e7fe02d99071b95b20e05af0c1541b7e8b7da6d2bf",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowTrace"
+      ]
+    },
+    "LowCarry": {
+      "path": "normalization/omega-y/normalization/lean/LowCarry.lean",
+      "sha256": "0c26b8d76eb159b9158d6cb519f52aef58df52a686fd62e367a656028337a02e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowHole"
+      ]
+    },
+    "LowCeiling": {
+      "path": "normalization/omega-y/normalization/lean/LowCeiling.lean",
+      "sha256": "1ac0e643354e0d8db60342f355897bea9e32fc9b149fb2d202f1eab15bf43484",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowPeak"
+      ]
+    },
+    "LowCode": {
+      "path": "normalization/omega-y/normalization/lean/LowCode.lean",
+      "sha256": "85e51e71db7a0aae8b39a0839e70338210aeb9975a70a085882c14b5a1d59dee",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowRestore"
+      ]
+    },
+    "LowDecrement": {
+      "path": "normalization/omega-y/normalization/lean/LowDecrement.lean",
+      "sha256": "34630067649867e37dad3b4e26992087a597503d67818de1baf9849c20c7e6ea",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowSuffix"
+      ]
+    },
+    "LowEdges": {
+      "path": "normalization/omega-y/normalization/lean/LowEdges.lean",
+      "sha256": "38e2f7853612d4fa55cb7bbaca0da2369650255e84a953fa2002cf108188535a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowBoard"
+      ]
+    },
+    "LowEffective": {
+      "path": "normalization/omega-y/normalization/lean/LowEffective.lean",
+      "sha256": "368b3db6a1b740a889c6c3cd205f52dbd06c68271d3986f0a8ff7b1abc497b8e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowPacket"
+      ]
+    },
+    "LowFlat": {
+      "path": "normalization/omega-y/normalization/lean/LowFlat.lean",
+      "sha256": "e698de676081420a558c99c030f3a0a7c4e7c825f3c65b7eda6f1b7d91221659",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowMarkerImage"
+      ]
+    },
+    "LowHole": {
+      "path": "normalization/omega-y/normalization/lean/LowHole.lean",
+      "sha256": "9620f7395b25ae5f7d9a5c4e64a43a700715fd3812ad4d29d6b23e70408fcf4b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowAnchor"
+      ]
+    },
+    "LowIncoming": {
+      "path": "normalization/omega-y/normalization/lean/LowIncoming.lean",
+      "sha256": "fb59c33742a35e42a5dde7392b71c5afab34dba28e7fc108a5601fd88a9c62a0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowCarry"
+      ]
+    },
+    "LowLayers": {
+      "path": "normalization/omega-y/normalization/lean/LowLayers.lean",
+      "sha256": "69d29634027e019e055fe8855595630373ed498e187e4700eddffb5538d53abd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowBranch"
+      ]
+    },
+    "LowMap": {
+      "path": "normalization/y1/normalization/LowMap.lean",
+      "sha256": "6ae2975ec8f0714fc394e93af944eeadc78fc4ecf72f9db3c06be692dbd39375",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Bridge"
+      ]
+    },
+    "LowMarkerImage": {
+      "path": "normalization/omega-y/normalization/lean/LowMarkerImage.lean",
+      "sha256": "79ec5298831a1d821d3a1e78a0d42c80cd452abc070bd237f25f65c58fe21a50",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowOrigin"
+      ]
+    },
+    "LowMotion": {
+      "path": "normalization/omega-y/normalization/lean/LowMotion.lean",
+      "sha256": "f60b864a86809d2fc42b3590d1d4a771f3e7ac796182dc7841e058be82a9d69a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowRoots"
+      ]
+    },
+    "LowOrdered": {
+      "path": "normalization/omega-y/normalization/lean/LowOrdered.lean",
+      "sha256": "104b5a5f38fdbda4f9adc1780255a5851958620ac9b425c7853c397b909da3de",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowCeiling"
+      ]
+    },
+    "LowOrigin": {
+      "path": "normalization/omega-y/normalization/lean/LowOrigin.lean",
+      "sha256": "9f38d24f2a3a769012822666353f5304c9f8be1ac5e52a6bb9671e66ee101411",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowMotion"
+      ]
+    },
+    "LowPacket": {
+      "path": "normalization/omega-y/normalization/lean/LowPacket.lean",
+      "sha256": "cb9772cd1e0c438c0a002fdda8090e98812d944d03f67c2ecfe089d83a8f9f69",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowCode"
+      ]
+    },
+    "LowPeak": {
+      "path": "normalization/omega-y/normalization/lean/LowPeak.lean",
+      "sha256": "54e3f365af5a30aca2cb8c96928f0f98b865cc7cdb5dd7bf6ccc5f61ca806105",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowDecrement"
+      ]
+    },
+    "LowPrefix": {
+      "path": "normalization/omega-y/normalization/lean/LowPrefix.lean",
+      "sha256": "50807d144c1f629b52718e72ac8572f6a65eaf6cf79b49ef96b025608ae8f365",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowEdges"
+      ]
+    },
+    "LowRaise": {
+      "path": "normalization/y1/normalization/LowRaise.lean",
+      "sha256": "2683d8ccda4254b67caed851f0fa0be859b8f0435662e5e16b62f6dcca384ac9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Raise",
+        "Propagate"
+      ]
+    },
+    "LowReflect": {
+      "path": "normalization/omega-y/normalization/lean/LowReflect.lean",
+      "sha256": "9e79008724f6099b348a2212c310d1f16aa6a9059dd37ddaa450989cd2a4704d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowIncoming"
+      ]
+    },
+    "LowRestore": {
+      "path": "normalization/omega-y/normalization/lean/LowRestore.lean",
+      "sha256": "747259d2790f4fdf3e35cdd8ba5550f764a71ce4155028cfbf6c4d94486615c5",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowAllOrdered"
+      ]
+    },
+    "LowRoots": {
+      "path": "normalization/omega-y/normalization/lean/LowRoots.lean",
+      "sha256": "d0de903fa704ad155bf6a607ef7493a4439a05471c2a77ea781a2c22b4b2e342",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowEffective"
+      ]
+    },
+    "LowStationary": {
+      "path": "normalization/omega-y/normalization/lean/LowStationary.lean",
+      "sha256": "e7d7d5a7059edf54af10c63dffb1b2e9fb8a7b9104207ad6ab201a449e347015",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowReflect"
+      ]
+    },
+    "LowStep": {
+      "path": "normalization/omega-y/normalization/lean/LowStep.lean",
+      "sha256": "14e9a84258c0828c04f70b984a7450d14d46a658ebeddb2a43755bcd2256e13f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowTiles"
+      ]
+    },
+    "LowSuffix": {
+      "path": "normalization/omega-y/normalization/lean/LowSuffix.lean",
+      "sha256": "b10941f0a10cbdd1ab71183aa329a9afdcccafd6510285e88c14c91cf2b8098c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowPrefix"
+      ]
+    },
+    "LowTiles": {
+      "path": "normalization/omega-y/normalization/lean/LowTiles.lean",
+      "sha256": "07b018c0ccf98daf0193f0cb7eb639931ac6149ad179575437afe19033058360",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowStationary"
+      ]
+    },
+    "LowTrace": {
+      "path": "normalization/omega-y/normalization/lean/LowTrace.lean",
+      "sha256": "6fedf1e1d47143a867cc28fb3397cc34c75fc36313761e445aa186cb3ea89844",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaLookup"
+      ]
+    },
+    "Lower": {
+      "path": "normalization/y1/normalization/Lower.lean",
+      "sha256": "e991e87c8f51e70b145cec7fc692b5e1e92adae21d0e048832e94f096fe6445c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowMap",
+        "TableRank",
+        "VirtualRank"
+      ]
+    },
+    "LowerMove": {
+      "path": "normalization/y1/normalization/LowerMove.lean",
+      "sha256": "5ccf1de30d73db82b6ad5e668dd73f5058ee70f39594ad8364da038b1ede0e8f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ApplyClone",
+        "ShiftCover"
       ]
     },
     "MachineDomain": {
@@ -9120,6 +10879,24 @@
         "ClosedTypes"
       ]
     },
+    "MarkMap": {
+      "path": "normalization/y1/normalization/MarkMap.lean",
+      "sha256": "6c57f3b04c21e3611e71b16407263a4ffa4370709b95fa7bdc44398d0db02d48",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Proxy"
+      ]
+    },
+    "Marked": {
+      "path": "normalization/y1/normalization/Marked.lean",
+      "sha256": "10f769f0353515a06b5a13cf4c98b6fe25b4bfa8c998f5e23ff21f69dc8bd363",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Strength"
+      ]
+    },
     "MinimumBands": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/MinimumBands.lean",
@@ -9137,6 +10914,64 @@
       "imports": [
         "Init",
         "MinimumBands"
+      ]
+    },
+    "Mismatch": {
+      "path": "normalization/y1/normalization/Mismatch.lean",
+      "sha256": "c59e30f03c74708d40bb51adb37ffb5b027bf44c20f7e3922567f6483fa1f1ed",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Project",
+        "Period",
+        "Exact"
+      ]
+    },
+    "Mixed": {
+      "path": "normalization/y1/normalization/Mixed.lean",
+      "sha256": "c811a57dc64cfd7a7085e1f81184945496568b9ebfdaa86f26af4a9a341465ef",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "CutSlide"
+      ]
+    },
+    "MoveFunds": {
+      "path": "normalization/y1/normalization/MoveFunds.lean",
+      "sha256": "554a5ff70003654377bcfbfacf63aef4888837182ea7be8c1f93a6633bf5f9da",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Reindex"
+      ]
+    },
+    "MoveLower": {
+      "path": "normalization/y1/normalization/MoveLower.lean",
+      "sha256": "25e52c00b2ddb83b93ef3658b832a98d99266cef6df6ebad46bf79dc3d73d23b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Carry"
+      ]
+    },
+    "MovedMark": {
+      "path": "normalization/y1/normalization/MovedMark.lean",
+      "sha256": "e1f68cd64ba5103e852ee9e6bad1bfdb25b82ef05bca9260cdef6fb9b6ca9107",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PrevTall"
+      ]
+    },
+    "NativeBridge": {
+      "path": "normalization/y1/normalization/NativeBridge.lean",
+      "sha256": "47312239f0cb162a7d5180f7afeef118aea0109896adc6267e80a1e1a179ceb6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Code",
+        "Tiles",
+        "OneY.Dynamics"
       ]
     },
     "NativeFloor": {
@@ -9165,6 +11000,137 @@
         "Init",
         "NativeFloor",
         "ForestWidths"
+      ]
+    },
+    "NewChild": {
+      "path": "normalization/y1/normalization/NewChild.lean",
+      "sha256": "bab521a6e73e84e990995c0df75eb72329fb9ba99b4be3404f9f4c9a185b4d17",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Sample",
+        "MoveLower"
+      ]
+    },
+    "NextCol": {
+      "path": "normalization/y1/normalization/NextCol.lean",
+      "sha256": "12788b8a6caef70baa1e77d0578188db4d508dd6d82f97028ce09f08d3dfde20",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Project",
+        "Raise",
+        "Simulation"
+      ]
+    },
+    "NoBetween": {
+      "path": "normalization/y1/normalization/NoBetween.lean",
+      "sha256": "ca34d1706777270a366fcf2b2cec5e2f1b4548895810cfbd04ff0f7caac7541b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "CompareCols"
+      ]
+    },
+    "OldAtCut": {
+      "path": "normalization/y1/normalization/OldAtCut.lean",
+      "sha256": "1071283857bc1681b2b0d885f5684547411c6c74119b98fb65e41fd03b0dee19",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FixedMark"
+      ]
+    },
+    "OldLock": {
+      "path": "normalization/y1/normalization/OldLock.lean",
+      "sha256": "e5daa673ff85605d505d8f3feedc4440e117be45eab612edb2852d4f7eed3dd6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ExtraLeaf"
+      ]
+    },
+    "OmegaAgreement": {
+      "path": "normalization/omega-y/normalization/lean/OmegaAgreement.lean",
+      "sha256": "e9e816280d13620e6eb6a541fc15164514b6f3c7885de5d5be93ed42104debf6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaBridge"
+      ]
+    },
+    "OmegaBridge": {
+      "path": "normalization/omega-y/normalization/lean/OmegaBridge.lean",
+      "sha256": "5270ef76004c488ae33291d8a5fff462f93c11dbd668d2fea4f7ec8af03518f3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaReach",
+        "DescendantType"
+      ]
+    },
+    "OmegaCut": {
+      "path": "normalization/omega-y/normalization/lean/OmegaCut.lean",
+      "sha256": "1cb7ec9e91427343fd34639a98162da9c73f10130697f00dbbd4e4dc0f87eb11",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaAgreement"
+      ]
+    },
+    "OmegaDomain": {
+      "path": "normalization/omega-y/normalization/lean/OmegaDomain.lean",
+      "sha256": "cb5d83856bc078f62de5d44ff5edcc75ded58c430826baa1093fdf8c8400ce4a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TallEvent"
+      ]
+    },
+    "OmegaLookup": {
+      "path": "normalization/omega-y/normalization/lean/OmegaLookup.lean",
+      "sha256": "d01c44e0afbe0c46acb2eb392bc618cbeaa7e13b49246768b3671b0dc1292cb8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaCut"
+      ]
+    },
+    "OmegaNormal": {
+      "path": "normalization/omega-y/normalization/lean/OmegaNormal.lean",
+      "sha256": "c1a54e36e45c1741d39dfe801a2e21cd8994af6ba74674f90a388c13e56f5b72",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaRank"
+      ]
+    },
+    "OmegaRank": {
+      "path": "normalization/omega-y/normalization/lean/OmegaRank.lean",
+      "sha256": "39f92e52566816ec0ec853769c2c4bb76c22d24b8814a00684916fcbb4d251f3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OneYTruth.OmegaPTO",
+        "Mathlib.SetTheory.Ordinal.Rank"
+      ]
+    },
+    "OmegaReach": {
+      "path": "normalization/omega-y/normalization/lean/OmegaReach.lean",
+      "sha256": "277eef056ae1e0329fbdfb7fb9f096d996b1cbe365c4da7f938be9cea67d43ae",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaNormal"
+      ]
+    },
+    "OmegaTranslate": {
+      "path": "normalization/omega-y/normalization/lean/OmegaTranslate.lean",
+      "sha256": "2261f1ba88711a1d2dd64240db253321c0d4b8488e90115422aa76f1945ce001",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowStep"
       ]
     },
     "OmegaY.Canonical.BottomLegs": {
@@ -28433,6 +30399,15 @@
         "OneYTruth.FiniteSupport"
       ]
     },
+    "OrderCols": {
+      "path": "normalization/y1/normalization/OrderCols.lean",
+      "sha256": "1853beb3fb447a5a366b1cf8854e620b544397bbeb481ae088271df58e0942b2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed"
+      ]
+    },
     "OrderTypes": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/OrderTypes.lean",
@@ -28440,6 +30415,34 @@
       "imports": [
         "Init",
         "IntrinsicTranslation"
+      ]
+    },
+    "OrderedCode": {
+      "path": "normalization/y1/normalization/OrderedCode.lean",
+      "sha256": "8e84d49ac738db9bc0cc99d734b0bd8209e6dbcb8ebddbdd97a2b1da6a4eafab",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Snoc"
+      ]
+    },
+    "OrderedMove": {
+      "path": "normalization/y1/normalization/OrderedMove.lean",
+      "sha256": "4fabf09f09521632e32643fec144f96529339c045ef9032b8f73c848877601b4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OrderedSlide",
+        "Scene"
+      ]
+    },
+    "OrderedSlide": {
+      "path": "normalization/y1/normalization/OrderedSlide.lean",
+      "sha256": "03d6e2d9e2446c135979e218bb696c4016d346d77ae12e3e5789fb789da3d7c8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OrderCols"
       ]
     },
     "OrdinalEquality": {
@@ -28495,6 +30498,52 @@
       "imports": [
         "Init",
         "SideThreshold"
+      ]
+    },
+    "Origins": {
+      "path": "normalization/y1/normalization/Origins.lean",
+      "sha256": "9ffbcfc330c9c572fb8b17302266f88162cbb3130807d9a50829b7b4f7fc9c02",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Independent",
+        "SplitStrength"
+      ]
+    },
+    "OuterCycle": {
+      "path": "normalization/y1/normalization/OuterCycle.lean",
+      "sha256": "0c25a1a4305dcad886993a60bd66c33a929d9a7a3692f34c3d3369dbaa6b2860",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OuterMap"
+      ]
+    },
+    "OuterMap": {
+      "path": "normalization/y1/normalization/OuterMap.lean",
+      "sha256": "a6d3333edcf7330dc451f4e54fe808fc0aa4f2ec2e15a24469f22d1776c34e91",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowMap"
+      ]
+    },
+    "Over": {
+      "path": "normalization/y1/normalization/Over.lean",
+      "sha256": "d14e7ec416a463bffd1ec47577975cb5e82f5d19ec7fc56c2fcdc13e52a841cd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FreeRun"
+      ]
+    },
+    "Packing": {
+      "path": "normalization/y1/normalization/Packing.lean",
+      "sha256": "d09806930bff838776ddbacc2dbeb43eba6d688c0c8ceb4777b273fe7c18606b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Group"
       ]
     },
     "PanelA.Address": {
@@ -29428,6 +31477,110 @@
         "PanelTack.Head"
       ]
     },
+    "Parallel": {
+      "path": "normalization/y1/normalization/Parallel.lean",
+      "sha256": "c473494d8cd486813e79f68b896203a855d8cc87ed38718a33bc4cd1dd106aea",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Isolated"
+      ]
+    },
+    "PassShift": {
+      "path": "normalization/y1/normalization/PassShift.lean",
+      "sha256": "177e92f01c99c85cfa0c0fd2d851f6c48aaee830446851282c6effd20a286453",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Strength"
+      ]
+    },
+    "Paste": {
+      "path": "normalization/y1/normalization/Paste.lean",
+      "sha256": "ff19aaf54c6aad767e229afde4b973d125be8aa14ff5cafeeb24e39cdc937102",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Accept",
+        "LocalGate"
+      ]
+    },
+    "Pattern": {
+      "path": "normalization/y1/normalization/Pattern.lean",
+      "sha256": "81cd9c0fabf4c1220193ff5164367a2aac1be9ad3508c70f683697e67c227bbd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PeakSquare",
+        "SplitControl"
+      ]
+    },
+    "Pay": {
+      "path": "normalization/y1/normalization/Pay.lean",
+      "sha256": "e89b5629257e45cd3dcc1708a333d1748f109bf896d8d47664277168de9ca33f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "EndClass",
+        "LocalGate",
+        "Repetition",
+        "ReplaceSat"
+      ]
+    },
+    "PayEarly": {
+      "path": "normalization/y1/normalization/PayEarly.lean",
+      "sha256": "a108c38057b366a0637a38911ccf433d26f14b7eec60988f86160f2011a6ab85",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "MoveFunds"
+      ]
+    },
+    "Peak": {
+      "path": "normalization/y1/normalization/Peak.lean",
+      "sha256": "9893d92aeb70c07ed79118d7de0192f76c9fc679550270ead3e0a076bbe4c1dd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Table"
+      ]
+    },
+    "PeakMap": {
+      "path": "normalization/y1/normalization/PeakMap.lean",
+      "sha256": "18a4dfc1fb9add88b6bb0bc3d0d591dc57362ab5649c59089df726f10b88469a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tiles"
+      ]
+    },
+    "PeakSquare": {
+      "path": "normalization/y1/normalization/PeakSquare.lean",
+      "sha256": "701b794cf39de7bbc8188b41bed5b33064bc19f508fb7962b0decb5ea6d4d74e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ExtraRows"
+      ]
+    },
+    "PerColumn": {
+      "path": "normalization/y1/normalization/PerColumn.lean",
+      "sha256": "9b7e422e4e71b97c15b811c2f0dc95021ff150bf0f69afb02fa069c1f8651e56",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SegmentTag"
+      ]
+    },
+    "Period": {
+      "path": "normalization/y1/normalization/Period.lean",
+      "sha256": "f42091ff0f847a0e94b3825bee92d569d231d2d81315667adbb873a34b252e04",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Touch"
+      ]
+    },
     "PhysicalAnchors": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/PhysicalAnchors.lean",
@@ -29573,6 +31726,108 @@
         "DeterministicInverse"
       ]
     },
+    "Pick": {
+      "path": "normalization/y1/normalization/Pick.lean",
+      "sha256": "f74794d0fa428dfa6f5a6062d35909a5ba1716746ef6b246f20c30fc66a47d3e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SplitUse"
+      ]
+    },
+    "PickBounds": {
+      "path": "normalization/y1/normalization/PickBounds.lean",
+      "sha256": "777aff44ab44c9e28a3f9cab61c867b5bb382772e923ef9cfc3fef75ea3f452f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Pick"
+      ]
+    },
+    "Pin": {
+      "path": "normalization/y1/normalization/Pin.lean",
+      "sha256": "c3ed40bcfc5934a8929d4246de004098b92dbaed35b45e3ae95018a8525f50de",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Cap"
+      ]
+    },
+    "PinMove": {
+      "path": "normalization/y1/normalization/PinMove.lean",
+      "sha256": "62c22ca3b4a19a2feed16cb576503135df258e9270e9933e053830f02f77eb6f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Sustain"
+      ]
+    },
+    "Pivot": {
+      "path": "normalization/y1/normalization/Pivot.lean",
+      "sha256": "46627c76606e79deebbe9357f59c0fc5a3d3a5e6ac3e50dd5867a3322c250866",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Slice"
+      ]
+    },
+    "Plain": {
+      "path": "normalization/y1/normalization/Plain.lean",
+      "sha256": "f3756274e57da9f74d4cc18caa9cacc77f67da019c66796e30c10852278cf782",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Gate"
+      ]
+    },
+    "Positions": {
+      "path": "normalization/y1/normalization/Positions.lean",
+      "sha256": "27afbd1adf7557a4b2999a900870e075297b00c22684bac548f6e15f165df1be",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Over"
+      ]
+    },
+    "Pressure": {
+      "path": "normalization/y1/normalization/Pressure.lean",
+      "sha256": "32c7b9bf4738953c5f3124468fb2adde33e46824dc384398dca27361fff3b6e8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Deep"
+      ]
+    },
+    "PrevTall": {
+      "path": "normalization/y1/normalization/PrevTall.lean",
+      "sha256": "dd404df9a60ffa7c59880983d666fa741e1515f6bd19bfacbc389bdeb085bf41",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PrevTree"
+      ]
+    },
+    "PrevTree": {
+      "path": "normalization/y1/normalization/PrevTree.lean",
+      "sha256": "2b9b29b2232a7c01de4f35331e16d021ab3a66f9b8e1e3c4426795ecbdd94300",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "CloneEdge",
+        "Routes",
+        "Origins"
+      ]
+    },
+    "Price": {
+      "path": "normalization/y1/normalization/Price.lean",
+      "sha256": "66609d315119f5260918a757958f586a8c654c46688b8cbbe8a77d6c1f5d41a7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Lineage",
+        "Growing"
+      ]
+    },
     "PrincipalLabels": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/PrincipalLabels.lean",
@@ -29590,6 +31845,15 @@
         "Init",
         "PrincipalLabels",
         "TowerPlacement"
+      ]
+    },
+    "Principle": {
+      "path": "normalization/y1/normalization/Principle.lean",
+      "sha256": "0133beed4b080780115ebcfd5d91cb07b74f5c60fe9ba21b27e626051cd15cdd",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Probe"
       ]
     },
     "PrivateCoordinates": {
@@ -29677,6 +31941,74 @@
         "OneY.ForestBridge"
       ]
     },
+    "Probe": {
+      "path": "normalization/y1/normalization/Probe.lean",
+      "sha256": "a73198c5fb32630701cbe8adb7dd72832a76168769e7f64d2e75894da1115bd7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "VirtualRank"
+      ]
+    },
+    "Project": {
+      "path": "normalization/y1/normalization/Project.lean",
+      "sha256": "1f99e0685fba9e54bc570205f4f6cbe44cff684c5e017bc7100fe84ae0a1392b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OrderedCode",
+        "Slice",
+        "OrderedSlide"
+      ]
+    },
+    "Projected": {
+      "path": "normalization/y1/normalization/Projected.lean",
+      "sha256": "5b1120298595e91d4e0c0e4dd558a4d3496d9ac50cbdf9c9ca0b27243c74959a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SpliceFunds"
+      ]
+    },
+    "Projection": {
+      "path": "normalization/y1/normalization/Projection.lean",
+      "sha256": "c6112b17dd587afe23635bf7a54c8ebc3a285a8e2903142c7e9f0a92b795cf2e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Window",
+        "Pattern"
+      ]
+    },
+    "Propagate": {
+      "path": "normalization/y1/normalization/Propagate.lean",
+      "sha256": "e5c8e86a04034902f5dd8bfc3d60dd471b2001ea6c6b855a4fff858733f2c906",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Weakening",
+        "Projection"
+      ]
+    },
+    "Provision": {
+      "path": "normalization/y1/normalization/Provision.lean",
+      "sha256": "97d3dcf3d39c7e4ba5b71234454530e3e51500fd96a546810e8ad7c8e82847ac",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Adopt",
+        "Plain"
+      ]
+    },
+    "Proxy": {
+      "path": "normalization/y1/normalization/Proxy.lean",
+      "sha256": "2fedb5dedeeb0fa670d8b9149dffb9b0a6c8df7cb8381de1c81ba717b56e98ec",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Parallel"
+      ]
+    },
     "PublicColumns": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/PublicColumns.lean",
@@ -29684,6 +32016,25 @@
       "imports": [
         "Init",
         "PrivateWindow"
+      ]
+    },
+    "Raise": {
+      "path": "normalization/y1/normalization/Raise.lean",
+      "sha256": "aa031f291dd708348d369c7ea957f3e484a5d7469bd31c67557c212f607857d7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Virtual"
+      ]
+    },
+    "Rank": {
+      "path": "normalization/y1/normalization/Rank.lean",
+      "sha256": "77639c5174a48ae5a1f2f7a6ac1465801404647493d0158cee4423fd29b8006e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OneYTruth.ActualWellOrdering",
+        "Mathlib.SetTheory.Ordinal.Rank"
       ]
     },
     "RapidNormalize": {
@@ -29704,6 +32055,18 @@
         "Init",
         "RapidNormalize",
         "CachedTranslation"
+      ]
+    },
+    "Reach": {
+      "path": "normalization/y1/normalization/Reach.lean",
+      "sha256": "142d0490faae37e9d2c058492abb299dcf9e9debddb03832fe0c37e8a8d13e58",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Prefix",
+        "OneY.RootIndexed.SpliceGeometry",
+        "OneY.ExpansionCanonical",
+        "OneY.ExpansionOrder"
       ]
     },
     "ReadAdjacent": {
@@ -30421,6 +32784,64 @@
         "Bridge.Reflection"
       ]
     },
+    "RearFunds": {
+      "path": "normalization/y1/normalization/RearFunds.lean",
+      "sha256": "a34953d16af424c9f8903fd93de5c39d63c9a9eac060f8d9c583e8c806bf4a83",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SplitPayment"
+      ]
+    },
+    "Rebase": {
+      "path": "normalization/y1/normalization/Rebase.lean",
+      "sha256": "dcbabf3b6d690f5df1b3182c412d7f4359b46aa0964ce2c1df8150019b15c3a0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Embedding",
+        "PeakMap"
+      ]
+    },
+    "RebaseRank": {
+      "path": "normalization/y1/normalization/RebaseRank.lean",
+      "sha256": "b76722e0ec3179f2cde2e5aeacd87ecdfe8600ff0e1c849fb0d1909552e03c2b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TableRank",
+        "RebaseStep"
+      ]
+    },
+    "RebaseStep": {
+      "path": "normalization/y1/normalization/RebaseStep.lean",
+      "sha256": "47d3ff26c3363b134f9c0b877a87088aea1ea67d0c6384510a85a8064c75a5f3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LiftEmbedding",
+        "Simulation"
+      ]
+    },
+    "Redirect": {
+      "path": "normalization/y1/normalization/Redirect.lean",
+      "sha256": "1400c15ee85dee2a4d45136fd146970f0dc7908b62a2309ddbe309107847f24c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "RearFunds"
+      ]
+    },
+    "Reduction": {
+      "path": "normalization/y1/normalization/Reduction.lean",
+      "sha256": "4da937057f29988cd2269d0ed300d98ce6101cda0bba51bf818d9a128ba92930",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Tail",
+        "OneY.ExpansionCompute"
+      ]
+    },
     "RefinementAudit": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/RefinementAudit.lean",
@@ -30429,6 +32850,15 @@
         "Init",
         "BMAcc",
         "RowRefinement"
+      ]
+    },
+    "Regular": {
+      "path": "normalization/y1/normalization/Regular.lean",
+      "sha256": "388df110dab4fb30119f80fbaed5b4b84b52e38496ae06773caaf403b493d804",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Positions"
       ]
     },
     "RegularBands": {
@@ -30549,6 +32979,15 @@
         "RegularLeaf"
       ]
     },
+    "Reindex": {
+      "path": "normalization/y1/normalization/Reindex.lean",
+      "sha256": "bf52ceac43d03b92e3c81bbc442cf287bb34b61487d6fd660bba74c671838898",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AcrossRun"
+      ]
+    },
     "RelativeBridge": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/RelativeBridge.lean",
@@ -30557,6 +32996,83 @@
         "Init",
         "CutAudit",
         "Mathlib.SetTheory.Ordinal.Rank"
+      ]
+    },
+    "Remedy": {
+      "path": "normalization/y1/normalization/Remedy.lean",
+      "sha256": "e1f71aa7de1e26d658088554ffc4e2c3580fdb5aef0c015c5c040b6f43a103d8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "HighAt",
+        "SplitControl",
+        "Walk"
+      ]
+    },
+    "Repetition": {
+      "path": "normalization/y1/normalization/Repetition.lean",
+      "sha256": "181a41208b9332ed6ae374aa5a6adda4b0f8390b0b7e27257db808638b7a2c4c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Projection"
+      ]
+    },
+    "ReplaceSat": {
+      "path": "normalization/y1/normalization/ReplaceSat.lean",
+      "sha256": "f1d901c5826182388d6d87ed1599cf833b39454454a51f2876eee8de8329ae19",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SeamBound",
+        "Splice"
+      ]
+    },
+    "Retain": {
+      "path": "normalization/y1/normalization/Retain.lean",
+      "sha256": "8e6f7b29c13c10f651c9f0f81efb4c4fecae18d3df808ae7184b86763205a46f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Available"
+      ]
+    },
+    "Retained": {
+      "path": "normalization/y1/normalization/Retained.lean",
+      "sha256": "4518e54b292336f12fba78e1fe9744d75249ba9baf9ba6c8d23a35eaca29122e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Sibling",
+        "Walk"
+      ]
+    },
+    "Returns": {
+      "path": "normalization/y1/normalization/Returns.lean",
+      "sha256": "4a9ebe8326f440a8a23b8ec15ec4ceef7c9ba61a9e84fbc6e4af7026c231ab82",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stream",
+        "Scan"
+      ]
+    },
+    "Rewrite": {
+      "path": "normalization/y1/normalization/Rewrite.lean",
+      "sha256": "b7d3a62e20256989d1e8f1ae05179da643e5d417c4dc133facfc71e073fdae22",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Space"
+      ]
+    },
+    "Rise": {
+      "path": "normalization/y1/normalization/Rise.lean",
+      "sha256": "f7b62aca98e9dd3df704069c61c9019b9a172fe262cc916fb534af550f8896df",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Regular"
       ]
     },
     "RiseBase": {
@@ -30730,6 +33246,26 @@
         "RiseDistance"
       ]
     },
+    "Risk": {
+      "path": "normalization/y1/normalization/Risk.lean",
+      "sha256": "397ed8a54860b5b29a3eea70d64afc1c1777525b108260b9e0f0d28ae48ba25b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Window",
+        "HighAt",
+        "Paste"
+      ]
+    },
+    "Routes": {
+      "path": "normalization/y1/normalization/Routes.lean",
+      "sha256": "2e02a792664daa48bb8fead290f720e044963b33af0c8861608521ad5cb4b4e1",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Independent"
+      ]
+    },
     "RowBoth": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/RowBoth.lean",
@@ -30841,6 +33377,465 @@
         "RowPrefix"
       ]
     },
+    "Runs": {
+      "path": "normalization/y1/normalization/Runs.lean",
+      "sha256": "bac019e255c72ef9d118cd0290278166dc83c99ef14dfb30f18cdcc0bb64bc14",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Retain"
+      ]
+    },
+    "Sample": {
+      "path": "normalization/y1/normalization/Sample.lean",
+      "sha256": "187e491d5178cc9c88eaea176a6d9291787fcf7dddeacadda26d979f4b7cf647",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Extended"
+      ]
+    },
+    "Saturated": {
+      "path": "normalization/y1/normalization/Saturated.lean",
+      "sha256": "0e36e32eb0ba890599dba557959e3a0a613ae6f33e114225e0ca3995ea56f83f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowAfter"
+      ]
+    },
+    "ScaleActual": {
+      "path": "normalization/omega-y/normalization/lean/ScaleActual.lean",
+      "sha256": "757bfce5463cbb68143e0fa3e347a9c322135ae296619551c57be93f20416080",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleCode"
+      ]
+    },
+    "ScaleAddress": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAddress.lean",
+      "sha256": "8c68393155efd257742c1abdf70cbedb43dc30ac43a4bfbaaba59155f965be99",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleOrder"
+      ]
+    },
+    "ScaleAdjoin": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAdjoin.lean",
+      "sha256": "ff8d93b809286254b9ec8285d994ed9d0c4a137894fa1bdbb11d5f658665d60e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleImage"
+      ]
+    },
+    "ScaleBetween": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBetween.lean",
+      "sha256": "a7847067884ed859492789b45a100d2a8f0a6fb2636485c5e1b529cc3f51ad57",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleDescent"
+      ]
+    },
+    "ScaleBuild": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBuild.lean",
+      "sha256": "6d43b7eade721cb2b78545a23012bb6a4188a40defb12b983a65e2f0613c4472",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleUnique"
+      ]
+    },
+    "ScaleCancel": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCancel.lean",
+      "sha256": "a1d70ca8a197d802f2391b3e04e5a34b439510ae04bb9a66aea9e214bcd6c87d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleVirtual"
+      ]
+    },
+    "ScaleCeiling": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCeiling.lean",
+      "sha256": "b2099b87abdc12d12768caa42653595e167e986995d61fb44da4aff93bbb9991",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaDomain"
+      ]
+    },
+    "ScaleChain": {
+      "path": "normalization/omega-y/normalization/lean/ScaleChain.lean",
+      "sha256": "8d85c5f42b05e8d1e31e53602c7fbf9fd4656c802bf713ab6007d12b9119cf23",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleRound"
+      ]
+    },
+    "ScaleCode": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCode.lean",
+      "sha256": "aa4682b0358787f355f6f0fef9679dc9e749a96f79a2bfb78681c0de7a093853",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleTiles"
+      ]
+    },
+    "ScaleCompare": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCompare.lean",
+      "sha256": "f7bd704bcb455b2307546f9051f79a7f57451963b9d695ebda98bc47767ed69b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleCancel"
+      ]
+    },
+    "ScaleCompose": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCompose.lean",
+      "sha256": "2545117c3e9f31c6493cb2ce73c8f1f673a5c2951b77794d1438f6407549e658",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleIncoming"
+      ]
+    },
+    "ScaleDescent": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDescent.lean",
+      "sha256": "6e4fa59c869143a59296752eca630b47c4f02dd1bc1b04c83dad7318357593a5",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleActual"
+      ]
+    },
+    "ScaleDiagonal": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDiagonal.lean",
+      "sha256": "f4bc46c6b4b129f5c4c49314bb30eb1948d07a2447e4ffaae5ad570d8652d06e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleSimulation"
+      ]
+    },
+    "ScaleDom": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDom.lean",
+      "sha256": "a69171a21818969cd19b33c1c1e0cf8b910fcf4d4de825461d97412e59165d41",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScalePut"
+      ]
+    },
+    "ScaleEmbedding": {
+      "path": "normalization/omega-y/normalization/lean/ScaleEmbedding.lean",
+      "sha256": "7ae1877a33e701ce4868841cad3515b31d2fd89f54d948ea9f8e1379ecb1b3f2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleEquiv"
+      ]
+    },
+    "ScaleEquiv": {
+      "path": "normalization/omega-y/normalization/lean/ScaleEquiv.lean",
+      "sha256": "09da74925a4e5a4724e21183e0503416283ec2f09dd4683a6891c5332fa17b3b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleBuild"
+      ]
+    },
+    "ScaleExtend": {
+      "path": "normalization/omega-y/normalization/lean/ScaleExtend.lean",
+      "sha256": "919e8cb091a2c438b2f2e0c540d1e65c0e8239623b1d69d270d6e03b2faa1b53",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleSpan"
+      ]
+    },
+    "ScaleFinite": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFinite.lean",
+      "sha256": "42cccf7ec7799ae822c246e7e7665ef0caf454e413936d0f6523e80e4df0b51c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleRepresentation"
+      ]
+    },
+    "ScaleGap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGap.lean",
+      "sha256": "f296686cb6a6d2e6967b76154c0673bdd1c85cca2db4ff62a445fe9760565fa2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleChain"
+      ]
+    },
+    "ScaleImage": {
+      "path": "normalization/omega-y/normalization/lean/ScaleImage.lean",
+      "sha256": "1d265af22b8c070e1b15776297071c3603714288ad555daca431d84fe01c7ab6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleFinite"
+      ]
+    },
+    "ScaleIncoming": {
+      "path": "normalization/omega-y/normalization/lean/ScaleIncoming.lean",
+      "sha256": "b1610d191bb05f85b9386c6107fc05a5972e21deb1bbdbd7f742aa29d082de3a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleTransport"
+      ]
+    },
+    "ScaleInterleave": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInterleave.lean",
+      "sha256": "7990e6a0675500877a3a586c9466cc2ad60ebd1b1430a50d02eda228bab0eeef",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleName"
+      ]
+    },
+    "ScaleMap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMap.lean",
+      "sha256": "1a3fe67dea807f2e7edddce6067d337a9285179d1210c1856e5c9da369cbb62d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleSeam"
+      ]
+    },
+    "ScaleMappedPeak": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMappedPeak.lean",
+      "sha256": "c539b00576ea9aad7830d205231ad5c4bb29dfaef09dd35c2afc1390750a3f87",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleRank"
+      ]
+    },
+    "ScaleName": {
+      "path": "normalization/omega-y/normalization/lean/ScaleName.lean",
+      "sha256": "a90f0917ee13f961ff31b6f8df7baae46b825e3dbf77550dac982ec4ecd1d1b4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleAddress"
+      ]
+    },
+    "ScaleOpen": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOpen.lean",
+      "sha256": "48373f8f7364a7cc5f3d30776c6ad4fcbb36a11fabbc64c40770d88f49500438",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleMappedPeak"
+      ]
+    },
+    "ScaleOrder": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOrder.lean",
+      "sha256": "b5f8a0c0a09dd73426c452b925bffeb1170d21472d3587179ad814499cbf1e1f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleCeiling"
+      ]
+    },
+    "ScaleOver": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOver.lean",
+      "sha256": "710f88a1b53eee32ba0ecc17904d0c125d3c4a26ceb0b65a76bb0add010c2a0b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleCompare"
+      ]
+    },
+    "ScalePacket": {
+      "path": "normalization/omega-y/normalization/lean/ScalePacket.lean",
+      "sha256": "38017452b1ddd5ce04076c6786709da4713b8b74260c1ecd086287ed60d67ea7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleExtend"
+      ]
+    },
+    "ScalePeak": {
+      "path": "normalization/omega-y/normalization/lean/ScalePeak.lean",
+      "sha256": "b51c2d420f33c73c4daaff7d40b2ad7198a47ca4375dbdd438392d78143000c3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleDom"
+      ]
+    },
+    "ScalePeriod": {
+      "path": "normalization/omega-y/normalization/lean/ScalePeriod.lean",
+      "sha256": "9ee77ee438b4378890d9183aa4f29e24e6f8018591098d120db982cafd10493b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScalePositions"
+      ]
+    },
+    "ScalePositions": {
+      "path": "normalization/omega-y/normalization/lean/ScalePositions.lean",
+      "sha256": "1a3e6b4b38d186e31201a2bbb0bec7f5d1d3d8ef1f203fadcddf9665dca12a63",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleOver"
+      ]
+    },
+    "ScalePrefix": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrefix.lean",
+      "sha256": "49e6f775b530be06801be6045b85d7ace22a47ae0d0d0d46aa81fe2e9d292d5f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleRead"
+      ]
+    },
+    "ScalePut": {
+      "path": "normalization/omega-y/normalization/lean/ScalePut.lean",
+      "sha256": "bbe2a18a171265b26552d9970b6602006cd8e65cb0e4e5a235d911c0b915d6d5",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScalePrefix"
+      ]
+    },
+    "ScaleRank": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRank.lean",
+      "sha256": "8817fefc680a71941ff40749d1c06cc78c685f5169884cb47064f33cf3687eb3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleDiagonal"
+      ]
+    },
+    "ScaleRead": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRead.lean",
+      "sha256": "594395734f2843ad7f6f42adabf5495a223ace4d7d994c45513b31c6dbc3939d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleTable"
+      ]
+    },
+    "ScaleRepresentation": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRepresentation.lean",
+      "sha256": "cc4fa7eddddd935a8352f167eed1cc4c2ae06e4c14f5a8dee383d5352e254d93",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleBetween"
+      ]
+    },
+    "ScaleRound": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRound.lean",
+      "sha256": "b8a4111bdb915883d53e5f064bb730d62eb2886082c040104f4f456e68d9d822",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleMap"
+      ]
+    },
+    "ScaleSeam": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSeam.lean",
+      "sha256": "81a64a0b01576f761b397da5ceb46299b5fa800fbdda8449cb2918c47238f4ac",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScalePeak"
+      ]
+    },
+    "ScaleSimulation": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSimulation.lean",
+      "sha256": "51f6e700f135f0d16a11d8a4b76157cd8059afcd3988863b6906c6d37236143c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleSquare"
+      ]
+    },
+    "ScaleSpan": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSpan.lean",
+      "sha256": "33a9066e84cb1538dab66721763e1bf5877ca6f670fe719b3c93131666b1c2f1",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleGap"
+      ]
+    },
+    "ScaleSquare": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSquare.lean",
+      "sha256": "3180813d8c23c2f5f7409173a5b86fcfab9d701cfd3caa31f268965d7351fb57",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleEmbedding"
+      ]
+    },
+    "ScaleTable": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTable.lean",
+      "sha256": "54ceb3c9bfbcd83115540849577e1435be89c0e67d68435d1328cf3ed4c62d5b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleInterleave"
+      ]
+    },
+    "ScaleTiles": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTiles.lean",
+      "sha256": "04d574ddbc0efabcd7007a0ac6ec0a9054f23c25246269c931da9deb550ca6e3",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleCompose"
+      ]
+    },
+    "ScaleTransport": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTransport.lean",
+      "sha256": "b04f2a3a3cc70371e46fa5da157dd785784147e9d62d9da74ca878c071d36ec2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScalePacket"
+      ]
+    },
+    "ScaleUnique": {
+      "path": "normalization/omega-y/normalization/lean/ScaleUnique.lean",
+      "sha256": "48de56105f65e74436e7074153b585b8757ee067bba3043699a582c43a22de49",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleAdjoin"
+      ]
+    },
+    "ScaleVirtual": {
+      "path": "normalization/omega-y/normalization/lean/ScaleVirtual.lean",
+      "sha256": "91afeb4f30128eb33806a202a0ff5800cd506c6b349cd4b6a1f9fa64edce45ca",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScaleOpen"
+      ]
+    },
+    "Scan": {
+      "path": "normalization/y1/normalization/Scan.lean",
+      "sha256": "f5edd76db38bafea3a2dabc4ecdc1a148b98180288269612fcd540e3250f59ba",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ScanPath"
+      ]
+    },
     "ScanHeads": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/ScanHeads.lean",
@@ -30848,6 +33843,154 @@
       "imports": [
         "Init",
         "ReadScan"
+      ]
+    },
+    "ScanPath": {
+      "path": "normalization/y1/normalization/ScanPath.lean",
+      "sha256": "0ef7e61c61ae1e060ab242bc50abe939abfd960b5b4abf82a8441e98c2b47e77",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Reduction"
+      ]
+    },
+    "Scene": {
+      "path": "normalization/y1/normalization/Scene.lean",
+      "sha256": "888902683643fe176c348b3250a87f55fb55d9bb49e156ce832572438607e44b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stability",
+        "Context",
+        "Commuting"
+      ]
+    },
+    "Score": {
+      "path": "normalization/y1/normalization/Score.lean",
+      "sha256": "9bc560c8c6bd30b391281824313b93a4a0c74da9ad800b119d4e8ef3931c7c09",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Bar"
+      ]
+    },
+    "Seam": {
+      "path": "normalization/y1/normalization/Seam.lean",
+      "sha256": "d00f4a0efbc34841abde975eee8343831fb53d189863cf43637dd7b8a17ea618",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Arc"
+      ]
+    },
+    "SeamBound": {
+      "path": "normalization/y1/normalization/SeamBound.lean",
+      "sha256": "2108ee7e0dde601836b0789197d69e8aebe2996bf5ffa964b15d279a85b95f7f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PinMove"
+      ]
+    },
+    "SeamRows": {
+      "path": "normalization/y1/normalization/SeamRows.lean",
+      "sha256": "ac6aa6019fef64dc8ec6349b4b1ed5cab6eac5feec71e6cfc6d674ffa6e717c4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Marked",
+        "Rewrite"
+      ]
+    },
+    "SegRows": {
+      "path": "normalization/y1/normalization/SegRows.lean",
+      "sha256": "6857cdada14f17a4b6fc2d0ab6ff37abc983bf6bcc27500472f6b1ff3bdd7c5f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Segment"
+      ]
+    },
+    "Segment": {
+      "path": "normalization/y1/normalization/Segment.lean",
+      "sha256": "3bfe6d2a0778745cc522d33513ed124869eea13c8f9462cbaa80b0866168ddc2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TailTags"
+      ]
+    },
+    "SegmentTag": {
+      "path": "normalization/y1/normalization/SegmentTag.lean",
+      "sha256": "174521ca5922d01413cecba27e39fc8f0a7c45bafc374ac2d129030bca710d10",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SegRows"
+      ]
+    },
+    "Separate": {
+      "path": "normalization/y1/normalization/Separate.lean",
+      "sha256": "d331683340563358831714c27d0e65a056d5ced73f3517f1216e06c57ff862f0",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "FreeRun"
+      ]
+    },
+    "ShieldEnd": {
+      "path": "normalization/y1/normalization/ShieldEnd.lean",
+      "sha256": "a69c616b3d2c3204769633ab5ba4fdc2a890eb85b65ae1865f9353bc40d56873",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "EarlyRoot"
+      ]
+    },
+    "ShiftCover": {
+      "path": "normalization/y1/normalization/ShiftCover.lean",
+      "sha256": "02ab70b9e5ec95003dd4ec24423361353a7a09aea40ab712bc172dbb5b8ea5c5",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Frame",
+        "LiftEmbedding"
+      ]
+    },
+    "ShiftPair": {
+      "path": "normalization/y1/normalization/ShiftPair.lean",
+      "sha256": "86452c0d5832e68067fecfd7214a21c7238f3407dda6266884c3272735de489a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Launch"
+      ]
+    },
+    "Shortest": {
+      "path": "normalization/y1/normalization/Shortest.lean",
+      "sha256": "9816f27379c55bec31534b99f7a5034242d23cb3c8d469ddf9199f9fa413fa33",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Factor"
+      ]
+    },
+    "Sibling": {
+      "path": "normalization/y1/normalization/Sibling.lean",
+      "sha256": "dc39d082add097b866e9c4893052d3a2c620f846be3fabf49bcf6bccfe96f3bf",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Absorb"
+      ]
+    },
+    "SiblingFunds": {
+      "path": "normalization/y1/normalization/SiblingFunds.lean",
+      "sha256": "c4f9aa350d1a09d69a929b465e80765c591e5235afe389f72bc67fc792a969ed",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PayEarly"
       ]
     },
     "SideThreshold": {
@@ -30858,6 +34001,161 @@
         "Init",
         "LiftFormula",
         "ZeroY.Forest.Blocker"
+      ]
+    },
+    "Simulation": {
+      "path": "normalization/y1/normalization/Simulation.lean",
+      "sha256": "b4ce19419fac34d2a3cda419237db84812cc56126b9e4581aaa5ed599c3d88b4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Transfer",
+        "OneY.Dynamics"
+      ]
+    },
+    "Slice": {
+      "path": "normalization/y1/normalization/Slice.lean",
+      "sha256": "56df59d053f097515940b2ab9a1ffb39a57f596334e6a7f204a9e62099ffe3d7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "DiffOrder"
+      ]
+    },
+    "Slide": {
+      "path": "normalization/y1/normalization/Slide.lean",
+      "sha256": "73468ffd4144880d75f418b0661663eed578d873fc4b82a6fa56beb5bb96c11d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Composition",
+        "Peak"
+      ]
+    },
+    "Snoc": {
+      "path": "normalization/y1/normalization/Snoc.lean",
+      "sha256": "67e78db563e856883128c907a292e5aa09cb23f45718e645fa0ae31d3131b6fc",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Adjacent",
+        "NativeBridge",
+        "NoBetween"
+      ]
+    },
+    "Space": {
+      "path": "normalization/y1/normalization/Space.lean",
+      "sha256": "339c05be2f20122d730953395eb948c26384392569e1486448069734a0a98a17",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "NewChild",
+        "FirstChild"
+      ]
+    },
+    "Spacer": {
+      "path": "normalization/y1/normalization/Spacer.lean",
+      "sha256": "0a38e663c0227fd986c104d12cffec55432c67674686a6c508013cdd1cf9ecb6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Stages"
+      ]
+    },
+    "Splice": {
+      "path": "normalization/y1/normalization/Splice.lean",
+      "sha256": "a7db2a148e75c848b0d525aaeaa6da04de8ac5b7addf72d11b9bac32a46872f9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Pressure",
+        "PinMove"
+      ]
+    },
+    "SpliceFunds": {
+      "path": "normalization/y1/normalization/SpliceFunds.lean",
+      "sha256": "902c85c1f81a5c0f5be287d9412ca99481480e19ed0affe17d9f75b0e27562ef",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LateChild"
+      ]
+    },
+    "SplitCapacity": {
+      "path": "normalization/y1/normalization/SplitCapacity.lean",
+      "sha256": "e1f3430b86d1c9788ef475351c0ef541635791d3dc6888ff9ed33a989a46e63e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SiblingFunds"
+      ]
+    },
+    "SplitControl": {
+      "path": "normalization/y1/normalization/SplitControl.lean",
+      "sha256": "60cef7c36ca84935171701bac5e330dc818fad3ae81a87193f9ee081aa9e0d7c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlignPeak",
+        "Upper"
+      ]
+    },
+    "SplitPayment": {
+      "path": "normalization/y1/normalization/SplitPayment.lean",
+      "sha256": "a39a2f75c6b5b365e97c675758e2faf95dd4189eaf070f3707c9b68728dbcb74",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SplitThreshold"
+      ]
+    },
+    "SplitStrength": {
+      "path": "normalization/y1/normalization/SplitStrength.lean",
+      "sha256": "bb7964582a1647a716e6bf43ad9399c9cda22281bc024ee28666fe9c5ffd9a15",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "BranchLow"
+      ]
+    },
+    "SplitThreshold": {
+      "path": "normalization/y1/normalization/SplitThreshold.lean",
+      "sha256": "1dcd85b2d133b9c7320cbed47e90eefbdacfb4ca96117a74642e09ac6e8c7e1b",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SplitCapacity"
+      ]
+    },
+    "SplitUse": {
+      "path": "normalization/y1/normalization/SplitUse.lean",
+      "sha256": "09568f2c3a936e6857f09556c7451bf9bdbb4c78ff7db37edc4e2ce64900a0f8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Provision"
+      ]
+    },
+    "Stability": {
+      "path": "normalization/y1/normalization/Stability.lean",
+      "sha256": "232bafef6b514068ff15d41138066dd20374586a92e9c3fb77dbfe76bea9a437",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed",
+        "Principle",
+        "RebaseRank"
+      ]
+    },
+    "Stages": {
+      "path": "normalization/y1/normalization/Stages.lean",
+      "sha256": "8bebc8181221644219df0436c8a565fc33e1a3de3d7d72ee659911d3a554f40a",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "LowAfter",
+        "ShiftCover",
+        "Retained"
       ]
     },
     "StairColumns": {
@@ -30887,6 +34185,24 @@
       "imports": [
         "Init",
         "CanonicalRank"
+      ]
+    },
+    "Stream": {
+      "path": "normalization/y1/normalization/Stream.lean",
+      "sha256": "a7eebf05e00100e552c90f8dfee199d1e4f6ddae393b65df6e1a2e576af04ed6",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Rise"
+      ]
+    },
+    "Strength": {
+      "path": "normalization/y1/normalization/Strength.lean",
+      "sha256": "925598b2c7a632e4e27ac1023dcd875fd88584def1a1e7f5d6e730cf5c062aa9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "ShiftPair"
       ]
     },
     "Strong.Clock": {
@@ -31288,6 +34604,27 @@
         "Init",
         "StrongUpper.Scheme",
         "Bridge.External"
+      ]
+    },
+    "Supply": {
+      "path": "normalization/y1/normalization/Supply.lean",
+      "sha256": "1e6e78ead0846f3e3f82933bccfd2ab7bda84cf0d2b4a5d4bf490e07e7b81540",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Absorb",
+        "Anchor"
+      ]
+    },
+    "Sustain": {
+      "path": "normalization/y1/normalization/Sustain.lean",
+      "sha256": "c62fbfe49b121d55fb3849fa8bd0253948d803979c4670b71c5806059adcaef2",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Saturated",
+        "Window",
+        "Pin"
       ]
     },
     "TBMS.Bands": {
@@ -32188,6 +35525,98 @@
         "TR.Anchor"
       ]
     },
+    "Table": {
+      "path": "normalization/y1/normalization/Table.lean",
+      "sha256": "34950da12e2c2124e32e0851edb3b8dc1cccc7d494463a74cc718b7f95bb5b08",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Band"
+      ]
+    },
+    "TableRank": {
+      "path": "normalization/y1/normalization/TableRank.lean",
+      "sha256": "6e9b5942624f0e29f2e8dc17c399040d12adf85c60577d07bf527bacc52fee47",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "NativeBridge",
+        "Simulation",
+        "Rank"
+      ]
+    },
+    "Tail": {
+      "path": "normalization/y1/normalization/Tail.lean",
+      "sha256": "fb9a5dc6b895eb7e4a481265df9751f9e3a04c67c565f84f3fe2cb6cd8c7d47d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Blocks"
+      ]
+    },
+    "TailTags": {
+      "path": "normalization/y1/normalization/TailTags.lean",
+      "sha256": "98849a5083712b5e446adbfebc96fb9d4ffaa1d8af91088b346b0fbeb60c0a80",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "MovedMark"
+      ]
+    },
+    "Tall": {
+      "path": "normalization/y1/normalization/Tall.lean",
+      "sha256": "9a07d86e2fe9dbda8b29593a5f82ca220dd81216254200b768ce7282098a310d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Risk"
+      ]
+    },
+    "TallAnchor": {
+      "path": "normalization/omega-y/normalization/lean/TallAnchor.lean",
+      "sha256": "a5a48cde402c026dfbdead5b204134c7441b433765fbb6e854b61d96ca1b40f8",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "OmegaTranslate"
+      ]
+    },
+    "TallBound": {
+      "path": "normalization/omega-y/normalization/lean/TallBound.lean",
+      "sha256": "433eb6124f926cefadadec9c7917c27477c06071bbecb666a626bf02a1030677",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TallRepeat"
+      ]
+    },
+    "TallEvent": {
+      "path": "normalization/omega-y/normalization/lean/TallEvent.lean",
+      "sha256": "f988584730d265b4999f8be818c16918cc11d8a05773252844f7e85e8dcc1f2f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TallBound"
+      ]
+    },
+    "TallRepeat": {
+      "path": "normalization/omega-y/normalization/lean/TallRepeat.lean",
+      "sha256": "8efad0308649214d19d7dee223adfd76b945b4eca25a3d18363602b96f392aa9",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TallRoot"
+      ]
+    },
+    "TallRoot": {
+      "path": "normalization/omega-y/normalization/lean/TallRoot.lean",
+      "sha256": "d2a06e12ce899013e794354bfe15a44d4d3f28e9175f4bf38806c9c847e5f398",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TallAnchor"
+      ]
+    },
     "TargetOrigin": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/TargetOrigin.lean",
@@ -32196,6 +35625,15 @@
         "Init",
         "CutAudit",
         "OneY.ExpansionCompute"
+      ]
+    },
+    "Termination": {
+      "path": "normalization/y1/normalization/Termination.lean",
+      "sha256": "0d443933d711e0fd547a9656cd14c893d637ab714c40dc9da3c551e19017a746",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "KeepLock"
       ]
     },
     "ThreeSort.Arithmetic": {
@@ -32395,6 +35833,24 @@
         "Bridge.Exact"
       ]
     },
+    "Tiles": {
+      "path": "normalization/y1/normalization/Tiles.lean",
+      "sha256": "00847f906d4bcad4eabb8e4a83bd2cedd8387ea4615c7fd56f38abde79160953",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Slide"
+      ]
+    },
+    "Touch": {
+      "path": "normalization/y1/normalization/Touch.lean",
+      "sha256": "b286c15f9ea5b4844ab6d7d670ec9bcc10ac97ece99ebb69985897231ebfb287",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Mixed"
+      ]
+    },
     "TowerPlacement": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/TowerPlacement.lean",
@@ -32405,6 +35861,26 @@
         "ForestWidths",
         "NativeFloor",
         "BoundaryY"
+      ]
+    },
+    "Tracks": {
+      "path": "normalization/y1/normalization/Tracks.lean",
+      "sha256": "3e10c8f96fc37d1aecfbe1995b889fa43157318c6ee0f1a622dff1d0d095132d",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Scene",
+        "GapOrigin",
+        "Frame"
+      ]
+    },
+    "Transfer": {
+      "path": "normalization/y1/normalization/Transfer.lean",
+      "sha256": "e6d17b3a9072e838a5ed0e816643c20f394522e6844001271e62b125ff89781e",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Embedding"
       ]
     },
     "Translation": {
@@ -32425,6 +35901,35 @@
         "ReadIsomorphism"
       ]
     },
+    "Tree": {
+      "path": "normalization/y1/normalization/Tree.lean",
+      "sha256": "396f9a221a50ad0a22c2c3f90db0e3edfae07a50341361ad551532ae137452ea",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "DiffOrder",
+        "Touch"
+      ]
+    },
+    "Trimmed": {
+      "path": "normalization/y1/normalization/Trimmed.lean",
+      "sha256": "58731cf968b9757c805e93a6e5769381f3f1e10c0d049c23d1b157ef0ecc6940",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "SplitStrength"
+      ]
+    },
+    "Twig": {
+      "path": "normalization/y1/normalization/Twig.lean",
+      "sha256": "9f61c6f0f3b61dbd765a4fa96bdece1553ab0a1cb373b0b54e34e2c29fa3c629",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PickBounds",
+        "Spacer"
+      ]
+    },
     "TwoSidedTest": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/TwoSidedTest.lean",
@@ -32434,6 +35939,27 @@
         "ComparisonTable"
       ]
     },
+    "Uniform": {
+      "path": "normalization/y1/normalization/Uniform.lean",
+      "sha256": "424a28717b4123561030bb4b7b2197d2d1689be42de40b163354ed7628a51f9c",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Commuting",
+        "Context",
+        "Branches"
+      ]
+    },
+    "Upper": {
+      "path": "normalization/y1/normalization/Upper.lean",
+      "sha256": "e51c3817a7b91b72f5b9e528f0eefde1d6d7661eef569a424bfc12a42efd4ec7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Inside",
+        "OuterCycle"
+      ]
+    },
     "VerifiedTranslation": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/VerifiedTranslation.lean",
@@ -32441,6 +35967,25 @@
       "imports": [
         "Init",
         "BandNormalize"
+      ]
+    },
+    "Virtual": {
+      "path": "normalization/y1/normalization/Virtual.lean",
+      "sha256": "d52ea36c1d89b39566b4478003fd6c4fba2d8e6ddbdef79ba397df350a404168",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "PeakMap"
+      ]
+    },
+    "VirtualRank": {
+      "path": "normalization/y1/normalization/VirtualRank.lean",
+      "sha256": "e10e48b0bb534b46ff2f911467869233c0a115c2a44dd4dd20330dc72958cb1f",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "TableRank",
+        "Virtual"
       ]
     },
     "VisibleSide": {
@@ -32459,6 +36004,15 @@
       "imports": [
         "Init",
         "VisibleSide"
+      ]
+    },
+    "Walk": {
+      "path": "normalization/y1/normalization/Walk.lean",
+      "sha256": "006188ba0169d89350a3f52dac1bece5cdaf361e35bb6c6a5fdf84e0c23260c4",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Scene"
       ]
     },
     "Weak.Anchor": {
@@ -32566,6 +36120,27 @@
         "Weak.Narrow"
       ]
     },
+    "Weakening": {
+      "path": "normalization/y1/normalization/Weakening.lean",
+      "sha256": "ce874263a05699ba8174177faf0fbee9ac7cbd44c20c3de39f33a1f8bcfceb88",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "MarkMap",
+        "AlignPeak",
+        "Probe"
+      ]
+    },
+    "Window": {
+      "path": "normalization/y1/normalization/Window.lean",
+      "sha256": "1583404ad43b3dd4fde344ded03f15455fb07d0316ea4e391bbccd0b855e7951",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "Walk",
+        "Guard"
+      ]
+    },
     "WireAssessment": {
       "stage": 2,
       "path": "tb1/tbms-y/lean/WireAssessment.lean",
@@ -32593,6 +36168,15 @@
         "Init",
         "WireFormat",
         "RapidTranslation"
+      ]
+    },
+    "Y1Normalization": {
+      "path": "normalization/y1/normalization/Y1Normalization.lean",
+      "sha256": "ef7d22e097be30d07e8652a7ff70f4f1ddb39860b0fce4de5e3c21b17146a2e7",
+      "stage": 4,
+      "imports": [
+        "Init",
+        "AlgoLarge"
       ]
     },
     "YCompare.Comparison": {
