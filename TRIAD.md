@@ -71,6 +71,20 @@ $$
 
 [$L_k$ 在 $P$ 以下严格递增且共尾](Proof/R5TriProbeRank.lean#L60-L76)，其秩的上确界是 $W$。固定 $k$ 后，[各个 $A_{k,n+1}$ 在 $L_k$ 以下严格递增且共尾](Proof/R5TriProbeRank.lean#L78-L111)。这些都是普通侧的结论。
 
+## 同下标的跨系统严格比较
+
+令 $s_{k+1}=(1,k+3)$，$b_{k+1}=\rho_\omega(s_{k+1})$。对所有自然数 $k,n$，[`all_children`](Proof/R5HighLow.lean#L15) 与 [`all_seeds`](Proof/R5HighLow.lean#L24) 给出
+
+$$
+\rho_\omega(s_{k+1}[n])<\rho_{\mathrm B}(L_k[n]),\qquad
+b_{k+1}\le\rho_{\mathrm B}(L_k)<\rho_{\mathrm B}(P[k]).
+$$
+
+- $k>0$ 时，先用[逐列系数界](Proof/R5HighLowGeometry.lean)确定边的编码长度，再在[实际初图](Proof/R5HighStart.lean)中找到所需的头。[逐块模拟](Proof/R5HighLowDynamics.lean)保证弱侧的每个后继都能被普通侧的严格下降覆盖。
+- $k=0$ 时，[裸头复制](Proof/R5HighLowBareCopy.lean)和[父链保持](Proof/R5HighLowBareDynamics.lean)给出[单独的模拟](Proof/R5HighLowZero.lean)，包含 $n=0$。
+
+逐项比较是严格的。取上确界后得到非严格界，因而还允许对应的种子等秩。这个证明直接使用无提取弱岩浆规则。
+
 **辅助结果的条件。** HZY 的[有限整数点与极限](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md)讨论了 $L_1$ 与带提升 1-Y 的关系。[`R5TriAnchor`](Proof/R5TriAnchor.lean#L21-L48) 核对 `anchor` 即 $L_1$、`jump`、`peak` 的普通生成路径及 `peak[n] = ladder n`。同文件的 [`jump_limit`](Proof/R5TriAnchor.lean#L70) 证明，若 $a=\omega^a$、$z_0=a$ 且 $z_{n+1}=a\cdot\omega^{z_n}$，则 $\sup_n z_n$ 是严格大于 $a$ 的最小 ε 数。把此结论用于具体森林还需要验证秩的递推式。
 
 在 $L_1$ 以下的良序中，[`lower` 与 `upper`](Proof/R5TriAnchorTransfer.lean#L32-L85) 分别给出两条条件推论。

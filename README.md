@@ -59,6 +59,9 @@ import R5TriFinal
 | `F[n]` 的实际展开和严格共尾性 | [`path`](Proof/R5WEqualityWindowFS.lean#L26) 和 [`cofinal`](Proof/R5WEqualityWindowFS.lean#L44) |
 | 各项的秩严格递增，上确界为 <i>W</i> | [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56) |
 | 普通侧各层的地址、首代和秩界 | [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52) |
+| 各弱种子和普通森林同下标子项的严格比较 | [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29) |
+
+[跨系统逐项比较](TRIAD.md#同下标的跨系统严格比较)覆盖所有自然数下标，包括零。升至种子时已证明一个方向的非严格界。
 
 ## 如何复验
 

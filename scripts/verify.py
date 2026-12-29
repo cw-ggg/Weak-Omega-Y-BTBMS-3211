@@ -40,6 +40,7 @@ GROUPS = [
      'path_anchor path_jump path_peak peak_step paths lifted term_lt jump_limit attach_fixed shifted'),
     ('R5TriAnchorTransfer', 'R5TriAnchor', 'thm',
      'anchor_step stages upper Covers.descent Covers.bound lower'),
+    ('R5HighLow', 'R5HighLow', 'thm', 'all_children pointwise all_seeds seed_le seed_lt_term'),
 ]
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
 NO_CHOICE = {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
@@ -77,10 +78,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 781 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 795 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules')
-    if len({n for _, n, _ in ROOTS}) != 65 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 14 high-level comparison modules')
+    if len({n for _, n, _ in ROOTS}) != 70 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():
