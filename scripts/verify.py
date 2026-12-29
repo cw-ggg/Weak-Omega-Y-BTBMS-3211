@@ -111,10 +111,22 @@ GROUPS = [
     ('R5SeriesEightRun', 'R5Series.Eight', 'thm', 'pair graph inverse'),
     ('R5TranslatorRows', 'R5Translator', 'def', 'rows'),
     ('R5TranslatorRows', 'R5Translator', 'thm', 'rows_iff rows_pair rows_inverse rows_translated'),
+    ('R5SeriesRowsSolve', 'R5Series.Rows', 'thm', 'solve'),
+    ('R5SeriesStairs', 'R5Series.Rows', 'thm', 'labels_inc S_width S_lines S_edge U_width U_lines U_edge'),
+    ('R5SeriesRowsBound', 'R5Series.Rows', 'thm', 'lower start_upper full_upper stair_rank'),
+    ('R5SeriesNine', 'R5Series', 'thm', 'Ord.Vfixed Ord.peakLive Ord.peakSup nineSub nine_children nine_zero nine_eq'),
+    ('R5SeriesNineProgram', 'R5Series.Nine', 'def', 'fromY weak ordinary toOrdinary toWeak translation'),
+    ('R5SeriesNineProgram', 'R5Series.Nine', 'thm', 'rank_pair y_eq b_eq readB readY pair graph inverse'),
+    ('R5SeriesNineRun', 'R5Series', 'thm', 'Nine.ranks nine_strict firstPeak nine_first'),
+    ('R5SeriesNineRun', 'R5Translator', 'def', 'nine'),
+    ('R5SeriesNineRun', 'R5Series.NineRun', 'thm', 'pair graph inverse top first_Y first_B'),
+    ('R5TranslatorNine', 'R5Translator', 'def', 'peaks'),
+    ('R5TranslatorNine', 'R5Translator', 'thm', 'peaks_iff peaks_inverse peaks_pair peaks_translated peaks_child'),
 ]
 ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
-NO_CHOICE = {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
+NO_AXIOMS = {'R5Series.Nine.fromY', 'R5Series.Nine.ordinary'}
+NO_CHOICE = {'R5Series.Rows.labels_inc'} | {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
     'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step', 'R5Series.Program.ordinary'}
 
 # Only these compiler-generated partial implementations may be omitted by
@@ -149,10 +161,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 1126 or sum(n.startswith('R5Translator') for n in files) != 4 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 64 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1145 or sum(n.startswith('R5Translator') for n in files) != 5 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 82 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 64 series modules and four translator modules')
-    if len({n for _, n, _ in ROOTS}) != 293 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 82 series modules and five translator modules')
+    if len({n for _, n, _ in ROOTS}) != 343 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():
@@ -265,6 +277,8 @@ def audit(lean, env, modules):
         axioms = ('propext' if name in ONLY_PROPEXT else 'propext, Quot.sound' if name in NO_CHOICE
                   else 'propext, Classical.choice, Quot.sound')
         expected = f"'{name}' depends on axioms: [{axioms}]"
+        if name in NO_AXIOMS:
+            expected = f"'{name}' does not depend on any axioms"
         if lines.count(expected) != 1:
             raise SystemExit(f'Unexpected axioms for {name}, see {log}')
         print(expected)

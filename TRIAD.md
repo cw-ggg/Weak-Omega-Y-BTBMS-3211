@@ -232,6 +232,22 @@ import R5PointWeak
 
 证明记录弱侧祖先表中可供后续列连接的位置，以及它们在普通森林中对应的列。遇到只有一个出口的整段，可以保留它的出口和局部秩。末添 7 时，[`seven_trace`](Proof/R5SeriesSeven.lean#L72) 逐列延长记录，[`Layer.solve`](Proof/R5SeriesLayerSolve.lean#L83) 对局部秩作良基归纳，证明两侧相等。末添 8 时，新列两行的父边可分别落在此前的不同位置。[`eight_trace`](Proof/R5SeriesEight.lean#L58) 同时记录两行的连接，[`Grid.solve`](Proof/R5SeriesGridSolve.lean#L163) 证明相应的等秩结论。最后[还原每个子项的秩并取上确界](Proof/R5SeriesLadder.lean#L52-L70)，得到两条母项等式。
 
+### 末添 9 的母项与基本列
+
+仍设 <i>k</i> ≥ 1，令 <i>X</i> = <i>A</i> ⌢ (9)。在 <i>J</i><sub>0</sub> 后面添一列，列内只有一个父号 3，附带的森林是单列 `(4)`。记所得普通点为 <i>T</i><sub><i>k</i></sub> = <i>J</i><sub>0</sub>(3<sup>(4)</sup>)。下表每行给出一对等秩点。证明见[母项与弱侧基本列](Proof/R5SeriesNine.lean#L63-L85)和[两侧第一代](Proof/R5SeriesNineRun.lean#L47-L53)。方括号表示基本列下标，从 0 开始。
+
+| 弱词 | 普通森林 |
+|---|---|
+| <i>X</i> | <i>T</i><sub><i>k</i></sub> |
+| <i>X</i>&#91;0&#93; = <i>A</i> | <i>J</i><sub>0</sub> |
+| <i>A</i> ⌢ (5) | <i>T</i><sub><i>k</i></sub>&#91;0&#93; |
+| <i>A</i> ⌢ (7) | <i>T</i><sub><i>k</i></sub>&#91;1&#93; |
+| <i>X</i>&#91;<i>n</i> + 1&#93; | <i>T</i><sub><i>k</i></sub>&#91;<i>n</i> + 2&#93;，<i>n</i> ≥ 0 |
+
+普通侧第 <i>t</i> 项恰好是在 <i>J</i><sub>0</sub> 后添一列，列内有 <i>t</i> + 1 个不带附加森林的父号 3。因此表格同时给出了任意正数个 3 组成的单列的弱侧原像。特别地，普通侧下标 2 对应 <i>A</i> ⌢ (8)。当 <i>k</i> = 1 时，<i>T</i><sub>1</sub> 是[普通七点中的最后一点](Proof/R5SeriesNineRun.lean#L16-L24)。
+
+在弱词的[祖先表](Proof/R5SeriesStairs.lean)中，新增各列所需的行数逐列增加。对第 <i>n</i> + 1 个子项，最后一列有 <i>n</i> + 3 条指定的行连接。[`Rows.solve`](Proof/R5SeriesRowsSolve.lean#L119) 给出单向的秩比较。[`lower`](Proof/R5SeriesRowsBound.lean#L22) 先将普通侧的起始列放到弱侧相应位置，反向比较则将弱侧末列的各次展开送入普通点的子项，得到 [`stair_rank`](Proof/R5SeriesRowsBound.lean#L71)。恢复完整秩后，两条错开一个下标的尾列逐项等秩。它们分别在各自母项下共尾，所以母项也等秩。
+
 ### 局部秩与互译程序
 
 1. 在无提取弱岩浆 ω-Y 的祖先表上，从第 <i>d</i> 列起计算[局部秩](Proof/R5SeriesCut.lean#L11-L40)。若复制根在此列之前，就只允许删尾。起点为 0 时，[`core`](Proof/R5SeriesWeak.lean#L18) 把局部秩还原为实际生成词的秩。
@@ -249,6 +265,8 @@ import R5PointWeak
 [`R5Translator.combined`](Proof/R5TranslatorSix.lean#L22-L43) 在这个基础上加入[末添 6 的点和第一代](Proof/R5SeriesSixRun.lean#L101-L123)。识别母项时，弱词长为 6，普通森林宽为 4。识别第 <i>n</i> 个子项时，两者分别为 5 + 3<i>n</i> 和 3 + 3<i>n</i>。两个方向都要重新生成完整输入并核对。第零项也会被原程序识别。一般的[合并定理](Proof/R5TranslatorMerge.lean#L30-L50)保证重叠部分的结果唯一，并给出整个并集上的互逆和保秩结论。
 
 [`R5Translator.rows`](Proof/R5TranslatorRows.lean#L14-L34) 把末添 7、8 的两族并入 `combined`。两族的第 <i>n</i> 个子项在弱侧长为 5 + <i>n</i>，在普通侧宽为 3 + <i>n</i>。下标 1 的长度和宽度恰好与母项相同，故[识别算法](Proof/R5SeriesLadderRun.lean#L28-L48)先匹配完整母项，再推算子项下标并完整核对。`rows_iff` 给出成功集合，`rows_pair` 给出两个方向的取值，`rows_translated` 证明它们保秩并和任一全域序同构一致。
+
+[`R5Translator.peaks`](Proof/R5TranslatorNine.lean#L13-L40) 再并入末添 9 的母项及双方第一代。[识别程序](Proof/R5SeriesNineProgram.lean#L15-L59)在弱侧先检查完整母项、末添 5 和末添 7 的词，再按长度计算子项下标。普通侧检查第四列是否存在，是否含有附加森林，以及这一列中的项数。`peaks_child` 对两个方向分别取各自的真实基本列作输入。
 
 ## 普通侧的七个点
 

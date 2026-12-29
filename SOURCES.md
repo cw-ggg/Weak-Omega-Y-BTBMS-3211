@@ -32,3 +32,5 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 [末添 6 的等秩证明](Proof/R5SeriesSixMatch.lean)用同一祖先表处理后段的代换。普通侧对应森林的[列编码和基本列](Proof/R5SeriesSixOrd.lean#L54-L68)来自普通 BTBMS 的实际展开。原始输入上的[识别算法](Proof/R5SeriesSixRun.lean)和[统一程序](Proof/R5TranslatorSix.lean)均只用上述版本。
 
 末添 7、8 的[祖先表峰值](Proof/R5SeriesSevenPeak.lean)、[普通子项列](Proof/R5SeriesLadder.lean)和[扩展后的互译程序](Proof/R5TranslatorRows.lean)沿用相同的上游版本。
+
+末添 9 的[逐行祖先关系](Proof/R5SeriesStairs.lean)、[局部秩比较](Proof/R5SeriesRowsBound.lean)、[母项等式](Proof/R5SeriesNine.lean)和[双向程序](Proof/R5TranslatorNine.lean)使用同一组固定版本。
