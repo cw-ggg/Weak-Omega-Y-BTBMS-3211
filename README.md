@@ -45,26 +45,28 @@
 
 **末添 6 时，普通侧添一列 `(3,1)`。** 例如，(1,4,2,6,4,6) 对应 <i>J</i>(3,1)。两个点本身以及[所有同下标的基本列项](TRIAD.md#末添-6-与混合列)都等秩。
 
+**末添 7、8 时，普通侧分别添一列 `(3,3)`、`(3,3,3)`。** 两行对应的[母项和每个同下标的子项](TRIAD.md#末添-7-和-8-的逐项对应)也都等秩。例如，(1,4,2,6,4,8) 对应 <i>J</i>(3,3,3)。
+
 ### 直接计算
 
-[`combined.toOrdinary` 和 `combined.toWeak`](Proof/R5TranslatorSix.lean#L22-L30) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6 的点和它的所有子项。
+[`rows.toOrdinary` 和 `rows.toWeak`](Proof/R5TranslatorRows.lean#L14-L26) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8 的点及其所有子项。
 
 ```lean
-import R5TranslatorSix
+import R5TranslatorRows
 open R5Translator
 
-#eval combined.toWeak (R5Series.Six.top 0)
-#eval (combined.toOrdinary [1,4,2]).bind combined.toWeak
+#eval rows.toWeak (R5Series.Ladder.top 8 0)
+#eval (rows.toOrdinary [1,4,2,6,4,7]).bind rows.toWeak
 ```
 
-第一行将 <i>J</i>(3,1) 译成弱词。第二行从弱词译到普通森林，再译回弱词。输出依次为
+第一行将 <i>J</i>(3,3,3) 译成弱词。第二行从弱词译到普通森林，再译回弱词。输出依次为
 
 ```text
-some [1, 4, 2, 6, 4, 6]
-some [1, 4, 2]
+some [1, 4, 2, 6, 4, 8]
+some [1, 4, 2, 6, 4, 7]
 ```
 
-程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorSix.lean#L24-L43)。每次成功都与三域定理中的序同构一致。
+程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorRows.lean#L16-L34)。每次成功都与三域定理中的序同构一致。
 
 ## 原版 iBLP 的地址 `030111`
 
@@ -114,7 +116,8 @@ some [1, 4, 2]
 - 各弱种子和普通森林同下标子项的严格比较见 [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29)。
 - 高位种子等秩见 [`seed`](Proof/R5HighIntegrate.lean#L57)，同一个同构在各层的取值见 [`endpoint`](Proof/R5HighIntegrateTranslate.lean#L103)。
 - 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，末添 6 的情形见 [`six_children` 与 `six_eq`](Proof/R5SeriesSixMatch.lean#L110-L128)。
-- 统一程序与序同构的一致性见 [`combined_translated`](Proof/R5TranslatorSix.lean#L39-L43)。
+- 末添 7 和 8 的情形分别见 [`seven_children` 与 `seven_eq`](Proof/R5SeriesSeven.lean#L99-L104)、[`eight_children` 与 `eight_eq`](Proof/R5SeriesEight.lean#L85-L90)。
+- 统一程序与序同构的一致性见 [`rows_translated`](Proof/R5TranslatorRows.lean#L32-L34)。
 
 ## 构建与复验
 
