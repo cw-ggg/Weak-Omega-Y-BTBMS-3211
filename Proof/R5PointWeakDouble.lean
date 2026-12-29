@@ -15,7 +15,7 @@ variable {F : Frame} {p u : F.Node}
 
 def Low (F : Frame) (y : Fin F.width) := ∀ v : F.Node, v.1 = y → F.height v < Row.bump 1 1
 
-private theorem ends (n : F.Normal) (e : F.P u = some p) (h : F.height u = F.height p)
+theorem ends (n : F.Normal) (e : F.P u = some p) (h : F.height u = F.height p)
     (t : F.upper p = none) (lo : Low F u.1) {v : F.Node} (a : F.upper u = some v) :
     F.upper v = none := by
   have pos := P_value n.toOrdered e

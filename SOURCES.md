@@ -19,3 +19,7 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 `modules` 中的 `stage` 将构建分为三组，依次含 3356、664、38 个模块。`YNext` 的导入跨越这三组。构建脚本用 Lean 解析导入，按首次出现顺序去重，检查各组不引用后面的组，再按依赖关系并行编译。每个源码根目录的附加编译参数见 `rootOptions`。
 
 外部库提交号见 `externalRevisions`，对应 `ptopin/lake-manifest.json` 的 11 个包，含 mathlib `eba3d887fc52c98627f4b81507c0efc3096e91b9`。外部库由用户另行准备，不计入上述 4058 项。`ptopin/Replay.lean` 的摘要单列在 `replaySHA256`。
+
+## 高位种子互译的源码
+
+[逐项下界](Proof/R5HighLow.lean#L10-L19)和[反向严格界](Proof/R5HighIntegrate.lean#L48-L54)使用同一版普通 BTBMS 和无提取弱岩浆 ω-Y。两端取实际展开所得的子项。[高位种子的等秩定理](Proof/R5HighIntegrate.lean#L57-L63)和[双向算法](Proof/R5HighIntegrateTranslate.lean)均已纳入入口闭包重放。上游的 `OneYTruth` 模块随 `ptopin` 固定，带提升 1-Y 与无提取弱岩浆 ω-Y 的秩校准见 [`E_type`](Proof/R5PointWeak.lean#L16)。

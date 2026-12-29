@@ -15,7 +15,7 @@ theorem at_bottom (n : F.Normal) {u : F.Node} (r : Real u) (h : F.height u ≤ 1
     u = bottom n u.1 := node_eq_of_column_height n.toOrdered rfl
   ((h.antisymm (one_le_height n.toOrdered r)).trans (bottom_height n _).symm)
 
-private theorem tail_edge {m : Mountain} (l : t ≤ k) (g : 1 < t) (b : build [1,k,t] = .ok m)
+theorem tail_edge {m : Mountain} (l : t ≤ k) (g : 1 < t) (b : build [1,k,t] = .ok m)
     (n : (ofMountain m).Normal) {x : Fin (ofMountain m).width} (cx : x.val = 2) :
     ∃ v, (ofMountain m).P (bottom n x) = some v ∧ v.1.val = 0 ∧
       (ofMountain m).height v = 1 ∧ (ofMountain m).value v = 1 ∧ (ofMountain m).upper v = none := by

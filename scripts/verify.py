@@ -50,8 +50,17 @@ GROUPS = [
     ('R5PointWeakCopy', 'R5PointWeak.Copy', 'thm', 'a4_expand a4_children'),
     ('R5PointWeakTriple', 'R5PointWeak.Triple', 'thm', 'expand6'),
     ('R5PointWeakLine', 'R5PointWeak.Line', 'thm', 'expand5 expand7 expand8'),
-    ('R5PointWeakNine', 'R5PointWeak.Nine', 'thm', 'expand9'),
+    ('R5PointWeakNine', 'R5PointWeak.Nine', 'thm', 'expand9 rows'),
+    ('R5PointWeakGeneral', 'R5PointWeak.Seam', 'thm',
+     'y_digits y_expand first second entry_values entry_zero extension_path ext_values ext_zero strict entry_lub ext_lub'),
+    ('R5HighIntegratePriority', 'R5HighIntegrate', 'thm', 'priority'),
+    ('R5HighIntegratePaid', 'R5HighIntegrate', 'thm', 'paid'),
+    ('R5HighIntegrate', 'R5HighIntegrate', 'thm', 'continues upper seed'),
+    ('R5HighIntegrateTranslate', 'R5HighIntegrate', 'def', 'toOrdinary index toWeak'),
+    ('R5HighIntegrateTranslate', 'R5HighIntegrate', 'thm',
+     'toOrdinary_root index_L toWeak_L ordinary_iff inverse equality rank forward backward between translated endpoint'),
 ]
+ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
 NO_CHOICE = {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
     'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step'}
@@ -88,10 +97,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 820 or sum(n.startswith('R5Point') for n in files) != 25 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1058 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 14 high-level comparison modules and 25 point modules')
-    if len({n for _, n, _ in ROOTS}) != 103 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules and 30 point modules')
+    if len({n for _, n, _ in ROOTS}) != 136 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():
@@ -201,7 +210,8 @@ def audit(lean, env, modules):
             f'runtime {m} {n}' for m, n in EXPECTED):
         raise SystemExit(f'Unexpected runtime implementations, see {log}')
     for _, name, _ in ROOTS:
-        axioms = 'propext, Quot.sound' if name in NO_CHOICE else 'propext, Classical.choice, Quot.sound'
+        axioms = ('propext' if name in ONLY_PROPEXT else 'propext, Quot.sound' if name in NO_CHOICE
+                  else 'propext, Classical.choice, Quot.sound')
         expected = f"'{name}' depends on axioms: [{axioms}]"
         if lines.count(expected) != 1:
             raise SystemExit(f'Unexpected axioms for {name}, see {log}')

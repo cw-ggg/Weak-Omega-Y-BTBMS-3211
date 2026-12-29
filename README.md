@@ -15,6 +15,30 @@
 
 [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
 
+## 高位种子的双向互译
+
+取 <i>k</i> ≥ 1。把连续 <i>k</i> 列 `(2,2)` 记为 <i>H</i><sub><i>k</i></sub>，在其后添一列 `(2)`。以此为内层的普通森林 <i>L</i><sub><i>k</i></sub> = (0)(1<sup><i>H</i><sub><i>k</i></sub>(2)</sup>) 与弱种子 (1,<i>k</i> + 3) [恰好等秩](Proof/R5HighIntegrate.lean#L57-L63)。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/readme-02-dark.svg">
+    <img alt="ρ_ω(1,k + 3) = ρ_B(L_k)." src="equations/readme-02-light.svg">
+  </picture>
+</p>
+
+例如，弱词 (1,4) 对应普通地址 `3211110100`，弱词 (1,5) 对应 `321121001000`。地址的首位是种子号。每个弱种子的像都严格位于 `3211` 的两个相邻基本列项之间。这些像在 `3211` 以下共尾。
+
+[`toOrdinary` 和 `toWeak`](Proof/R5HighIntegrateTranslate.lean#L12-L24) 直接读写这两族的结构。Lean 证明了[成功条件与互逆性](Proof/R5HighIntegrateTranslate.lean#L36-L54)，以及结果与[任一全域序同构](Proof/R5HighIntegrateTranslate.lean#L93-L101)在这些点上一致。[互译导读](TRIAD.md#高位种子的等秩与互译)给出地址、逐项严格界与证明方法。
+
+```lean
+import R5HighIntegrateTranslate
+
+#eval (R5HighIntegrate.toOrdinary [1,6]).bind R5HighIntegrate.toWeak
+#eval R5HighIntegrate.toWeak (R5TriProbe.L 10)
+```
+
+两行依次返回 `some [1, 6]` 和 `some [1, 13]`。这两个函数恰好在上述种子族和对应的森林族上成功。
+
 ## 原版 iBLP 的地址 `030111`
 
 从原版 iBLP 的 `030` 出发，连续三次取下标 1，得到 `fromLimit 0 [3,0,1,1,1]`。[`address_path`](Proof/R5TriFinal.lean#L28) 验证这条路径。[`ranks`](Proof/R5TriFinal.lean#L68) 证明从 iBLP 直接映到普通 BTBMS，与先经过弱侧再映到普通 BTBMS 得到同一标准式。
@@ -41,40 +65,25 @@
 
 左侧取所有种子经有限次合法展开得到的弱岩浆词，按字典序排列。右侧不含 <i>F</i> 本身。证明同时给出这个严格初段的良序性，无须假设普通 BTBMS 整体良序或弱 Mahlo 基数存在。
 
-## Lean 入口
-
-```lean
-import R5TriFinal
-
-#check @R5TriFinal.endpoint
-#check @R5TriFinal.sharp
-#check @R5TriFinal.cofinal
-#print axioms R5TriFinal.endpoint
-
-#check @R5WEquality.endpoint
-#check @R5WEquality.equality
-#check @R5WEquality.iso
-#print axioms R5WEquality.endpoint
-```
-
-| 要核对的结论 | 源码 |
-|---|---|
-| 三域序型与三个序同构 | [`endpoint`](Proof/R5TriFinal.lean#L46) 和 [`iblpOmega`、`omegaBTBMS`、`iblpBTBMS`](Proof/R5TriFinal.lean#L55) |
-| 弱侧与普通侧的良序、等号与同构存在性 | [`R5WEquality.endpoint`](Proof/R5WEquality.lean#L10) |
-| 用经典选择取出的序同构 | [`R5WEquality.iso`](Proof/R5WEquality.lean#L22) |
-| 逐点保秩与原始域交叉验算 | [`ranks`](Proof/R5WEqualityAudit.lean#L138) 和 [`original`](Proof/R5WEqualityAudit.lean#L152) |
-| `F[n]` 的实际展开和严格共尾性 | [`path`](Proof/R5WEqualityWindowFS.lean#L26) 和 [`cofinal`](Proof/R5WEqualityWindowFS.lean#L44) |
-| 各项的秩严格递增，上确界为 <i>W</i> | [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56) |
-| 普通侧各层的地址、首代和秩界 | [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52) |
-| 各弱种子和普通森林同下标子项的严格比较 | [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29) |
-
-[跨系统逐项比较](TRIAD.md#同下标的跨系统严格比较)覆盖所有自然数下标，包括零。升至种子时已证明一个方向的非严格界。
-
-## 两侧的高位点
+## 种子附近的高位点
 
 普通侧令 <i>L</i> = <i>L</i><sub>1</sub>，再添一列得到 <i>J</i> = <i>L</i>(1,1)。已证明 <i>J</i> 的秩是严格大于 <i>L</i> 的秩的最小 ε 数。[七个普通点的严格次序](TRIAD.md#普通侧的七个点)把它们放在 `3211` 的第零项与第一项之间。
 
-弱侧已对 <i>A</i> = (1,4,2,6,4) 及其后添 5 至 9 的每个串，给出[任意自然数下标的展开公式](TRIAD.md#弱侧的六组展开)。这两组结果分别在各自的标准域内成立。
+在无提取弱岩浆 ω-Y 中，取 <i>k</i> ≥ 3。[一般展开公式](TRIAD.md#弱侧的一般展开)给出 (1,<i>k</i>,3) 的每个基本列项。第 <i>n</i> 项在 (1,<i>k</i>) 后接 <i>n</i> 对数字，每对的首项依次为 2、4、8、16、…，第二项等于首项的两倍加 <i>k</i> − 2。
+
+例如，(1,4,3)&#91;2&#93; = (1,4,2,6,4,10)。从这里取下标 0，得到 <i>A</i> = (1,4,2,6,4)。对 <i>A</i> 和在它后面分别添加 5 至 9 得到的五个串，已有[任意自然数下标的展开公式](TRIAD.md#弱侧的六组展开)。
+
+## Lean 入口
+
+- 三域序型与三个序同构见 [`endpoint`](Proof/R5TriFinal.lean#L46) 和 [`iblpOmega`、`omegaBTBMS`、`iblpBTBMS`](Proof/R5TriFinal.lean#L55)。
+- 弱侧与普通侧的良序、等号与同构存在性见 [`R5WEquality.endpoint`](Proof/R5WEquality.lean#L10)。
+- 用经典选择取出的序同构见 [`R5WEquality.iso`](Proof/R5WEquality.lean#L22)。
+- 逐点保秩与原始域交叉验算见 [`ranks`](Proof/R5WEqualityAudit.lean#L138) 和 [`original`](Proof/R5WEqualityAudit.lean#L152)。
+- `F[n]` 的实际展开和严格共尾性见 [`path`](Proof/R5WEqualityWindowFS.lean#L26) 和 [`cofinal`](Proof/R5WEqualityWindowFS.lean#L44)。
+- 各项的秩严格递增，上确界为 <i>W</i>见 [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56)。
+- 普通侧各层的地址、首代和秩界见 [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52)。
+- 各弱种子和普通森林同下标子项的严格比较见 [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29)。
+- 高位种子等秩见 [`seed`](Proof/R5HighIntegrate.lean#L57)，同一个同构在各层的取值见 [`endpoint`](Proof/R5HighIntegrateTranslate.lean#L103)。
 
 ## 构建与复验
 

@@ -101,7 +101,56 @@ HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i
 - <i>k</i> &gt; 0 时，先用[逐列系数界](Proof/R5HighLowGeometry.lean)确定边的编码长度，再在[实际初图](Proof/R5HighStart.lean)中找到所需的头。[逐块模拟](Proof/R5HighLowDynamics.lean)保证弱侧的每个后继都能被普通侧的严格下降覆盖。
 - <i>k</i> = 0 时，[裸头复制](Proof/R5HighLowBareCopy.lean)和[父链保持](Proof/R5HighLowBareDynamics.lean)给出[单独的模拟](Proof/R5HighLowZero.lean)，包含 <i>n</i> = 0。
 
-逐项比较是严格的。取上确界后得到非严格界，因而还允许对应的种子等秩。这个证明直接使用无提取弱岩浆规则。
+取上确界时，逐项严格比较给出种子秩的非严格界。下节用另一个方向的逐项比较证明等号。
+
+## 高位种子的等秩与互译
+
+取 <i>k</i> ≥ 1，<i>n</i> ≥ 0。仍用 <i>P</i> 表示普通端点 `3211`。记 <i>s</i> = (1,<i>k</i> + 3)。源码中的 <i>K</i> 为 <i>k</i> − 1，[`lower`](Proof/R5HighLow.lean#L10-L13) 和 [`upper`](Proof/R5HighIntegrate.lean#L48-L54) 给出
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/triad-12-dark.svg">
+    <img alt="ρ_ω(s[n]) &lt; ρ_B(L_k[n]) &lt; ρ_ω(s[2n + 60])." src="equations/triad-12-light.svg">
+  </picture>
+</p>
+
+两侧基本列各自共尾，因此两条不等式分别给出两个方向的非严格界。合并后得到种子等秩。再由普通侧的相邻项比较，[`seed`](Proof/R5HighIntegrate.lean#L57-L63) 给出
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/triad-13-dark.svg">
+    <img alt="ρ_B(P[k−1]) &lt; ρ_ω(s) = ρ_B(L_k) &lt; ρ_B(P[k])." src="equations/triad-13-light.svg">
+  </picture>
+</p>
+
+同一定理给出实际生成地址和两个严格初段的序同构。特别地，<i>k</i> = 1 时，<i>L</i><sub>1</sub> 的秩等于弱种子 (1,4) 的秩。由 [`E_type`](Proof/R5PointWeak.lean#L16) 还可把这个秩写成带提升 1-Y 的 `OneY.Numeric.GeneratedLt` 的序型。以下命令直接核对两个定理的组合。
+
+```lean
+import R5HighIntegrateTranslate
+import R5PointWeak
+
+#check (R5HighIntegrate.seed 0).2.1.trans R5PointWeak.E_type
+```
+
+### 反向逐项比较的证明
+
+1. 固定 <i>K</i>,<i>n</i> 后，先构造[有限表的程序](Proof/R5HighIntegrate.lean#L19-L20)。若反向严格界失败，[`uncontinued`](Proof/R5HighUpEnd.lean#L14) 导出一处不能延续的选择。[`fromCuts`](Proof/R5HighLettersActual.lean#L106) 把它转到同一个规范入口，并保证字母编号覆盖所需的值。因而只需证明这种选择总能延续。
+2. 在第一处切分上直接计算选择结果。[`back` 与 `rows`](Proof/R5HighIntegrateFirst.lean#L59-L70) 把选中的记录带回首处，并逐条核对相应的表行。[`priority`](Proof/R5HighIntegratePriority.lean#L81) 在每个已有集合的平方上构造优先级比较的图。[`paid`](Proof/R5HighIntegratePaid.lean#L28) 由此核实每一段所需的费用。
+3. 对同一张表，[`reads`](Proof/R5HighIntegrateReads.lean#L27) 核实实际读出的字母、编号和首个差异。[`continues`](Proof/R5HighIntegrate.lean#L30-L44) 将这些结果合起来，补全读取位置，得到所需的延续。这与第一步矛盾，故反向严格界成立。
+
+### 程序的成功条件
+
+[`toOrdinary`](Proof/R5HighIntegrateTranslate.lean#L13-L15) 从输入词读出 <i>k</i>，构造 <i>L</i><sub><i>k</i></sub>。[`toWeak`](Proof/R5HighIntegrateTranslate.lean#L18-L24) 用内层列数求出候选下标，核对整棵森林后再返回弱词。对任意输入词 <i>x</i> 和森林 <i>y</i>，以下三条由 [`ordinary_iff`](Proof/R5HighIntegrateTranslate.lean#L36) 与 [`inverse`](Proof/R5HighIntegrateTranslate.lean#L46) 证明等价。
+
+- `toOrdinary x = some y`。
+- `toWeak y = some x`。
+- 存在 <i>k</i> ≥ 1，使 <i>x</i> = (1,<i>k</i> + 3) 且 <i>y</i> = <i>L</i><sub><i>k</i></sub>。
+
+对任意从弱侧全域到普通 `3211` 严格初段的序同构，[`translated`](Proof/R5HighIntegrateTranslate.lean#L93-L101) 证明程序成功时恰好读出该同构的值。[`between`](Proof/R5HighIntegrateTranslate.lean#L82) 还把 <i>L</i><sub><i>k</i></sub>&#91;<i>n</i>&#93; 的逆像严格夹在 <i>s</i>&#91;<i>n</i>&#93; 与 <i>s</i>&#91;2<i>n</i> + 60&#93; 之间。
+
+[`equality`](Proof/R5HighIntegrateTranslate.lean#L57-L63) 用高位种子与端点基本列的共尾性再次推出两域等序型。[`endpoint`](Proof/R5HighIntegrateTranslate.lean#L103) 给出同时满足全部这些条件的同一个序同构。这个存在性证明使用经典选择。上述两个可执行函数的定义域限于种子族与对应的森林族。
+
+### 其他比较引理
 
 **辅助结果的条件。** HZY 的[有限整数点与极限](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md)讨论了 <i>L</i><sub>1</sub> 与带提升 1-Y 的关系。[`R5TriAnchor`](Proof/R5TriAnchor.lean#L21-L48) 核对 `anchor` 即 <i>L</i><sub>1</sub>、`jump`、`peak` 的普通生成路径及 `peak[n] = ladder n`。同文件的 [`jump_limit`](Proof/R5TriAnchor.lean#L70) 证明，若 <i>a</i> = ω<sup><i>a</i></sup>、<i>z</i><sub>0</sub> = <i>a</i> 且 <i>z</i><sub><i>n</i>+1</sub> = <i>a</i>⋅ω<sup><i>z</i><sub><i>n</i></sub></sup>，则 sup<sub><i>n</i></sub><i>z</i><sub><i>n</i></sub> 是严格大于 <i>a</i> 的最小 ε 数。把此结论用于具体森林还需要验证秩的递推式。
 
@@ -110,7 +159,7 @@ HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i
 - 若无界多个带提升 1-Y 种子各能与某个 <i>L</i><sub>1</sub> 以下的标准式配对，且各自的配对关系 `Covers` 能把每次展开送到更小的普通标准式并保持配对，则 <i>b</i><sub>2</sub> ≤ ρ<sub>B</sub>(<i>L</i><sub>1</sub>)。
 - 若无界多个 <i>n</i> 满足 `Present n`，即 <i>L</i><sub>1</sub>&#91;<i>n</i>&#93; 的严格初段可序嵌入某个由 `Bare.plus k` 证明良序的呈示，其中 <i>k</i> &gt; 0，则 ρ<sub>B</sub>(<i>L</i><sub>1</sub>) ≤ <i>b</i><sub>2</sub>。
 
-[弱侧样例](Proof/R5TriAnchorSamples.lean)只作有限复算。上述两个前提尚未在此证明。三域同构保证等秩点存在，本仓库尚未形式化 <i>L</i><sub><i>k</i></sub> 与指定弱种子 (1,<i>k</i> + 3) 的逐层等秩关系。
+[弱侧样例](Proof/R5TriAnchorSamples.lean)仅核算有限个例子。上面的高位等秩定理直接比较两条基本列，无须使用这两条条件推论。
 
 ## 普通侧的七个点
 
@@ -143,6 +192,23 @@ HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i
 
 ε<sup>+</sup>(α) 是严格大于 α 的最小 ε 数。另有 <i>D</i> = <i>T</i>&#91;2&#93;，并且 [`peak_cofinal`](Proof/R5PointAnchorFinal.lean) 用一条对角列给出 <i>R</i>(<i>T</i>) = sup<sub><i>n</i></sub><i>R</i>(<i>T</i>&#91;<i>n</i> + 2&#93;&#91;<i>n</i>&#93;)。
 
+## 弱侧的一般展开
+
+本节用 <i>k</i> 表示串的第二个数。取 <i>k</i> ≥ 3，令 <i>Y</i><sub><i>k</i></sub> = (1,<i>k</i>,3)。对每个自然数 <i>n</i>，[`y_digits`](Proof/R5PointWeakGeneral.lean#L12-L15) 和 [`y_expand`](Proof/R5PointWeakGeneral.lean#L50-L53) 证明第 <i>n</i> 个子项以 (1,<i>k</i>) 开头，随后按 0 ≤ <i>i</i> &lt; <i>n</i> 依次拼接
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/triad-11-dark.svg">
+    <img alt="(2^(i+1), k − 2 + 2^(i+2))." src="equations/triad-11-light.svg">
+  </picture>
+</p>
+
+例如，前三个子项分别为 (1,<i>k</i>)、(1,<i>k</i>,2,<i>k</i> + 2) 和 (1,<i>k</i>,2,<i>k</i> + 2,4,<i>k</i> + 6)。源码中的参数 <i>K</i> = <i>k</i> − 2，`pairs K n` 定义上面的串。[`first` 与 `second`](Proof/R5PointWeakGeneral.lean#L57-L61) 分别核对下标 1、2。
+
+从下标 2 的子项再走一步 0，得到 <i>A</i><sub><i>k</i></sub> = (1,<i>k</i>,2,<i>k</i> + 2,4)。对 1 ≤ <i>t</i> ≤ <i>k</i> + 6，[`extension_path`](Proof/R5PointWeakGeneral.lean#L74-L76) 证明从同一个子项可达 <i>A</i><sub><i>k</i></sub> ⌢ (<i>t</i>)。[`ext_zero`](Proof/R5PointWeakGeneral.lean#L85) 给出每个延长串的第零子项恰是 <i>A</i><sub><i>k</i></sub>。
+
+[`strict`](Proof/R5PointWeakGeneral.lean#L92-L95) 把这些串的秩严格夹在种子 (1,<i>k</i>) 与 (1,<i>k</i> + 1) 的秩之间。[`entry_lub` 与 `ext_lub`](Proof/R5PointWeakGeneral.lean#L109-L114) 还证明 <i>A</i><sub><i>k</i></sub> 及 <i>t</i> ≥ 2 的上述延长串的秩均为其全部子项秩的上确界。
+
 ## 弱侧的六组展开
 
 令 <i>A</i> = (1,4,2,6,4)，<i>X</i><sub><i>t</i></sub> = <i>A</i> ⌢ (<i>t</i>)。串的拼接记为  ⌢ 。下表中的每行在固定前缀后，依次拼接所有指定的块。<i>n</i> 可为零，空范围不添任何项。
@@ -157,5 +223,7 @@ HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i
 | <i>X</i><sub>9</sub>&#91;<i>n</i>&#93; | <i>A</i> | (8⋅2<sup><i>i</i></sup>)，0 ≤ <i>i</i> &lt; <i>n</i> | [`expand9`](Proof/R5PointWeakNine.lean) |
 
 其中 <i>p</i><sub>0</sub> = 7，<i>p</i><sub><i>i</i>+1</sub> = <i>p</i><sub><i>i</i></sub> + 4 + <i>i</i>。[实际路径](Proof/R5PointWeak.lean#L105-L157)还给出 (1,4,3)&#91;2&#93; = <i>X</i><sub>10</sub>，以及从 <i>A</i> 到 <i>X</i><sub>5</sub>,…,<i>X</i><sub>10</sub> 的严格秩链。[基本列共尾性](Proof/R5PointWeakSteps.lean)适用于 <i>A</i> 及这六个延长串。
+
+对于末项为 9 的串，[`rows`](Proof/R5PointWeakNine.lean#L291-L299) 还确定了山图的父边。将新增列从 0 编号，第 <i>i</i> 列有 <i>i</i> + 3 条数值父边，分别连向紧邻前列的同一行，见 [`Rows`](Proof/R5PointWeakNine.lean#L262-L265)。
 
 以上计算尚未给出 <i>A</i> 和 <i>J</i> 等秩的跨系统证明。
