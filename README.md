@@ -56,14 +56,19 @@
 ```lean
 import R5TranslatorNine
 open R5Translator
+open R5Series.Nine (ordinary)
 
-def t := R5Series.Nine.ordinary 0 .mother
+def t := ordinary 0 .mother
+def child := BTBMS.expand t 3
+def image :=
+  peaks.toOrdinary [1,4,2]
+
 #eval peaks.toWeak t
-#eval (BTBMS.expand t 3).bind peaks.toWeak
-#eval (peaks.toOrdinary [1,4,2]).bind peaks.toWeak
+#eval child.bind peaks.toWeak
+#eval image.bind peaks.toWeak
 ```
 
-前两行求值分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。最后一行对较短的弱词做往返。输出依次为
+前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。最后一行对较短的弱词做往返。输出依次为
 
 ```text
 some [1, 4, 2, 6, 4, 9]
