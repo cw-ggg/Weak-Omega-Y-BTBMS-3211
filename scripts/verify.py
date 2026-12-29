@@ -122,11 +122,51 @@ GROUPS = [
     ('R5SeriesNineRun', 'R5Series.NineRun', 'thm', 'pair graph inverse top first_Y first_B'),
     ('R5TranslatorNine', 'R5Translator', 'def', 'peaks'),
     ('R5TranslatorNine', 'R5Translator', 'thm', 'peaks_iff peaks_inverse peaks_pair peaks_translated peaks_child'),
+    ('R5SeriesFigure', 'R5Series.Figure', 'thm', 'Shape.take Shape.trace Shape.eq'),
+    ('R5SeriesFigureCopy', 'R5Series.Figure', 'thm', 'Shape.append Shape.splice Shape.step'),
+    ('R5SeriesFigureInit', 'R5Series.Figure', 'thm', 'start'),
+    ('R5SeriesFigureRaw', 'R5Series.Figure', 'thm', 'raw_next raw_seed good_seed Good.rank Good.pre Good.compare Good.tier'),
+    ('R5SeriesFigureStep', 'R5Series.Figure', 'thm', 'Good.release Good.cut_release'),
+    ('R5SeriesFigurePath', 'R5Series.Figure', 'thm', 'Reach.good Good.project Script.project Normal.pre Normal.copy Reach.normal Reach.script'),
+    ('R5SeriesFigureScan', 'R5Series.Figure', 'def', 'budget run scan'),
+    ('R5SeriesFigureScan', 'R5Series.Figure', 'thm', 'sound Script.bound Script.forward Script.back complete'),
+    ('R5SeriesFigureRun', 'R5Series.Figure', 'def', 'toOrdinary toWeak'),
+    ('R5SeriesFigureRun', 'R5Series.Figure', 'thm', 'checkedY checkedB pair graph inverse'),
+    ('R5SeriesFigureRun', 'R5Translator', 'def', 'figures'),
+    ('R5SeriesFigureJoin', 'R5Series.Figure', 'thm', 'Last.info Last.weak Last.ordinary'),
+    ('R5SeriesFigureSearch', 'R5Series.Figure.Edge', 'thm', 'sound select matchY matchB'),
+    ('R5SeriesFigureBoundary', 'R5Series.Figure', 'thm', 'Good.boundary'),
+    ('R5SeriesFigurePrevious', 'R5Series.Figure', 'thm', 'seed_pivot Reach.adjacent twos_path'),
+    ('R5SeriesFigureEdge', 'R5Series.Figure', 'thm', 'Last.rank Last.zero Edge.Output.rank Edge.pair Edge.graph Edge.inverse'),
+    ('R5SeriesFigureEdge', 'R5Translator', 'def', 'figureEdge figuresPlus'),
+    ('R5SeriesFigurePlus', 'R5Series.Figure', 'thm', 'plus_graph plus_inverse Domain.pair Reach.all Reach.sub Reach.children grandchildren second third'),
+    ('R5TranslatorOrbit', 'R5Translator', 'def', 'orbit'),
+    ('R5TranslatorOrbit', 'R5Translator', 'thm', 'orbit_iff orbit_inverse orbit_translated'),
+    ('R5TranslatorOrbit', 'R5Translator.Orbit', 'thm', 'exact_of program native node wide base fromY fromB first second children all_second second_width all_third'),
+    ('R5SeriesFigureAdjacent', 'R5Series.Figure.Digit', 'thm', 'adjacent'),
+    ('R5SeriesFigureDepth', 'R5Series.Figure.Digit', 'thm', 'down Branch.of_reach'),
+    ('R5SeriesFigureDifference', 'R5Series.Figure.Digit', 'thm', 'base_diff by_height formula'),
+    ('R5SeriesFigureDecode', 'R5Series.Figure.Digit', 'thm', 'char_header read_column digits_eq decode_eq'),
+    ('R5SeriesFigureDecode', 'R5Series.Figure.Digit', 'def', 'decode'),
+    ('R5SeriesFigureProjection', 'R5Series.Figure.Project', 'thm', 'scanB_eq runB_eq accept_iff'),
+    ('R5SeriesFigureDirect', 'R5Series.Figure.Direct', 'thm', 'scan_eq run_eq forward back graph inverse'),
+    ('R5SeriesFigureDirect', 'R5Translator', 'thm', 'figuresDirect_eq'),
+    ('R5SeriesFigureMaps', 'R5Series.Figure.Affine', 'thm', 'align'),
+    ('R5SeriesFigureOffset', 'R5Series.Figure.Affine', 'thm', 'reduce twin base'),
+    ('R5SeriesFigureTranslate', 'R5Series.Figure.Affine', 'thm', 'aligned translate'),
+    ('R5SeriesFigureRepeat', 'R5Series.Figure.Affine', 'thm', 'parent_copy size header two shifted_root'),
+    ('R5SeriesFigureAffine', 'R5Series.Figure.Affine', 'thm', 'shifted step_eq build_eq'),
+    ('R5SeriesFigureEdgeRun', 'R5Series.Figure.FastEdge', 'thm', 'forward back'),
+    ('R5SeriesFigureFast', 'R5Translator', 'thm', 'figureEdgeDirect_eq figuresFast_eq'),
+    ('R5SeriesFigureFast', 'R5Translator', 'def', 'figuresFast'),
+    ('R5SeriesFigureFast', 'R5Series.Figure.Fast', 'thm', 'full_graph full_inverse full_pair'),
+    ('R5TranslatorDirect', 'R5Translator', 'def', 'direct'),
+    ('R5TranslatorDirect', 'R5Translator', 'thm', 'direct_iff direct_inverse direct_eq direct_translated direct_pair depth'),
 ]
 ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
-NO_AXIOMS = {'R5Series.Nine.fromY', 'R5Series.Nine.ordinary'}
-NO_CHOICE = {'R5Series.Rows.labels_inc'} | {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
+NO_AXIOMS = {'R5Series.Figure.budget', 'R5Series.Nine.fromY', 'R5Series.Nine.ordinary'}
+NO_CHOICE = {'R5Series.Figure.Digit.decode', 'R5Series.Rows.labels_inc'} | {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
     'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step', 'R5Series.Program.ordinary'}
 
 # Only these compiler-generated partial implementations may be omitted by
@@ -161,10 +201,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 1145 or sum(n.startswith('R5Translator') for n in files) != 5 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 82 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1174 or sum(n.startswith('R5Translator') for n in files) != 7 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 109 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 82 series modules and five translator modules')
-    if len({n for _, n, _ in ROOTS}) != 343 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 109 series modules and 7 translator modules')
+    if len({n for _, n, _ in ROOTS}) != 478 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():

@@ -49,34 +49,37 @@
 
 **末添 9 时，普通侧添一列 (3<sup>(4)</sup>)。** 例如，(1,4,2,6,4,9) 对应 <i>T</i> = <i>J</i>(3<sup>(4)</sup>)。<i>T</i> 的第 0、1、2 项对应末添 5、7、8 的词。从弱侧下标 1 起，两边的[基本列错开一项](TRIAD.md#末添-9-的母项与基本列)。这给出 <i>J</i> 后添一列、列内含任意正数个父号 3 且都不带附加森林时的弱侧译法。
 
+**末添 8 后有任意长的同步路径。** 取两边相同下标的子项，再按[双头列的规则](TRIAD.md#从末添-8-开始的有限路径)反复截取和展开。程序从一侧的原始输入恢复另一侧，无需提供路径。两边所有第二代都能互译。第一次取正下标时，还覆盖全部第三代。
+
 ### 直接计算
 
-[`peaks.toOrdinary` 和 `peaks.toWeak`](Proof/R5TranslatorNine.lean#L13-L24) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8、9 的点及两侧所有子项。
+[`direct.toOrdinary` 和 `direct.toWeak`](Proof/R5TranslatorDirect.lean#L13-L20) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8、9 的点及两侧所有子项。末添 8 后还可直接译出上述路径中的每一对。
 
 ```lean
-import R5TranslatorNine
+import R5TranslatorDirect
 open R5Translator
 open R5Series.Nine (ordinary)
 
 def t := ordinary 0 .mother
 def child := BTBMS.expand t 3
 def image :=
-  peaks.toOrdinary [1,4,2]
+  direct.toOrdinary
+    [1,4,2,6,4,7,10]
 
-#eval peaks.toWeak t
-#eval child.bind peaks.toWeak
-#eval image.bind peaks.toWeak
+#eval direct.toWeak t
+#eval child.bind direct.toWeak
+#eval image.bind direct.toWeak
 ```
 
-前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。最后一行对较短的弱词做往返。输出依次为
+前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。第三个 `#eval` 对末添 8 后依次取下标 2、1 的弱词做往返。输出依次为
 
 ```text
 some [1, 4, 2, 6, 4, 9]
 some [1, 4, 2, 6, 4, 8, 16]
-some [1, 4, 2]
+some [1, 4, 2, 6, 4, 7, 10]
 ```
 
-程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorNine.lean#L15-L40)。每次成功都与三域定理中的序同构一致。
+程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorDirect.lean#L15-L36)。每次成功都与三域定理中的序同构一致。
 
 ## 原版 iBLP 的地址 `030111`
 
@@ -128,7 +131,7 @@ some [1, 4, 2]
 - 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，末添 6 的情形见 [`six_children` 与 `six_eq`](Proof/R5SeriesSixMatch.lean#L110-L128)。
 - 末添 7 和 8 的情形分别见 [`seven_children` 与 `seven_eq`](Proof/R5SeriesSeven.lean#L99-L104)、[`eight_children` 与 `eight_eq`](Proof/R5SeriesEight.lean#L85-L90)。
 - 末添 9 的对应见 [`nine_eq`](Proof/R5SeriesNine.lean#L74) 和 [`first_Y` 与 `first_B`](Proof/R5SeriesNineRun.lean#L49-L53)。
-- 统一程序与序同构的一致性见 [`peaks_translated`](Proof/R5TranslatorNine.lean#L28-L30)。
+- 统一程序与序同构的一致性见 [`direct_translated`](Proof/R5TranslatorDirect.lean#L34-L36)。
 
 ## 构建与复验
 

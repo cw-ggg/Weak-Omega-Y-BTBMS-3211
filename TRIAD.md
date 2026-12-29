@@ -248,6 +248,27 @@ import R5PointWeak
 
 在弱词的[祖先表](Proof/R5SeriesStairs.lean)中，新增各列所需的行数逐列增加。对第 <i>n</i> + 1 个子项，最后一列有 <i>n</i> + 3 条指定的行连接。[`Rows.solve`](Proof/R5SeriesRowsSolve.lean#L119) 给出单向的秩比较。[`lower`](Proof/R5SeriesRowsBound.lean#L22) 先将普通侧的起始列放到弱侧相应位置，反向比较则将弱侧末列的各次展开送入普通点的子项，得到 [`stair_rank`](Proof/R5SeriesRowsBound.lean#L71)。恢复完整秩后，两条错开一个下标的尾列逐项等秩。它们分别在各自母项下共尾，所以母项也等秩。
 
+### 从末添 8 开始的有限路径
+
+固定 <i>k</i> ≥ 1。以弱词 <i>A</i> = (1,<i>k</i> + 3,2,<i>k</i> + 5,4) 和普通森林 <i>J</i> = <i>L</i><sub><i>k</i></sub>(1,1) 为起始前缀。给 <i>A</i> 添 8，在 <i>J</i> 后添一列 `(3,3,3)`。两边取任意相同下标的子项作为第一对。以下用从 0 开始的列号和父号描述程序，因此父号 0 在正文的一基记法中写作 1。
+
+[关系 `Reach`](Proof/R5SeriesFigurePath.lean#L8-L13) 允许交替做下列两种操作，次数为任意有限数。
+
+- 截取普通森林的前 <i>i</i> 列，同时截取弱词的前 <i>i</i> + 2 个数，其中 <i>i</i> ≥ 3。
+- 若普通森林比 <i>J</i> 宽，且末列第二个父号为正，就在两侧取同一任意下标的子项。
+
+从列号 2 开始，每一列都含两个不带附加森林的父号。[祖先表的对应](Proof/R5SeriesFigure.lean#L15-L27)在截取和[同步复制](Proof/R5SeriesFigureCopy.lean)下保持，给出两侧的等秩关系。每个层号都有[任意长的实例](Proof/R5TranslatorDirect.lean#L44-L52)。从下标 <i>n</i> + 1 的第一对出发，接着连续取 <i>n</i> + 1 次下标 2，每一步普通森林都严格增宽。
+
+**再取一代。** 对 `Reach` 中的每一对，程序还处理双方各自的所有子项。当普通侧仍比 <i>J</i> 宽时，包括第二父号为 0 的情形在内，两侧下标相同。若已经截到 <i>J</i>，弱侧也恰好回到 <i>A</i>。此时普通第 0 项对应弱种子，普通第 <i>m</i> + 1 项对应弱第 <i>m</i> 项。见[弱侧取项](Proof/R5TranslatorOrbit.lean#L80-L87)和[普通侧取项](Proof/R5TranslatorOrbit.lean#L94-L107)。
+
+因而两侧[全部第二代](Proof/R5TranslatorOrbit.lean#L126-L129)都能互译。若第一次取正下标 <i>n</i> + 1，第二次取 <i>m</i>，则此时普通侧宽 3 + <i>n</i> + <i>m</i>，还可任取[第三代](Proof/R5TranslatorOrbit.lean#L131-L143)。只有 <i>n</i> = <i>m</i> = 0 时，第三步用到 <i>J</i> 处的下标调整。
+
+**从父号直接算数字。** [列号至少为 3 时，第一父号](Proof/R5SeriesFigurePrevious.lean#L52)指向前一列。对列号 <i>i</i> ≥ 3，记第二父号为 <i>p</i>。从 <i>p</i> 出发沿第二父号向前走，直到 0 为止，记步数为 <i>h</i>。从 0 出发所需步数为 0。[差分公式](Proof/R5SeriesFigureDifference.lean#L42-L43)说弱词在位置 <i>i</i> + 2 的数等于前一个数加 <i>h</i> + 2。因此，知道层号和普通森林，就能[从前五个数逐列恢复弱词](Proof/R5SeriesFigureDecode.lean#L9-L16)。
+
+反向时，[扫描程序](Proof/R5SeriesFigureDirect.lean#L12-L26)从目标宽度 <i>N</i> 的第一对开始。当弱词前缀吻合时就前进一列。否则在首次不合处降第二父号，并用普通展开补足宽度。[路径重排](Proof/R5SeriesFigurePath.lean#L123-L170)保证任意合法交错路径都能化成这种次序。一次扫描最多走 (<i>N</i> − 3)(<i>N</i> + 1) + <i>N</i> 步，见[步数界与完备性](Proof/R5SeriesFigureScan.lean)。该界只计扫描步数，单步还需展开或比较前缀。
+
+若第二父号为 0，设母项普通宽度为 <i>j</i> + 1，弱词为 <i>s</i>。第 <i>n</i> 项宽度为 (<i>n</i> + 1)<i>j</i>。[第 0 项](Proof/R5SeriesFigureEdge.lean#L15)删去末列。已知第 <i>n</i> 项的弱词后，去掉它的前两个数，把余下各数都加上 <i>s</i> 的末数再减 3，接在 <i>s</i> 去掉末数的前缀后，就得到[第 <i>n</i> + 1 项](Proof/R5SeriesFigureAffine.lean)。程序对目标宽度的[有限个因数](Proof/R5SeriesFigureSearch.lean#L19-L38)恢复候选母项，再按此公式核对整个输出。
+
 ### 局部秩与互译程序
 
 1. 在无提取弱岩浆 ω-Y 的祖先表上，从第 <i>d</i> 列起计算[局部秩](Proof/R5SeriesCut.lean#L11-L40)。若复制根在此列之前，就只允许删尾。起点为 0 时，[`core`](Proof/R5SeriesWeak.lean#L18) 把局部秩还原为实际生成词的秩。
@@ -267,6 +288,8 @@ import R5PointWeak
 [`R5Translator.rows`](Proof/R5TranslatorRows.lean#L14-L34) 把末添 7、8 的两族并入 `combined`。两族的第 <i>n</i> 个子项在弱侧长为 5 + <i>n</i>，在普通侧宽为 3 + <i>n</i>。下标 1 的长度和宽度恰好与母项相同，故[识别算法](Proof/R5SeriesLadderRun.lean#L28-L48)先匹配完整母项，再推算子项下标并完整核对。`rows_iff` 给出成功集合，`rows_pair` 给出两个方向的取值，`rows_translated` 证明它们保秩并和任一全域序同构一致。
 
 [`R5Translator.peaks`](Proof/R5TranslatorNine.lean#L13-L40) 再并入末添 9 的母项及双方第一代。[识别程序](Proof/R5SeriesNineProgram.lean#L15-L59)在弱侧先检查完整母项、末添 5 和末添 7 的词，再按长度计算子项下标。普通侧检查第四列是否存在，是否含有附加森林，以及这一列中的项数。`peaks_child` 对两个方向分别取各自的真实基本列作输入。
+
+[`R5Translator.direct`](Proof/R5TranslatorDirect.lean#L13-L36) 先用 `figuresFast` 处理上述有限路径和第二父号归零后的一代，再调用 `peaks`。`figuresFast` 的两个方向都只需普通展开。[`figuresFast_eq`](Proof/R5SeriesFigureFast.lean#L41-L44) 与 [`direct_eq`](Proof/R5TranslatorDirect.lean#L22-L32) 证明对任一原始输入，新程序都与用双方展开定义的程序有相同返回值。[`direct_iff`](Proof/R5TranslatorDirect.lean#L15-L17) 给出精确的成功范围，重叠处由秩唯一性保证一致。
 
 ## 普通侧的七个点
 

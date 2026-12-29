@@ -34,3 +34,5 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 末添 7、8 的[祖先表峰值](Proof/R5SeriesSevenPeak.lean)、[普通子项列](Proof/R5SeriesLadder.lean)和[扩展后的互译程序](Proof/R5TranslatorRows.lean)沿用相同的上游版本。
 
 末添 9 的[逐行祖先关系](Proof/R5SeriesStairs.lean)、[局部秩比较](Proof/R5SeriesRowsBound.lean)、[母项等式](Proof/R5SeriesNine.lean)和[双向程序](Proof/R5TranslatorNine.lean)使用同一组固定版本。
+
+[双头列的祖先表](Proof/R5SeriesFigure.lean)、[差分公式](Proof/R5SeriesFigureDifference.lean)、[原始输入译码](Proof/R5SeriesFigureFast.lean)和[统一程序](Proof/R5TranslatorDirect.lean)均在以上固定依赖内证明。
