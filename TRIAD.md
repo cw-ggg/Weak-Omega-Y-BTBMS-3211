@@ -129,7 +129,8 @@ HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i
 import R5HighIntegrateTranslate
 import R5PointWeak
 
-#check (R5HighIntegrate.seed 0).2.1.trans R5PointWeak.E_type
+#check (R5HighIntegrate.seed 0).2.1
+  |>.trans R5PointWeak.E_type
 ```
 
 ### 反向逐项比较的证明

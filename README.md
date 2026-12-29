@@ -32,9 +32,10 @@
 
 ```lean
 import R5HighIntegrateTranslate
+open R5HighIntegrate R5TriProbe
 
-#eval (R5HighIntegrate.toOrdinary [1,6]).bind R5HighIntegrate.toWeak
-#eval R5HighIntegrate.toWeak (R5TriProbe.L 10)
+#eval (toOrdinary [1,6]).bind toWeak
+#eval toWeak (L 10)
 ```
 
 两行依次返回 `some [1, 6]` 和 `some [1, 13]`。这两个函数恰好在上述种子族和对应的森林族上成功。
