@@ -13,6 +13,8 @@
 
 这里 <i>R</i> 是原版 iBLP 的秩，ρ<sub>B</sub> 是普通 BTBMS 的秩。两个初段都不含端点。[三个序同构](Proof/R5TriFinal.lean#L55-L66)逐点保秩，使用经典选择。
 
+**定义与证明来源。** 无提取弱岩浆 ω-Y 采用 Phyrion 的[展开](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/Build.lean#L238-L268)和[生成规则](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/LegalDynamics.lean#L200)。普通 BTBMS 见 test_alpha0 的[论文](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/paper/BTBMS_Independent_Reconstruction_20261027.pdf)和 zball-bz 的[标准域定义](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS/Expansion.lean#L240-L247)。原版 iBLP 采用 HZY 的[图操作](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/iblp/030/lean/IBLP030.lean#L150-L164)和 zball-bz 的[秩函数](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/dependencies/IBLPShift/Ranks.lean#L120)。 从有限树读回 iBLP 图的构造出自 [HZY 的论文](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。[本文使用的特例与证明范围](TRIAD.md#证明来源与范围)列出了本仓库形式化的部分。
+
 [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
 
 ## 高位种子的双向互译
@@ -51,35 +53,37 @@
 
 **末添 8 后有任意长的同步路径。** 取两边相同下标的子项，再按[双头列的规则](TRIAD.md#从末添-8-开始的有限路径)反复截取和展开。程序从一侧的原始输入恢复另一侧，无需提供路径。两边所有第二代都能互译。第一次取正下标时，还覆盖全部第三代。
 
+**代换可以嵌套任意有限次。** 当普通母项的最后一列为指定的双头列时，可以接入同层更低的已配对项。程序从单侧输入[逐层恢复母项和内部数据](TRIAD.md#任意有限次嵌套)。新程序保留 `direct` 的[全部结果](Proof/R5TranslatorNested.lean#L32-L36)，且每一层都有[无穷多个双向新增的点](Proof/R5TranslatorNested.lean#L49-L73)。
+
 ### 直接计算
 
-[`direct.toOrdinary` 和 `direct.toWeak`](Proof/R5TranslatorDirect.lean#L13-L20) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8、9 的点及两侧所有子项。末添 8 后还可直接译出上述路径中的每一对。
+[`extended.toOrdinary` 和 `extended.toWeak`](Proof/R5TranslatorNested.lean#L14-L21) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8、9 的点及两侧所有子项。末添 8 后还可直接译出上述路径中的每一对。
 
 ```lean
-import R5TranslatorDirect
+import R5TranslatorNested
 open R5Translator
 open R5Series.Nine (ordinary)
 
 def t := ordinary 0 .mother
 def child := BTBMS.expand t 3
 def image :=
-  direct.toOrdinary
-    [1,4,2,6,4,7,10]
+  extended.toOrdinary
+    [1,4,2,6,4,6,7,11,9]
 
-#eval direct.toWeak t
-#eval child.bind direct.toWeak
-#eval image.bind direct.toWeak
+#eval extended.toWeak t
+#eval child.bind extended.toWeak
+#eval image.bind extended.toWeak
 ```
 
-前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。第三个 `#eval` 对末添 8 后依次取下标 2、1 的弱词做往返。输出依次为
+前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。第三个 `#eval` 将嵌套产生的弱词译到普通侧，再译回来。输出依次为
 
 ```text
 some [1, 4, 2, 6, 4, 9]
 some [1, 4, 2, 6, 4, 8, 16]
-some [1, 4, 2, 6, 4, 7, 10]
+some [1, 4, 2, 6, 4, 6, 7, 11, 9]
 ```
 
-程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorDirect.lean#L15-L36)。每次成功都与三域定理中的序同构一致。
+程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorNested.lean#L16-L25)。每次成功都与三域定理中的序同构一致。
 
 ## 原版 iBLP 的地址 `030111`
 
@@ -131,7 +135,7 @@ some [1, 4, 2, 6, 4, 7, 10]
 - 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，末添 6 的情形见 [`six_children` 与 `six_eq`](Proof/R5SeriesSixMatch.lean#L110-L128)。
 - 末添 7 和 8 的情形分别见 [`seven_children` 与 `seven_eq`](Proof/R5SeriesSeven.lean#L99-L104)、[`eight_children` 与 `eight_eq`](Proof/R5SeriesEight.lean#L85-L90)。
 - 末添 9 的对应见 [`nine_eq`](Proof/R5SeriesNine.lean#L74) 和 [`first_Y` 与 `first_B`](Proof/R5SeriesNineRun.lean#L49-L53)。
-- 统一程序与序同构的一致性见 [`direct_translated`](Proof/R5TranslatorDirect.lean#L34-L36)。
+- 统一程序与序同构的一致性见 [`extended_translated`](Proof/R5TranslatorNested.lean#L23-L25)。
 
 ## 构建与复验
 

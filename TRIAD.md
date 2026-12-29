@@ -56,7 +56,7 @@ HZY 的[原版 iBLP 形式化](https://github.com/hzyhhzy/laver-table-results/bl
 
 关键是[提高一维](Proof/R5TriTargetLimit.lean#L11)。在维数 <i>K</i> − 1 上，所有有限轮的永久名序型的上确界至少为 <i>b</i><sub><i>K</i></sub>。由 [`mu_arity`](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OneYTruth/OmegaPTO/Minimum.lean#L86)，这些序型逐项至多为 μ(<i>K</i>,1)。所以只需实现单轮。种子秩在 <i>W</i> 中共尾，对 <i>K</i> 取上确界即得 <i>W</i> ≤ <i>R</i>(<i>J</i>)。两列各自严格递增的证明见[共尾列比较](Proof/R5TriTargetCofinal.lean)。
 
-HZY 论文式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i>F</i><sub><i>K</i></sub>&#91;2<i>r</i> + 8&#93; 启动。这里构造了 <i>r</i> = 0 的启动。一般情形的 [`Start.strict`](Proof/R5TriTargetRank.lean#L56) 和 [`Start.interval`](Proof/R5TriTargetLimit.lean#L42) 仍要求相应的启动与下降证明。本仓库未据此证明一般的逐层下界 <i>b</i><sub><i>K</i>+1</sub> ≤ <i>R</i>(<i>F</i><sub><i>K</i></sub>) 或 <i>K</i> ≥ 2 时的逐层等式 <i>R</i>(<i>F</i><sub><i>K</i></sub>) = <i>b</i><sub><i>K</i>+1</sub>。
+[HZY 论文](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)式（1）取任意 <i>r</i> ≥ 0，每列 2<i>r</i> + 5 叶，从 <i>F</i><sub><i>K</i></sub>&#91;2<i>r</i> + 8&#93; 启动。这里构造了 <i>r</i> = 0 的启动。一般情形的 [`Start.strict`](Proof/R5TriTargetRank.lean#L56) 和 [`Start.interval`](Proof/R5TriTargetLimit.lean#L42) 仍要求相应的启动与下降证明。本仓库未据此证明一般的逐层下界 <i>b</i><sub><i>K</i>+1</sub> ≤ <i>R</i>(<i>F</i><sub><i>K</i></sub>) 或 <i>K</i> ≥ 2 时的逐层等式 <i>R</i>(<i>F</i><sub><i>K</i></sub>) = <i>b</i><sub><i>K</i>+1</sub>。
 
 ## 从第 8 子项到原生下降路径
 
@@ -268,6 +268,20 @@ import R5PointWeak
 反向时，[扫描程序](Proof/R5SeriesFigureDirect.lean#L12-L26)从目标宽度 <i>N</i> 的第一对开始。当弱词前缀吻合时就前进一列。否则在首次不合处降第二父号，并用普通展开补足宽度。[路径重排](Proof/R5SeriesFigurePath.lean#L123-L170)保证任意合法交错路径都能化成这种次序。一次扫描最多走 (<i>N</i> − 3)(<i>N</i> + 1) + <i>N</i> 步，见[步数界与完备性](Proof/R5SeriesFigureScan.lean)。该界只计扫描步数，单步还需展开或比较前缀。
 
 若第二父号为 0，设母项普通宽度为 <i>j</i> + 1，弱词为 <i>s</i>。第 <i>n</i> 项宽度为 (<i>n</i> + 1)<i>j</i>。[第 0 项](Proof/R5SeriesFigureEdge.lean#L15)删去末列。已知第 <i>n</i> 项的弱词后，去掉它的前两个数，把余下各数都加上 <i>s</i> 的末数再减 3，接在 <i>s</i> 去掉末数的前缀后，就得到[第 <i>n</i> + 1 项](Proof/R5SeriesFigureAffine.lean)。程序对目标宽度的[有限个因数](Proof/R5SeriesFigureSearch.lean#L19-L38)恢复候选母项，再按此公式核对整个输出。
+
+### 任意有限次嵌套
+
+对任意固定层号 <i>K</i> = <i>k</i> − 1，先取上述 `Reach` 中的对应对。然后反复用下面的规则扩大范围，得到[归纳定义的 `Inside K`](Proof/R5SeriesFigureNest.lean#L14-L17)。
+
+1. 外层母项 <i>p</i> 在 `Reach` 内。它的普通侧有 <i>j</i> + 1 列，<i>j</i> ≥ 3，最后一列的两个父号依次为 <i>j</i> − 1 和 0。见 [`Last`](Proof/R5SeriesFigureJoin.lean#L14-L18)。
+2. 内层 <i>q</i> 是已经得到的同层对应对，且其普通森林严格小于 <i>p</i> 的普通森林。
+3. 对弱词，删去外层末数 <i>c</i>，再把内层去掉前两个数字后剩下的各数加上 <i>c</i> − 3，接到外层之后。普通侧在相应位置[接入内层森林](Proof/R5SeriesFigureMount.lean)。[`plug`](Proof/R5SeriesFigureInject.lean#L15-L17) 合并两侧操作。
+
+[代换定理](Proof/R5SeriesFigureInject.lean)先在带有层号和局部秩条件的配对 `Matched` 上证明这一步保持配对，且所得普通点仍严格低于外层母项。[`Inside.matched` 与 `Inside.rank`](Proof/R5SeriesFigureNest.lean#L19-L24) 据此给出两侧生成性和实际秩等式。外层可以反复使用，也可以逐层更换。
+
+[识别器](Proof/R5SeriesFigureReader.lean)只需要一个弱词或一个普通森林。先尝试直接识别 `Reach`，再枚举可能的切口，恢复母项并递归识别内部，核对层号、严格次序和重新拼接的结果。每个有效切口都使内部输入缩短 <i>j</i>。以原输入的长度或列数为深度上界，[程序恰好识别整个嵌套域](Proof/R5SeriesFigureParse.lean)。
+
+[`extended`](Proof/R5TranslatorNested.lean#L14-L25) 合并此程序与 `peaks`。在 `Inside` 内，[原程序 `direct` 能处理的点](Proof/R5TranslatorOutside.lean)恰为原有限路径及第二父号归零后的一代。因而可以[精确刻画两个方向同时新增的点](Proof/R5TranslatorNested.lean#L38-L51)。对任意自然数 <i>K</i>、<i>m</i>、<i>n</i>，[`sample K m n`](Proof/R5SeriesFigureInfinite.lean#L32-L38) 都是新增点，其普通森林有 (<i>n</i> + 1)(<i>m</i> + 4) + 3 列。固定任一层号和 <i>m</i>，改变 <i>n</i> 即得无限多个不同的例子。
 
 ### 局部秩与互译程序
 

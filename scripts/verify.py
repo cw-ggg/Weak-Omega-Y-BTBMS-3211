@@ -162,11 +162,29 @@ GROUPS = [
     ('R5SeriesFigureFast', 'R5Series.Figure.Fast', 'thm', 'full_graph full_inverse full_pair'),
     ('R5TranslatorDirect', 'R5Translator', 'def', 'direct'),
     ('R5TranslatorDirect', 'R5Translator', 'thm', 'direct_iff direct_inverse direct_eq direct_translated direct_pair depth'),
+    ('R5SeriesFigureBridge', 'R5Series.Figure.Nest', 'thm', 'Bridge.rank Bridge.take Bridge.copy Bridge.descend'),
+    ('R5SeriesFigureLevel', 'R5Series.Figure.Nest', 'thm', 'Level.upper Level.rank Matched.rank Matched.header of_reach Bridge.identify Bridge.send'),
+    ('R5SeriesFigureHost', 'R5Series.Figure.Nest', 'thm', 'host Host.fixed Host.level Host.bridge'),
+    ('R5SeriesFigureMount', 'R5Series.Figure.Nest', 'thm', 'mount_code Host.next_code Host.place Host.result'),
+    ('R5SeriesFigureInject', 'R5Series.Figure.Nest', 'thm', 'Host.word Host.digit Host.mount rank_lt insert'),
+    ('R5SeriesFigureInject', 'R5Series.Figure.Nest', 'def', 'plug'),
+    ('R5SeriesFigurePeel', 'R5Series.Figure.Nest', 'thm', 'measure undo_B pull_B undo_Y pull_Y'),
+    ('R5SeriesFigureNest', 'R5Series.Figure.Nest', 'thm', 'Inside.matched Inside.rank repeat_eq strict boundary of_domain repeats'),
+    ('R5SeriesFigureReader', 'R5Series.Figure.Nest', 'def', 'Reader.parse Reader.run'),
+    ('R5SeriesFigureParse', 'R5Series.Figure.Nest.Reader', 'thm', 'sound recover complete run_graph'),
+    ('R5SeriesFigureRunNest', 'R5Series.Figure.Nest', 'thm', 'graph inverse pair extend extend_back'),
+    ('R5SeriesFigureRunNest', 'R5Series.Figure.Nest', 'def', 'toOrdinary toWeak'),
+    ('R5SeriesFigureRunNest', 'R5Translator', 'def', 'nested'),
+    ('R5SeriesFigureWider', 'R5Series.Figure.Nest', 'thm', 'first First.not_reach First.divides above_J extra'),
+    ('R5SeriesFigureInfinite', 'R5Series.Figure.Nest', 'thm', 'base_last infinite added new_pairs'),
+    ('R5TranslatorOutside', 'R5Translator.Outside', 'thm', 'shape program single nine seven six covered intersection'),
+    ('R5TranslatorNested', 'R5Translator', 'def', 'extended Added'),
+    ('R5TranslatorNested', 'R5Translator', 'thm', 'extended_iff extended_inverse extended_translated extended_pair retains added_iff new_inputs larger'),
 ]
-ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
+ONLY_PROPEXT = {'R5Series.Figure.Nest.plug'} | {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
 NO_AXIOMS = {'R5Series.Figure.budget', 'R5Series.Nine.fromY', 'R5Series.Nine.ordinary'}
-NO_CHOICE = {'R5Series.Figure.Digit.decode', 'R5Series.Rows.labels_inc'} | {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
+NO_CHOICE = {'R5Series.Figure.Nest.Reader.parse', 'R5Series.Figure.Nest.Reader.run', 'R5Translator.Outside.nine', 'R5Series.Figure.Digit.decode', 'R5Series.Rows.labels_inc'} | {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
     'R5TriAnchor.peak_step', 'R5TriAnchor.anchor_step', 'R5Series.Program.ordinary'}
 
 # Only these compiler-generated partial implementations may be omitted by
@@ -201,10 +219,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 1174 or sum(n.startswith('R5Translator') for n in files) != 7 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 109 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1188 or sum(n.startswith('R5Translator') for n in files) != 9 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 121 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 109 series modules and 7 translator modules')
-    if len({n for _, n, _ in ROOTS}) != 478 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 121 series modules and 9 translator modules')
+    if len({n for _, n, _ in ROOTS}) != 556 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():

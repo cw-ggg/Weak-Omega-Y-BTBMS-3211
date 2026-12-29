@@ -1,5 +1,15 @@
 # 上游来源与版本
 
+## 定义与论证出处
+
+- **无提取弱岩浆 ω-Y** 见 Phyrion 的[版本说明](https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean/blob/33c16a8ce8f7e01bb3794881f3ff9109474beaed/README.md)。本仓库直接使用 `WO-PTO-Lean` 中的[基本列](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/Build.lean#L238-L268)、[生成域](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/LegalDynamics.lean#L200)和[序型](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OneYTruth/OmegaPTO/Native.lean)。
+- **普通 BTBMS** 采用 test_alpha0 的[论文](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/paper/BTBMS_Independent_Reconstruction_20261027.pdf)和 zball-bz 的 Lean 形式化，见[展开、种子与标准域](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS/Expansion.lean#L194-L247)及[语法序](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS/Statement.lean#L27-L30)。程序记法可对照 SmileLee-lyx 的 [ne-rewritten 普通版 `FS`](https://github.com/SmileLee-lyx/ne-rewritten/blob/06201a1749665a09fc67dac7cd2519bbb9bcc85b/src/notations/BM-like/BTBM.ts#L235)。
+- **原版 iBLP** 的[图操作](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/iblp/030/lean/IBLP030.lean#L150-L164)和[从极限出发的地址](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/iblp/030/lean/IBLP030.lean#L14936-L14944)来自 HZY。严格初段的[秩函数](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/dependencies/IBLPShift/Ranks.lean#L120)沿用 zball-bz 的定义。
+- **三域比较** 用到 zball-bz 的[单向界](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/YNext/WeakBounds.lean#L35-L46)。反向界采用 HZY 的[有限树读入证明](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)中每列五叶的情形。有关高位点的讨论另见 HZY 的[有限整数点与极限](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md)。
+- **互译算法** 的普通侧原始展开见 Phyrion 的 [`Raw.run` 与 `fs`](https://github.com/Phyrion1343/TBMS-1Y-Lean/blob/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/tbms-y/btbms-lean/BFRaw.lean#L119-L139)，弱侧的祖先表和秩计算见同一作者的 [`ScaleRank`](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/9f424b41abc55520f2f99bd2564f9bcb27d81f40/omega-y/normalization/lean/ScaleRank.lean) 与 [`ScalePeriod`](https://github.com/Phyrion1343/1Y-OmegaY-Normalization-Lean/blob/9f424b41abc55520f2f99bd2564f9bcb27d81f40/omega-y/normalization/lean/ScalePeriod.lean)。本仓库的[统一程序和成功域定理](Proof/R5TranslatorNested.lean)在这两套原始输入上叙述。
+
+## 构建所用的固定版本
+
 [upstream-lock.json](scripts/upstream-lock.json) 固定 Lean 版本、上游快照、外部库提交、编译选项和 4440 个模块的相对路径、SHA-256 及直接导入。第三方源码由[准备脚本](scripts/prepare.py)按需获取，构建步骤见 [BUILD.md](BUILD.md)。
 
 | `.build/repos/` 下的位置 | 仓库与提交 | 模块数 |
@@ -35,4 +45,4 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 
 末添 9 的[逐行祖先关系](Proof/R5SeriesStairs.lean)、[局部秩比较](Proof/R5SeriesRowsBound.lean)、[母项等式](Proof/R5SeriesNine.lean)和[双向程序](Proof/R5TranslatorNine.lean)使用同一组固定版本。
 
-[双头列的祖先表](Proof/R5SeriesFigure.lean)、[差分公式](Proof/R5SeriesFigureDifference.lean)、[原始输入译码](Proof/R5SeriesFigureFast.lean)和[统一程序](Proof/R5TranslatorDirect.lean)均在以上固定依赖内证明。
+[双头列的祖先表](Proof/R5SeriesFigure.lean)、[差分公式](Proof/R5SeriesFigureDifference.lean)、[原始输入译码](Proof/R5SeriesFigureFast.lean)和[统一程序](Proof/R5TranslatorDirect.lean)均在以上固定依赖内证明。[代换和嵌套](Proof/R5SeriesFigureNest.lean)、[双向识别](Proof/R5SeriesFigureRunNest.lean)和[成功域的比较](Proof/R5TranslatorNested.lean)沿用同一组上游模块。
