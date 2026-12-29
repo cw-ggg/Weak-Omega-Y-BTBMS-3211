@@ -63,11 +63,11 @@ python3 -B scripts/verify.py -j 4
 
 | 检查 | 本版结果 |
 |---|---|
-| 本地严编 | 共 1086 个模块，包含原有的 699 个模块。82 个 `R5Tri` 模块给出三域等式、普通侧地址及辅助定理，247 个 `R5High` 模块证明逐项比较及高位种子的双向互译，30 个 `R5Point` 模块给出高位点的秩与展开，27 个 `R5Series` 模块和 `R5Translator` 给出种子之后的互译和统一程序 |
-| 公理审计 | 22,291 条记录，22,242 个不同声明，核对了 49 条重复记录。公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
-| 本地联合重放 | `Replay.lean` 重放 22,223 个安全声明。另有 19 个编译器生成的运行时助手，脚本逐名核对，它们全在证明闭包之外 |
-| 空环境重放 | [入口清单](scripts/verify.py)中的 220 项合计 78,737 个类型和 74,623 个完整值，共享依赖只计一次，零跳过 |
+| 本地严编 | 共 1101 个模块，包含原有的 699 个模块。82 个 `R5Tri` 模块给出三域等式、普通侧地址及辅助定理，247 个 `R5High` 模块证明逐项比较及高位种子的双向互译，30 个 `R5Point` 模块给出高位点的秩与展开，40 个 `R5Series` 模块和 3 个 `R5Translator` 模块 给出种子之后的互译和统一程序 |
+| 公理审计 | 22,709 条记录，22,660 个不同声明，核对了 49 条重复记录。公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
+| 本地联合重放 | `Replay.lean` 重放 22,641 个安全声明。另有 19 个编译器生成的运行时助手，脚本逐名核对，它们全在证明闭包之外 |
+| 空环境重放 | [入口清单](scripts/verify.py)中的 252 项合计 79,104 个类型和 74,979 个完整值，共享依赖只计一次，零跳过 |
 
 审计与重放记录见 `.build/verify/`。`audit.log` 覆盖本地声明，`replay.log` 记录联合重放。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 起步，按类型、完整值和归纳结构追踪每个入口，核对重建结果。`closure.log` 给出逐根增量，`graph.tsv` 和 `records.tsv` 可追踪依赖及来源。`OmegaY.Canonical.growColumn.eq_def` 在上游有两份同型异证，闭包采用 `Locality` 的证明。检查器还在独立扩展中重放 `Fuel` 所需的两个额外依赖，核验其证明和类型。
 
-[三域导读](TRIAD.md)说明高位种子、两代展开和末项为二的对应。[统一入口](Proof/R5Translator.lean#L57-L84)的两个函数、成功条件、双向互逆与保秩性都在 220 项入口中。`R5TriAnchorSamples` 中的有限核算不承担一般等秩结论。
+[三域导读](TRIAD.md)说明高位种子、末添 2、4、5、6 的对应及其展开。[统一入口](Proof/R5TranslatorSix.lean#L22-L43)的两个函数、成功条件、双向互逆与保秩性都在 252 项入口中。`R5TriAnchorSamples` 中的有限核算不承担一般等秩结论。

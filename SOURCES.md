@@ -28,3 +28,5 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 ## 祖先表和局部秩
 
 新增上游含 `omega-y/normalization/lean/` 中的 90 个模块和 `y1/normalization/` 中的 292 个模块。由 `ScaleRank` 和 `ScalePeriod` 引入，旧有 4058 个上游模块的来源及版本保持不变。[局部秩](Proof/R5SeriesCut.lean)使用 `OmegaY.Normalization.Scale.Table` 的祖先关系。[`core` 和 `native`](Proof/R5SeriesWeak.lean#L18-L24) 把计算结果接回无提取弱岩浆 ω-Y 的秩与实际展开。
+
+[末添 6 的等秩证明](Proof/R5SeriesSixMatch.lean)用同一祖先表处理后段的代换。普通侧对应森林的[列编码和基本列](Proof/R5SeriesSixOrd.lean#L54-L68)来自普通 BTBMS 的实际展开。原始输入上的[识别算法](Proof/R5SeriesSixRun.lean)和[统一程序](Proof/R5TranslatorSix.lean)均只用上述版本。

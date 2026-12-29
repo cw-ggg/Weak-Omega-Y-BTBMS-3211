@@ -84,6 +84,19 @@ GROUPS = [
     ('R5SeriesSingleRun', 'R5Series.Single', 'thm', 'rank_pair pair graph inverse'),
     ('R5Translator', 'R5Translator', 'def', 'toOrdinary toWeak'),
     ('R5Translator', 'R5Translator', 'thm', 'EqualRank.identify forward backward inverse graph translated'),
+    ('R5SeriesExitRun', 'R5Series.Exit', 'thm', 'transport'),
+    ('R5SeriesGateCopy', 'R5Series.Gate', 'thm', 'copies successor'),
+    ('R5SeriesOutletCopy', 'R5Series.Outlet', 'thm', 'copies empty_more'),
+    ('R5SeriesAttach', 'R5Series', 'thm', 'substitution'),
+    ('R5SeriesSix', 'R5Series', 'thm', 'high_val six_peak'),
+    ('R5SeriesSixOrd', 'R5Series.Ord', 'thm', 'code_peak mixcode mixcols mix_first mixzero'),
+    ('R5SeriesSixMatch', 'R5Series', 'thm', 'sixGate sixSub six_children six_eq'),
+    ('R5SeriesSixRun', 'R5Series.Six', 'def', 'toOrdinary toWeak'),
+    ('R5SeriesSixRun', 'R5Series.Six', 'thm', 'rank_pair pair graph inverse'),
+    ('R5TranslatorMerge', 'R5Translator.Translation', 'def', 'merge'),
+    ('R5TranslatorMerge', 'R5Translator.Translation', 'thm', 'merge_iff merge_symm_iff translated'),
+    ('R5TranslatorSix', 'R5Translator', 'def', 'combined'),
+    ('R5TranslatorSix', 'R5Translator', 'thm', 'combined_iff combined_inverse combined_six combined_translated'),
 ]
 ONLY_PROPEXT = {'R5HighIntegrate.' + n for n in ('toOrdinary', 'index', 'toWeak', 'index_L')}
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
@@ -122,10 +135,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 1086 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 27 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 1101 or sum(n.startswith('R5Translator') for n in files) != 3 or 'R5Translator' not in files or sum(n.startswith('R5Series') for n in files) != 40 or sum(n.startswith('R5High') for n in files) != 247 or sum(n.startswith('R5Point') for n in files) != 30 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 27 series modules and the combined translator')
-    if len({n for _, n, _ in ROOTS}) != 220 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 247 high-level comparison modules, 30 point modules plus 40 series modules and three translator modules')
+    if len({n for _, n, _ in ROOTS}) != 252 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():

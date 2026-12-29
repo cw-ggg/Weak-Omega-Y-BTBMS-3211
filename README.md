@@ -43,26 +43,28 @@
 
 还有一族更短的对应。弱词 (1,<i>k</i> + 3,2) 对应 <i>L</i><sub><i>k</i></sub>(1)，两侧的第 <i>n</i> 个子项也[逐项等秩](TRIAD.md#末项为二的对应)。
 
+**末添 6 时，普通侧添一列 `(3,1)`。** 例如，(1,4,2,6,4,6) 对应 <i>J</i>(3,1)。两个点本身以及[所有同下标的基本列项](TRIAD.md#末添-6-与混合列)都等秩。
+
 ### 直接计算
 
-[`toOrdinary` 和 `toWeak`](Proof/R5Translator.lean#L57-L58) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项。
+[`combined.toOrdinary` 和 `combined.toWeak`](Proof/R5TranslatorSix.lean#L22-L30) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6 的点和它的所有子项。
 
 ```lean
-import R5Translator
+import R5TranslatorSix
 open R5Translator
 
-#eval toWeak R5TriAnchor.jump
-#eval (toOrdinary [1,4,2]).bind toWeak
+#eval combined.toWeak (R5Series.Six.top 0)
+#eval (combined.toOrdinary [1,4,2]).bind combined.toWeak
 ```
 
-两行分别返回
+第一行将 <i>J</i>(3,1) 译成弱词。第二行从弱词译到普通森林，再译回弱词。输出依次为
 
 ```text
-some [1, 4, 2, 6, 4]
+some [1, 4, 2, 6, 4, 6]
 some [1, 4, 2]
 ```
 
-程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5Translator.lean#L71-L84)。每次成功都与三域定理中的序同构一致。
+程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorSix.lean#L24-L43)。每次成功都与三域定理中的序同构一致。
 
 ## 原版 iBLP 的地址 `030111`
 
@@ -107,11 +109,12 @@ some [1, 4, 2]
 - 用经典选择取出的序同构见 [`R5WEquality.iso`](Proof/R5WEquality.lean#L22)。
 - 逐点保秩与原始域交叉验算见 [`ranks`](Proof/R5WEqualityAudit.lean#L138) 和 [`original`](Proof/R5WEqualityAudit.lean#L152)。
 - `F[n]` 的实际展开和严格共尾性见 [`path`](Proof/R5WEqualityWindowFS.lean#L26) 和 [`cofinal`](Proof/R5WEqualityWindowFS.lean#L44)。
-- 各项的秩严格递增，上确界为 <i>W</i>见 [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56)。
+- 各项的秩严格递增，上确界为 <i>W</i>，见 [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56)。
 - 普通侧各层的地址、首代和秩界见 [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52)。
 - 各弱种子和普通森林同下标子项的严格比较见 [`all_children`、`all_seeds`](Proof/R5HighLow.lean#L15-L29)。
 - 高位种子等秩见 [`seed`](Proof/R5HighIntegrate.lean#L57)，同一个同构在各层的取值见 [`endpoint`](Proof/R5HighIntegrateTranslate.lean#L103)。
-- 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，统一程序与序同构的一致性见 [`translated`](Proof/R5Translator.lean#L79-L84)。
+- 种子之后的逐点等秩见 [`jump_eq` 与 `J_shift`](Proof/R5SeriesMatch.lean#L29-L44)、[`m_row` 与 `m_value`](Proof/R5SeriesRise.lean#L25-L33)，末添 6 的情形见 [`six_children` 与 `six_eq`](Proof/R5SeriesSixMatch.lean#L110-L128)。
+- 统一程序与序同构的一致性见 [`combined_translated`](Proof/R5TranslatorSix.lean#L39-L43)。
 
 ## 构建与复验
 

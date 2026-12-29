@@ -209,6 +209,16 @@ import R5PointWeak
 
 [`W_val` 与 `B_code`](Proof/R5SeriesSingle.lean#L20-L42) 确定两个标准式，[`rank` 和 `children`](Proof/R5SeriesSingle.lean#L47-L59) 给出秩等式。[`Single.pair`](Proof/R5SeriesSingleRun.lean#L95-L100) 在原始输入上同时给出互译结果和等秩证明。取下标 0 得到种子对应。
 
+### 末添 6 与混合列
+
+仍取 <i>k</i> ≥ 1。令 <i>Y</i> 为 (1,<i>k</i> + 3,2,<i>k</i> + 5,4,6)，<i>N</i> 为 <i>J</i><sub>0</sub> 后添一列 `(3,1)` 所得的普通点。父号从 1 开始，程序中这一列的两项分别引用编号 2 和 0。由 [`six_children` 和 `six_eq`](Proof/R5SeriesSixMatch.lean#L110-L128)，**<i>Y</i> 与 <i>N</i> 等秩，且对每个 <i>n</i> ≥ 0，两侧第 <i>n</i> 个子项等秩。** 这两个定理的参数 `K` 取 <i>k</i> − 1。
+
+当 <i>k</i> = 1 时，<i>N</i> 就是下节七个普通点中的 <i>J</i>(3,1)。第零项回到 (1,4,2,6,4) 与 <i>J</i>。下标为 2 时，<i>N</i> 的子项译成 (1,4,2,6,4,5,9,7,8,12,10)。
+
+这里用到一个能处理两侧宽度不同的[代换定理](Proof/R5SeriesAttach.lean#L48-L51)。[祖先表条件](Proof/R5SeriesGate.lean#L13-L20)指定一个切口，并限制后段向前连接的列。在满足这些条件、前段已对应同一 ε 数、普通拼接得到标准式时，可用与后段局部秩相同的普通点完成拼接。证明给出拼接后的等秩关系和新的 ε 数不动点等式。
+
+对 <i>Y</i> 的每个子项，[`sixGate`](Proof/R5SeriesSixMatch.lean#L42) 验证切口条件。普通侧的[第零项](Proof/R5SeriesSixOrd.lean#L67)为 <i>J</i><sub>0</sub>，后继下标满足[拼接递推](Proof/R5SeriesSixOrd.lean#L91)。按下标归纳做[局部代换](Proof/R5SeriesSixMatch.lean#L78-L93)，再还原完整秩。最后对两边的基本列分别取上确界，得到母项等秩。
+
 ### 局部秩与互译程序
 
 1. 在无提取弱岩浆 ω-Y 的祖先表上，从第 <i>d</i> 列起计算[局部秩](Proof/R5SeriesCut.lean#L11-L40)。若复制根在此列之前，就只允许删尾。起点为 0 时，[`core`](Proof/R5SeriesWeak.lean#L18) 把局部秩还原为实际生成词的秩。
@@ -222,6 +232,8 @@ import R5PointWeak
 ### 统一的双向算法
 
 [`R5Translator`](Proof/R5Translator.lean#L57-L69) 先尝试末添 5 的点及其两代所用的程序，再尝试末添 2 的点及其基本列所用的程序。两者都能识别种子。若一个输入有两个输出，两者的秩相同，且都在同一良序域中，所以[必定是同一个输出](Proof/R5Translator.lean#L16-L25)。由此得到[成功集合恰为并集、两个方向互逆](Proof/R5Translator.lean#L71-L77)以及[与任一全域序同构一致](Proof/R5Translator.lean#L79-L84)。
+
+[`R5Translator.combined`](Proof/R5TranslatorSix.lean#L22-L43) 在这个基础上加入[末添 6 的点和第一代](Proof/R5SeriesSixRun.lean#L101-L123)。识别母项时，弱词长为 6，普通森林宽为 4。识别第 <i>n</i> 个子项时，两者分别为 5 + 3<i>n</i> 和 3 + 3<i>n</i>。两个方向都要重新生成完整输入并核对。第零项也会被原程序识别。一般的[合并定理](Proof/R5TranslatorMerge.lean#L30-L50)保证重叠部分的结果唯一，并给出整个并集上的互逆和保秩结论。
 
 ## 普通侧的七个点
 
