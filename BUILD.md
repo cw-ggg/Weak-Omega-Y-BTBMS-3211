@@ -1,4 +1,4 @@
-# 构建上游依赖
+# 构建依赖与复验定理
 
 在仓库根目录用 Bash 执行。需要 Python 3.12 或更新版本（仅标准库）、Lean 4.33.1 和支持符号链接的文件系统。联网下载用 curl，从头准备外部库还需 Git 和 Lake。使用 [elan](https://github.com/leanprover/elan) 时可先运行 `elan toolchain install "$(cat lean-toolchain)"`。
 
@@ -35,7 +35,7 @@ export MATHLIB="$PWD/.build/deps/.lake/packages/mathlib"
 export LIBS=$(IFS=:; libs=("$PWD"/.build/deps/.lake/packages/*/.lake/build/lib/lean/); echo "${libs[*]}")
 ```
 
-## 构建 3097 个模块
+## 构建 4058 个模块
 
 ```bash
 python3 -B scripts/build-upstream.py -j 4
@@ -43,10 +43,31 @@ python3 -B scripts/build-upstream.py -j 4
 
 脚本重新核验源码与导入图，只向 Lean 暴露当前输出和 `LIBS` 中的外部包。若仅缺 `Mathlib.SetTheory.Cardinal.Cofinality.Club`，脚本从 `MATHLIB` 补编并在输出中链接同版数学库的其余目录。请保持外库路径不变。内存不足时可降低 `-j`。
 
-输出目录 `.build/upstream/` 必须为空或尚不存在。成功时其中的 `upstream-modules.txt` 列出全部 3097 个模块。本地证明可使用 `"$PWD/.build/upstream:$LIBS"` 作为上游搜索路径。内核重放器位于 `.build/repos/ptopin/Replay.lean`。构建上游本身不执行本地证明审计或内核重放。
+输出目录 `.build/upstream/` 必须为空或尚不存在。成功时其中的 `upstream-modules.txt` 列出全部 4058 个模块。本地证明可使用 `"$PWD/.build/upstream:$LIBS"` 作为上游搜索路径。内核重放器位于 `.build/repos/ptopin/Replay.lean`。构建上游本身不执行本地证明审计或内核重放。
 
 如需先试编小样本，另用新目录，避免影响完整构建。
 
 ```bash
 python3 -B scripts/build-upstream.py --target BTBMS.Expansion --out .build/sample -j 2
 ```
+
+## 复验三域等式与普通侧地址
+
+在同一个终端中运行
+
+```bash
+python3 -B scripts/verify.py -j 4
+```
+
+请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
+
+| 检查 | 本版结果 |
+|---|---|
+| 本地严编 | 共 781 个模块，其中 82 个 `R5Tri` 模块给出三域等式、普通侧地址及辅助定理 |
+| 公理审计 | 15,565 条记录，15,525 个不同声明，核对了 40 条重复记录。公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
+| 本地联合重放 | `Replay.lean` 重放 15,506 个安全声明。另有 19 个编译器生成的运行时助手，脚本逐名核对，它们全在证明闭包之外 |
+| 空环境重放 | [入口清单](scripts/verify.py)中的 65 项合计 72,801 个类型和 68,937 个完整值，共享依赖只计一次，零跳过 |
+
+审计与重放记录见 `.build/verify/`。`audit.log` 覆盖本地声明，`replay.log` 记录联合重放。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 起步，按类型、完整值和归纳结构追踪每个入口，核对重建结果。`closure.log` 给出逐根增量，`graph.tsv` 和 `records.tsv` 可追踪依赖及来源。`OmegaY.Canonical.growColumn.eq_def` 在上游有两份同型异证，闭包采用 `Locality` 的证明。检查器还在独立扩展中重放 `Fuel` 所需的两个额外依赖，核验其证明和类型。
+
+[三域导读](TRIAD.md)区分无条件等式、可执行的普通侧地址和带前提的比较引理。`R5TriAnchorSamples` 中的有限核算不承担一般等秩结论。

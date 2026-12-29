@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核对并构建锁定的 3097 个上游模块。--check 只核对源码、外库版本清单及导入图。"""
+"""核对并构建锁定的 4058 个上游模块。--check 只核对源码、外库版本清单及导入图。"""
 import argparse
 import collections
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -35,7 +35,7 @@ def read_source(path, row):
 
 def verify(args, lean, env, lock):
     modules = lock['modules']
-    if collections.Counter(r['stage'] for r in modules.values()) != {1: 2473, 2: 617, 3: 7}:
+    if collections.Counter(r['stage'] for r in modules.values()) != {1: 3356, 2: 664, 3: 38}:
         raise ValueError('各阶段模块计数不符')
     files, options = {}, {}
     for name, row in modules.items():
@@ -162,7 +162,7 @@ def build(args, lean, env, modules, files, options, graph, order):
             (work / src).parent.mkdir(parents=True, exist_ok=True)
             (work / src).write_bytes(read_source(files[name], modules[name]))
             dest.parent.mkdir(parents=True, exist_ok=True)
-            limit = [] if modules[name]['stage'] == 3 else ['-M6000']
+            limit = [] if name.startswith('BTBMS.') else ['-M6000']
             cmd = [lean, '-j2', *limit, *options[name], '-o', dest, src]
             proc = subprocess.run(cmd, cwd=work, env=env, stdout=subprocess.PIPE,
                                   stderr=subprocess.STDOUT, text=True)

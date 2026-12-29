@@ -10,6 +10,9 @@ abbrev Decls := Std.HashMap Name ConstantInfo
 def root := `R5WEquality.endpoint
 def address := `R5WEquality.expand3211
 
+def roots : List (Name × Name × String) := [-- ROOTS
+    ]
+
 def kind : ConstantInfo → String
   | .axiomInfo _ => "axiom"
   | .defnInfo _ => "def"
@@ -70,13 +73,15 @@ def collect (env : Environment) (start : Name) (out : IO.FS.Handle) (prev : Decl
     out.putStrLn s!"{start}\t{m}\t{kind ci}\t{n}\t{deps t}\t{deps v}\t{deps extra}"
   return decls
 
-def census (env : Environment) (decls : Decls) : IO Unit := do
+def census (env : Environment) (decls : Decls) : IO (Array ConstantInfo) := do
   let modules ← IO.FS.Handle.mk "modules.tsv" .write
   let excluded ← IO.FS.Handle.mk "excluded.tsv" .write
   let records ← IO.FS.Handle.mk "records.tsv" .write
   let mut matched : NameSet := {}
   let mut seen : NameSet := {}
   let mut duplicates := 0
+  let mut others := #[]
+  let mut omitted := 0
   for imp in env.header.modules, data in env.header.moduleData do
     let m := imp.module
     let path ← findOLean m
@@ -85,13 +90,19 @@ def census (env : Environment) (decls : Decls) : IO Unit := do
     for ci in data.constants do
       if ci.isUnsafe || ci.isPartial then
         skipped := skipped + 1
+        omitted := omitted + 1
         excluded.putStrLn s!"{m}\t{if ci.isUnsafe then "unsafe" else "partial"}\t{ci.name}"
       if ci.isAxiom then axioms := axioms + 1
       if let some chosen := decls[ci.name]? then
         -- Lean 允许不同模块按需生成同名同型的方程定理。记录实际选中的版本。
-        let alt := chosen.isTheorem && ci.isTheorem && chosen.type == ci.type &&
+        let alt := chosen.isTheorem && ci.isTheorem && Expr.equal chosen.type ci.type && chosen.all == ci.all &&
           chosen.levelParams == ci.levelParams && !Expr.equal (chosen.value! true) (ci.value! true)
-        if !alt then
+        if alt then
+          unless ci.name == `OmegaY.Canonical.growColumn.eq_def && m == `OmegaY.Canonical.Fuel do
+            throw <| IO.userError s!"unexpected alternate proof {m} {ci.name}"
+          others := others.push ci
+          IO.println s!"alternate proof {m} {ci.name}"
+        else
           checkSame chosen ci
           matched := matched.insert ci.name
         records.putStrLn s!"{ci.name}\t{m}\t{if alt then "other" else "match"}"
@@ -99,7 +110,16 @@ def census (env : Environment) (decls : Decls) : IO Unit := do
         seen := seen.insert ci.name
     modules.putStrLn s!"{m}\t{path}\t{data.constants.size}\t{skipped}\t{axioms}"
   unless matched.size == decls.size do throw <| IO.userError "incomplete module inventory"
-  IO.println s!"imports={env.header.modules.size} duplicate_records={duplicates}"
+  IO.println s!"imports={env.header.modules.size} duplicate_records={duplicates} alternate_proofs={others.size} imported_unsafe_or_partial={omitted}"
+  return others
+
+def compareAll (checked : Environment) (decls : Decls) : IO Nat := do
+  let mut values := 0
+  for (n, ci) in decls do
+    let some result := checked.toKernelEnv.find? n | throw <| IO.userError s!"omitted {n}"
+    checkSame ci result
+    if ci.hasValue true then values := values + 1
+  return values
 
 def replay (decls : Decls) : IO Environment := do
   let base ← mkEmptyEnvironment 0
@@ -115,41 +135,70 @@ def replay (decls : Decls) : IO Environment := do
   IO.println s!"empty_imports={base.header.modules.size} seed_generated_in_closure={decls.size - pending.size} remaining={pending.size}"
   (← IO.getStdout).flush
   let checked ← prim.replay pending
-  let mut values := 0
-  for (n, ci) in decls do
-    let some result := checked.toKernelEnv.find? n | throw <| IO.userError s!"omitted {n}"
-    checkSame ci result
-    if ci.hasValue true then values := values + 1
+  let values ← compareAll checked decls
   IO.println s!"endpoint kernel replay complete: types={decls.size} values={values} unsafe_or_partial=0"
   return checked
+
+-- 环境实际选择的值按原名重放。同名同型的另一份证明在单独的扩展中检查。
+def checkOther (env checked : Environment) (decls : Decls) (others : Array ConstantInfo) : IO Unit := do
+  let graph ← IO.FS.Handle.mk "alternate.tsv" .write
+  for ci in others do
+    let mut all := decls
+    for dep in ci.getUsedConstantsAsSet do
+      all ← collect env dep graph all
+    let extra := all.filter fun n _ => !decls.contains n
+    for (n, info) in extra do
+      if info.isAxiom then throw <| IO.userError s!"extra axiom {n}"
+    let ext ← checked.replay extra
+    let values ← compareAll ext extra
+    let .ok ty := Kernel.check ext {} (ci.value! true) | throw <| IO.userError s!"invalid alternate proof {ci.name}"
+    unless Kernel.isDefEqGuarded ext {} ty ci.type do throw <| IO.userError s!"wrong alternate type {ci.name}"
+    IO.println s!"alternate proof checked {ci.name} extra_types={extra.size} extra_values={values}"
+  graph.flush
 
 end EqualityClosure
 open EqualityClosure
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let env ← importModules #[{module := `R5WEquality}] {} (level := .private)
+  let env ← importModules #[{module := `R5WEquality}, {module := `R5TriFinal},
+    {module := `R5TriProbeRank}, {module := `R5TriAnchorTransfer}] {} (level := .private)
   let some (.thmInfo th) := env.toKernelEnv.find? root | throw <| IO.userError "missing root"
   unless th.levelParams.isEmpty && !th.type.isForall && th.type.isAppOf `Exists &&
       th.value.getUsedConstantsAsSet.size == 3 &&
       [`R5WReselectReview.send_endpoint, `R5WReselect.Paid.sendProof, `Nat].all
         th.value.getUsedConstantsAsSet.contains do throw <| IO.userError "unexpected root"
+  for (m, n, k) in roots do
+    let some idx := env.getModuleIdx? m | throw <| IO.userError s!"missing module {m}"
+    let some ci := env.toKernelEnv.find? n | throw <| IO.userError s!"missing root {n}"
+    unless ci.name == n && env.getModuleIdxFor? n == some idx && kind ci == k do
+      throw <| IO.userError s!"expected {k} {n} from {m}"
   let graph ← IO.FS.Handle.mk "graph.tsv" .write
   let mainDecls ← collect env root graph {}
   let ax := mainDecls.toList.filterMap fun (n, ci) => if ci.isAxiom then some n else none
   unless ax.length == 3 && [`propext, `Classical.choice, `Quot.sound].all ax.contains do
     throw <| IO.userError s!"unexpected axioms {ax}"
   IO.println s!"root={root} declarations={mainDecls.size} axioms={ax} address_in_root={mainDecls.contains address}"
-  let decls ← collect env address graph mainDecls
+  let original ← collect env address graph mainDecls
+  IO.println s!"root={address} additional={original.size - mainDecls.size}"
+  let mut decls := original
+  for (_, n, k) in roots.drop 2 do
+    let before := decls.size
+    decls ← collect env n graph decls
+    IO.println s!"root={n} kind={k} additional={decls.size - before}"
   graph.flush
   for (n, ci) in decls do
     if ci.isAxiom && !ax.contains n then throw <| IO.userError s!"extra axiom {n}"
-  IO.println s!"address={address} additional={decls.size - mainDecls.size}"
-  census env decls
+  let others ← census env decls
   let checked ← replay mainDecls
-  let extra := decls.filter fun n _ => !mainDecls.contains n
-  let both ← checked.replay extra
-  for (n, ci) in extra do
-    let some result := both.toKernelEnv.find? n | throw <| IO.userError s!"omitted {n}"
-    checkSame ci result
-  IO.println s!"address supplement replay complete: additional={extra.size}"
+  let addressDecls := original.filter fun n _ => !mainDecls.contains n
+  let both ← checked.replay addressDecls
+  let addressValues ← compareAll both addressDecls
+  IO.println s!"address supplement replay complete: additional={addressDecls.size} values={addressValues}"
+  let extra := decls.filter fun n _ => !original.contains n
+  let combined ← both.replay extra
+  let values ← compareAll combined decls
+  let extraValues := extra.fold (fun count _ ci => if ci.hasValue true then count + 1 else count) 0
+  IO.println s!"triad supplement replay complete: additional={extra.size} values={extraValues}"
+  checkOther env combined decls others
+  IO.println s!"combined kernel replay complete: types={decls.size} values={values} unsafe_or_partial=0"

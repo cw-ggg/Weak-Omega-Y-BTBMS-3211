@@ -1,6 +1,22 @@
-# 无提取弱岩浆 ω-Y 在普通 BTBMS 中的精确位置
+# 无提取弱岩浆 ω-Y 在原版 iBLP 与普通 BTBMS 中的精确位置
 
-无提取弱岩浆 ω-Y 的整个标准域，与普通 BTBMS 中严格小于 `3211` 的全部标准式序同构。记弱侧全序型为 <i>W</i>，普通侧的严格初段秩为 ρ<sub>BTBMS</sub>。Lean 已证明以下等式。
+Lean 无条件证明了三个良序的序型相等。无提取弱岩浆 ω-Y 取整个标准域，原版 iBLP 和普通 BTBMS 分别取 `030111` 和 `3211` 以下的全部标准式，两个端点均不计入。记弱侧全序型为 $W$，两侧的严格初段秩分别为 $R$ 和 $\rho_{\mathrm B}$。
+
+$$
+R(030111)=W=\rho_{\mathrm B}(3211).
+$$
+
+[三域主定理](Proof/R5TriFinal.lean#L46) · [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧中文证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
+
+## `030111` 是哪个点
+
+从原版 iBLP 的 `030` 出发，连续三次取下标 1，得到 `fromLimit 0 [3,0,1,1,1]`。[`address_path`](Proof/R5TriFinal.lean#L28) 给出原生路径。[`ranks`](Proof/R5TriFinal.lean#L68) 证明三域间的序同构逐点保秩，沿弱侧复合与直接映射一致。同构使用经典选择，未给出逐词翻译算法。
+
+从有限树读入原版图的构造归功于 HZY 的[《弱 ω-Y 的 iBLP 地址与有限树读入》](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。本仓库取每列固定五叶，证明[逐层严格界与共尾性](Proof/R5TriFinal.lean#L78)，由此补全 $W\le R(030111)$。一般叶数的证明范围见 [TRIAD.md](TRIAD.md)。
+
+## `3211` 是哪个点
+
+从 `BTBMS.seed 3` 出发，依次取普通基本列的下标 `2, 1, 1`，得到终点 <i>F</i>。按父列从 1 编号的记法，它写作 `(0)(1^(2,2)(3))`。[`expand3211`](Proof/R5WEquality.lean#L24) 用原始 `BTBMS.expand` 验证了这三步。以下两图分别写出普通侧的等式与序同构。
 
 <p align="center">
   <picture>
@@ -8,12 +24,6 @@
     <img alt="W = ρBTBMS(3211)，其中 3211 表示 (0)(1^(2,2)(3))" src="equations/rank-light.svg">
   </picture>
 </p>
-
-[主定理](Proof/R5WEquality.lean#L10) · [中文证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
-
-## `3211` 是哪个点
-
-从 `BTBMS.seed 3` 出发，依次取普通基本列的下标 `2, 1, 1`，得到终点 <i>F</i>。按父列从 1 编号的记法，它写作 `(0)(1^(2,2)(3))`。[`expand3211`](Proof/R5WEquality.lean#L24) 用原始 `BTBMS.expand` 验证了这三步。
 
 <p align="center">
   <picture>
@@ -27,7 +37,12 @@
 ## Lean 入口
 
 ```lean
-import R5WEquality
+import R5TriFinal
+
+#check @R5TriFinal.endpoint
+#check @R5TriFinal.sharp
+#check @R5TriFinal.cofinal
+#print axioms R5TriFinal.endpoint
 
 #check @R5WEquality.endpoint
 #check @R5WEquality.equality
@@ -37,11 +52,13 @@ import R5WEquality
 
 | 要核对的结论 | 源码 |
 |---|---|
-| 从原始类型同时取得良序、等号与同构存在性 | [`R5WEquality.endpoint`](Proof/R5WEquality.lean#L10) |
+| 三域序型与三个序同构 | [`endpoint`](Proof/R5TriFinal.lean#L46) 和 [`iblpOmega`、`omegaBTBMS`、`iblpBTBMS`](Proof/R5TriFinal.lean#L55) |
+| 弱侧与普通侧的良序、等号与同构存在性 | [`R5WEquality.endpoint`](Proof/R5WEquality.lean#L10) |
 | 用经典选择取出的序同构 | [`R5WEquality.iso`](Proof/R5WEquality.lean#L22) |
 | 逐点保秩与原始域交叉验算 | [`ranks`](Proof/R5WEqualityAudit.lean#L138) 和 [`original`](Proof/R5WEqualityAudit.lean#L152) |
 | `F[n]` 的实际展开和严格共尾性 | [`path`](Proof/R5WEqualityWindowFS.lean#L26) 和 [`cofinal`](Proof/R5WEqualityWindowFS.lean#L44) |
 | 各项的秩严格递增，上确界为 <i>W</i> | [`increasing`](Proof/R5WEqualityWindowRank.lean#L37) 和 [`supremum`](Proof/R5WEqualityWindowRank.lean#L56) |
+| 普通侧各层的地址、首代和秩界 | [`generated`、`first`](Proof/R5TriProbePath.lean#L77) 和 [`bounds`](Proof/R5TriProbeRank.lean#L52) |
 
 ## 如何复验
 
@@ -51,4 +68,4 @@ import R5WEquality
 python3 -B scripts/verify.py -j 4
 ```
 
-[清单](PROOF.sha256)覆盖 `Proof/` 中的 699 个本地模块。复验脚本重新编译，检查公理依赖，联合重放模块，再从空环境重放主定理的实际依赖。主定理仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
+[清单](PROOF.sha256)覆盖 `Proof/` 中的本地模块。复验脚本重新编译，检查公理依赖，联合重放模块，再从空环境重放主定理的实际依赖。主定理仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。
