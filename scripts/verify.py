@@ -41,6 +41,16 @@ GROUPS = [
     ('R5TriAnchorTransfer', 'R5TriAnchor', 'thm',
      'anchor_step stages upper Covers.descent Covers.bound lower'),
     ('R5HighLow', 'R5HighLow', 'thm', 'all_children pointwise all_seeds seed_le seed_lt_term'),
+    ('R5PointAnchorSeed', 'R5PointAnchor', 'thm', 'seed_fixed J_rank'),
+    ('R5PointAnchorFinal', 'R5PointAnchor', 'thm', 'peak_steps peak_cofinal D_steps D_fixed strict ranks narrow'),
+    ('R5PointAnchorOuter', 'R5PointAnchor', 'thm', 'Move.transplant Move.lift_step Move.lift_le below_jump'),
+    ('R5PointWeak', 'R5PointWeak', 'thm', 'seed_fixed E_type y_path seam4_values x4_zero strict4 x4_lt'),
+    ('R5PointWeakRoot', 'R5PointWeak.Seam', 'thm', 'root_zero y_zero y_width'),
+    ('R5PointWeakSteps', 'R5PointWeak', 'thm', 'a4_lub x4_lub x4_prev'),
+    ('R5PointWeakCopy', 'R5PointWeak.Copy', 'thm', 'a4_expand a4_children'),
+    ('R5PointWeakTriple', 'R5PointWeak.Triple', 'thm', 'expand6'),
+    ('R5PointWeakLine', 'R5PointWeak.Line', 'thm', 'expand5 expand7 expand8'),
+    ('R5PointWeakNine', 'R5PointWeak.Nine', 'thm', 'expand9'),
 ]
 ROOTS = [(m, ns + '.' + n, kind) for m, ns, kind, names in GROUPS for n in names.split()]
 NO_CHOICE = {'R5TriProbe.' + n for n in ('follow_cons', 'length', 'code_L')} | {
@@ -78,10 +88,10 @@ def sources():
         if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
             raise SystemExit(f'Forbidden token in {path}')
         files[name] = path
-    if (len(files) != 795 or sum(n.startswith('R5Tri') for n in files) != 82 or
+    if (len(files) != 820 or sum(n.startswith('R5Point') for n in files) != 25 or sum(n.startswith('R5Tri') for n in files) != 82 or
             sum(n.startswith('OrdinalBridge.') for n in files) != 7):
-        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 14 high-level comparison modules')
-    if len({n for _, n, _ in ROOTS}) != 70 or any(m not in files for m, _, _ in ROOTS):
+        raise SystemExit('Expected 699 original modules (seven OrdinalBridge) and 82 R5Tri modules plus 14 high-level comparison modules and 25 point modules')
+    if len({n for _, n, _ in ROOTS}) != 103 or any(m not in files for m, _, _ in ROOTS):
         raise SystemExit('Incomplete proof root inventory')
     data = ('\n'.join(manifest) + '\n').encode()
     if data != Path('PROOF.sha256').read_bytes():

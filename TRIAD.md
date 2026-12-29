@@ -93,3 +93,42 @@ b_{k+1}\le\rho_{\mathrm B}(L_k)<\rho_{\mathrm B}(P[k]).
 - 若无界多个 $`n`$ 满足 `Present n`，即 $`L_1[n]`$ 的严格初段可序嵌入某个由 `Bare.plus k` 证明良序的呈示，其中 $`k>0`$，则 $`\rho_{\mathrm B}(L_1)\le b_2`$。
 
 [弱侧样例](Proof/R5TriAnchorSamples.lean)只作有限复算。上述两个前提尚未在此证明。三域同构保证等秩点存在，本仓库尚未形式化 $`L_k`$ 与指定弱种子 $`(1,k+3)`$ 的逐层等秩关系。
+
+## 普通侧的七个点
+
+仍记 $`F=3211`$，父号按通常写法从一开始。令
+
+```math
+L=L_1,\qquad J=L(1,1),\qquad D=J(3,3,3),\qquad T=J(3^{(4)}).
+```
+
+[`strict` 和 `narrow`](Proof/R5PointAnchorFinal.lean#L50-L76) 给出普通标准域中的位置
+
+```math
+F[0]<L<J<J(3)<J(3,1)<J(3,3)<D<T<F[1]<L_2.
+```
+
+这里 $`R`$ 表示普通侧严格初段的序型。由 [`term_zero` 与 `term_rank`](Proof/R5PointAnchor.lean#L59-L90) 以及 [`seed_fixed` 与 `J_rank`](Proof/R5PointAnchorSeed.lean#L101-L107)，有
+
+```math
+J[0]=L,\qquad R(J[n+1])=R(L)\cdot\omega^{R(J[n])},\qquad R(J)=\varepsilon^+(R(L)).
+```
+
+$`\varepsilon^+(\alpha)`$ 是严格大于 $`\alpha`$ 的最小 ε 数。另有 $`D=T[2]`$，并且 [`peak_cofinal`](Proof/R5PointAnchorFinal.lean) 用一条对角列给出 $`R(T)=\sup_n R(T[n+2][n])`$。
+
+## 弱侧的六组展开
+
+令 $`A=(1,4,2,6,4)`$，$`X_t=A\frown(t)`$。串的拼接记为 $`\frown`$。下表中的每行在固定前缀后，依次拼接所有指定的块。$`n`$ 可为零，空范围不添任何项。
+
+| 展开 | 固定前缀 | 依次拼接的块 | 证明 |
+| --- | --- | --- | --- |
+| $`A[n]`$ | $`(1,4)`$ | $`(2+i,6+i)`$，$`0\le i\le n`$ | [`a4_children`](Proof/R5PointWeakCopy.lean#L275) |
+| $`X_5[n]`$ | $`A`$ | $`(4)`$，重复 $`n`$ 次 | [`expand5`](Proof/R5PointWeakLine.lean#L238) |
+| $`X_6[n]`$ | $`A`$ | $`(5+3i,9+3i,7+3i)`$，$`0\le i<n`$ | [`expand6`](Proof/R5PointWeakTriple.lean#L164) |
+| $`X_7[n]`$ | $`A`$ | $`(6+2i)`$，$`0\le i<n`$ | [`expand7`](Proof/R5PointWeakLine.lean#L243) |
+| $`X_8[n]`$ | $`A`$ | $`(p_i)`$，$`0\le i<n`$ | [`expand8`](Proof/R5PointWeakLine.lean#L246) |
+| $`X_9[n]`$ | $`A`$ | $`(8\cdot 2^i)`$，$`0\le i<n`$ | [`expand9`](Proof/R5PointWeakNine.lean) |
+
+其中 $`p_0=7`$，$`p_{i+1}=p_i+4+i`$。[实际路径](Proof/R5PointWeak.lean#L105-L157)还给出 $`(1,4,3)[2]=X_{10}`$，以及从 $`A`$ 到 $`X_5,\ldots,X_{10}`$ 的严格秩链。[基本列共尾性](Proof/R5PointWeakSteps.lean)适用于 $`A`$ 及这六个延长串。
+
+以上计算尚未给出 $`A`$ 和 $`J`$ 等秩的跨系统证明。
