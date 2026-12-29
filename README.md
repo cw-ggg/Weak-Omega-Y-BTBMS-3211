@@ -2,23 +2,26 @@
 
 ## iBLP 更新
 
-在原有的普通 BTBMS `3211` 等式上，新增了原版 iBLP `030111` 的 [Lean 4 证明](Proof/R5TriFinal.lean#L46)。无提取弱岩浆 ω-Y 的全序型 $`W`$ 同时等于这两个点的严格初段序型。
+在原有的普通 BTBMS `3211` 等式上，新增了原版 iBLP `030111` 的 [Lean 4 证明](Proof/R5TriFinal.lean#L46)。无提取弱岩浆 ω-Y 的全序型 <i>W</i> 同时等于这两个点的严格初段序型。
 
-```math
-R(030111)=W=\rho_{\mathrm B}(3211).
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/readme-01-dark.svg">
+    <img alt="R(030111) = W = ρ_B(3211)." src="equations/readme-01-light.svg">
+  </picture>
+</p>
 
-这里 $`R`$ 是原版 iBLP 的秩，$`\rho_{\mathrm B}`$ 是普通 BTBMS 的秩。两个初段都不含端点。[三个序同构](Proof/R5TriFinal.lean#L55-L66)逐点保秩，使用经典选择，尚未给出全域可计算的互译算法。
+这里 <i>R</i> 是原版 iBLP 的秩，ρ<sub>B</sub> 是普通 BTBMS 的秩。两个初段都不含端点。[三个序同构](Proof/R5TriFinal.lean#L55-L66)逐点保秩，使用经典选择。
 
 [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
 
-## `030111` 是哪个点
+## 原版 iBLP 的地址 `030111`
 
 从原版 iBLP 的 `030` 出发，连续三次取下标 1，得到 `fromLimit 0 [3,0,1,1,1]`。[`address_path`](Proof/R5TriFinal.lean#L28) 验证这条路径。[`ranks`](Proof/R5TriFinal.lean#L68) 证明从 iBLP 直接映到普通 BTBMS，与先经过弱侧再映到普通 BTBMS 得到同一标准式。
 
-从有限树读入原版图的构造归功于 HZY 的[《弱 ω-Y 的 iBLP 地址与有限树读入》](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。本仓库取每列固定五叶，证明[逐层严格界与共尾性](Proof/R5TriFinal.lean#L78)，由此补全 $`W\le R(030111)`$。一般叶数的证明范围见 [TRIAD.md](TRIAD.md)。
+从有限树读入原版图的构造归功于 HZY 的[《弱 ω-Y 的 iBLP 地址与有限树读入》](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。本仓库取每列固定五叶，证明[逐层严格界与共尾性](Proof/R5TriFinal.lean#L78)，由此补全 <i>W</i> ≤ <i>R</i>(030111)。一般叶数的证明范围见 [TRIAD.md](TRIAD.md)。
 
-## `3211` 是哪个点
+## 普通 BTBMS 的地址 `3211`
 
 从 `BTBMS.seed 3` 出发，依次取普通基本列的下标 `2, 1, 1`，得到终点 <i>F</i>。按父列从 1 编号的记法，它写作 `(0)(1^(2,2)(3))`。[`expand3211`](Proof/R5WEquality.lean#L24) 用原始 `BTBMS.expand` 验证了这三步。以下两图分别写出普通侧的等式与序同构。
 
@@ -69,11 +72,11 @@ import R5TriFinal
 
 ## 两侧的高位点
 
-普通侧令 $`L=L_1`$，再添一列得到 $`J=L(1,1)`$。已证明 $`J`$ 的秩是严格大于 $`L`$ 的秩的最小 ε 数。[七个普通点的严格次序](TRIAD.md#普通侧的七个点)把它们放在 `3211` 的第零项与第一项之间。
+普通侧令 <i>L</i> = <i>L</i><sub>1</sub>，再添一列得到 <i>J</i> = <i>L</i>(1,1)。已证明 <i>J</i> 的秩是严格大于 <i>L</i> 的秩的最小 ε 数。[七个普通点的严格次序](TRIAD.md#普通侧的七个点)把它们放在 `3211` 的第零项与第一项之间。
 
-弱侧已对 $`A=(1,4,2,6,4)`$ 及其后添 $`5`$ 至 $`9`$ 的每个串，给出[任意自然数下标的展开公式](TRIAD.md#弱侧的六组展开)。这两组结果分别在各自的标准域内成立。指定点之间的跨系统等秩和全域可计算互译仍待证明。
+弱侧已对 <i>A</i> = (1,4,2,6,4) 及其后添 5 至 9 的每个串，给出[任意自然数下标的展开公式](TRIAD.md#弱侧的六组展开)。这两组结果分别在各自的标准域内成立。
 
-## 如何复验
+## 构建与复验
 
 使用 Lean 4.33.1 和 Python 3.12 或更高版本。在仓库根目录按 [BUILD.md](BUILD.md) 准备固定源码、设置 `MATHLIB` 和 `LIBS`、构建上游依赖，再运行
 
