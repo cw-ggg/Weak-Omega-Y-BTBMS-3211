@@ -305,6 +305,43 @@ import R5PointWeak
 
 [`R5Translator.direct`](Proof/R5TranslatorDirect.lean#L13-L36) 先用 `figuresFast` 处理上述有限路径和第二父号归零后的一代，再调用 `peaks`。`figuresFast` 的两个方向都只需普通展开。[`figuresFast_eq`](Proof/R5SeriesFigureFast.lean#L41-L44) 与 [`direct_eq`](Proof/R5TranslatorDirect.lean#L22-L32) 证明对任一原始输入，新程序都与用双方展开定义的程序有相同返回值。[`direct_iff`](Proof/R5TranslatorDirect.lean#L15-L17) 给出精确的成功范围，重叠处由秩唯一性保证一致。
 
+## 双裸头和单出口代换
+
+固定层号 <i>K</i> ≥ 0，记 <i>A</i> = `(1,K+4,2,K+6,4)`。它在普通侧的像是上文的 <i>L</i><sub><i>K</i>+1</sub> 后接一列 `(1,1)`。以下判断都针对相应的生成域。
+
+从 <i>A</i> 起、到 <i>A</i> 后添 8 之前，考虑以 <i>A</i> 为前缀的弱词。若此后的每个数与其左边最近的严格较小数之差至少为 2，就可以[逐位还原双裸头列](Proof/R5SeriesFigureAnyWords.lean#L54-L63)。反过来，普通侧在对应前缀后接任意多列双裸头，就能[从列读回弱词](Proof/R5SeriesFigureAnyRun.lean#L85)。裸头指附高为空的头。这一部分由 `doubles` 处理。
+
+若双裸头条件首次失效，可以先在两侧定位[最后一个匹配的前缀](Proof/R5SeriesFigureGateNew.lean)。取满足 [`Roof`](Proof/R5SeriesFigureGate.lean#L66) 的前缀 <i>p</i>，出口父号 <i>r</i> 为正时，把严格低于 <i>p</i> 的正指标 <i>q</i> 代入，得到 [`pack`](Proof/R5SeriesFigureAnchorRaw.lean#L19) 的像 <i>s</i>。[指标](Proof/R5SeriesFigureAnchorStack.lean)可以包含空列。两侧的指标无需等长。父号在这里按程序内部从 0 计。零父号时另用[加法分解](Proof/R5SeriesFigureZeroTotal.lean)。
+
+### 从下一个 ε 数到 ζ 数
+
+从完整像 <i>s</i> 起，弱侧添 4，普通侧添一个双头列，得到严格高于原秩的第一个 ε 数。添 `4,5` 得到[有限次取下一 ε 数的上确界](Proof/R5SeriesFigureWaveDirect.lean)。继续迭代可得[第二级上确界](Proof/R5SeriesFigureCycleDirect.lean)。每一步都要检验字面记号是否真实生成。
+
+设 <i>s</i> 的秩为 ε<sub>ξ</sub>。要接入另一个指标 <i>t</i>，弱侧先添 4，再把 <i>t</i> 的弱词去掉前两数，其余各数加 3 后接上。普通侧用[同一构造的列公式](Proof/R5SeriesFigureArch.lean#L21-L22)。若 <i>t</i> 的秩为 β，且满足下述接入条件，则[结果的秩](Proof/R5SeriesFigureArchPrice.lean#L58-L63)为 ε<sub>ξ + ω<sup>β</sup></sub>。
+
+这里有一个影响上界的[紧邻条件](Proof/R5SeriesFigureArchEntry.lean#L21)。设 <i>j</i> 是 <i>p</i> 的末列号。若 <i>j</i> = <i>r</i> + 1，且第 <i>r</i> 列的首父号为 0，就称为紧邻。对于同层的正指标，[第一次接入的精确判据](Proof/R5SeriesFigureArchOptimal.lean#L47-L60)分成两种情形。
+
+- 紧邻时，指标至多为原来的 <i>q</i>。极限处取 <i>q</i> 的后继再作 `pack`。直接在 <i>s</i> 后接 `4,6` 的记号和对应的普通列都[不生成](Proof/R5SeriesFigureArchEndpoint.lean#L33-L45)。
+- 其余情形可以在 <i>s</i> 后添 `4,6`。这个点的秩是严格大于原秩的[第一个 ζ 数](Proof/R5SeriesFigureArchZeta.lean#L63-L81)，即 ε 数枚举函数的不动点。可以接入严格低于此点的任何正指标。
+
+继续代入时，后一个指标[不超过前一个](Proof/R5SeriesFigureArchMaximum.lean#L89)。[分解唯一性](Proof/R5SeriesFigureArchUnique.lean)使程序能从任一侧读回各段。[`arches`](Proof/R5SeriesFigureArchRun.lean) 还要递归读出内部指标。接入判据本身只保证相应记号可生成。
+
+## 局部指数和覆盖范围
+
+取加法主项的[半开区间](Proof/R5GlobalPowerWeak.lean#L15-L23)，从 `(1,K+4)` 到 <i>A</i> 之前。弱侧判据要求词非空，去首位后不含 1。设层根 `(1,K+4)` 的秩为 <i>b</i>。区间内每个这样的词都有[秩分解](Proof/R5GlobalLevel.lean#L40-L44) <i>b</i> · ω<sup>δ</sup>，其中 δ 是[祖先表从位置 2 起的权](Proof/R5ExpAdd.lean#L18)。
+
+记 <i>L</i>(α) 为从 α 反复取下一个 ε 数所得的上确界，记 <i>D</i>(α) = sup<sub><i>n</i> &lt; ω</sub> <i>L</i><sup><i>n</i></sup>(α)。前者是严格大于 α 的首个 ε 极限。后者取遍有限次迭代，含零次。[局部构造](Proof/R5ELimitRank.lean)在底数为 1 或 ε 极限且低于层根时，用后缀 `4,5` 实现一次 <i>L</i>。两侧第 <i>n</i> 个子项都实现连续 <i>n</i> + 1 次 ε 后继。
+
+[局部归纳](Proof/R5ELimitIter.lean#L85)给出 δ &lt; <i>D</i>(1) 的全部覆盖。这里的比较只限制局部指数。程序通过[合并及递归](Proof/R5TranslatorReach.lean)把 `arches` 接入各层，加上有限和、后继、幂式与跨层变换。[`initial`](Proof/R5TranslatorUnified.lean#L53-L56) 把整个覆盖结果传给 `unified`。运行时只读数字串或列，秩和局部指数用于证明其正确性。
+
+### 统一程序的边界
+
+`MissingY` 和 `MissingB` 分别在弱词和普通森林上判别递归后还需处理的主项。[等秩点的两个判断一致](Proof/R5TranslatorUnified.lean#L65-L86)。若要证明程序覆盖全域，只须证明一侧的生成域中没有这种主项，反向也成立。
+
+取第 <i>K</i> 层末添 8 或 9 的母项秩 α，考察第 <i>K</i> + 1 层。程序能译出[局部指数为 <i>L</i>(α) 的一对旧缺项](Proof/R5ELimit.lean#L136)。而在 δ = <i>D</i>(α) 处，[`frontier`](Proof/R5TranslatorFrontier.lean#L151-L162) 给出一对真实生成且等秩的输入，两个方向都返回 `none`。证明还排除了新增代换程序在这一层补上该点的可能。区间 α ≤ δ &lt; <i>D</i>(α) 内没有命中上述主项判据的点，区间内部的递归调用仍可能用到更低的缺项。
+
+另一个缺项是[二项种子 `(1,3)`](Proof/R5TranslatorSeeds.lean#L76-L89)。`not_total` 针对这里定义的程序。三域等式给出的序同构仍在全部标准输入上存在。
+
 ## 普通侧的七个点
 
 仍记 <i>F</i> = 3211，父号按通常写法从一开始。令

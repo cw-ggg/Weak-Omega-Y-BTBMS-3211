@@ -3,6 +3,8 @@ import Lean.Replay
 
 /-! 无外部导入的内核重放。输入环境只供取证，不充当重放的基环境。 -/
 open Lean
+set_option maxRecDepth 30000
+set_option maxHeartbeats 10000000
 namespace EqualityClosure
 
 abbrev Decls := Std.HashMap Name ConstantInfo
@@ -163,7 +165,7 @@ def main : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{module := `R5WEquality}, {module := `R5TriFinal},
     {module := `R5TriProbeRank}, {module := `R5TriAnchorTransfer},
-    {module := `R5HighLow}, {module := `R5HighIntegrateTranslate}, {module := `R5TranslatorNested},
+    {module := `R5HighLow}, {module := `R5HighIntegrateTranslate}, {module := `R5TranslatorSeeds},
     {module := `R5PointAnchorOuter}, {module := `R5PointWeakGeneral}, {module := `R5PointWeakNine}, {module := `R5PointWeakSteps}, {module := `R5PointWeakTriple}] {} (level := .private)
   let some (.thmInfo th) := env.toKernelEnv.find? root | throw <| IO.userError "missing root"
   unless th.levelParams.isEmpty && !th.type.isForall && th.type.isAppOf `Exists &&

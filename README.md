@@ -55,35 +55,38 @@
 
 **代换可以嵌套任意有限次。** 当普通母项的最后一列为指定的双头列时，可以接入同层更低的已配对项。程序从单侧输入[逐层恢复母项和内部数据](TRIAD.md#任意有限次嵌套)。新程序保留 `direct` 的[全部结果](Proof/R5TranslatorNested.lean#L32-L36)，且每一层都有[无穷多个双向新增的点](Proof/R5TranslatorNested.lean#L49-L73)。
 
+### 统一程序的覆盖范围
+
+[`unified`](Proof/R5TranslatorUnified.lean#L15-L26) 把高位代换与局部指数的递归计算合在一起。两个方向都只需给出待译的一侧。程序保留 [`extended` 的每个成功结果](Proof/R5TranslatorUnified.lean#L50-L51)，并在每一层加入[无穷多对新输入](Proof/R5TranslatorUnified.lean#L58-L63)。例如，弱词 `(1,4,2,6,4,7,6)` 现在可以译到普通侧再译回。
+
+**每层都有一整段可译的局部指数。** 设 <i>L</i>(α) 是严格大于 α 的最小 ε 极限。对每个自然数 <i>K</i>，考虑从 `(1,K+4)` 起、到 `(1,K+4,2,K+6,4)` 之前的加法主项。令 δ 为它的[局部指数](TRIAD.md#局部指数和覆盖范围)。若 δ 小于从 1 起有限次迭代 <i>L</i> 的上确界，则两侧的等秩项都能译出。
+
 ### 直接计算
 
-[`extended.toOrdinary` 和 `extended.toWeak`](Proof/R5TranslatorNested.lean#L14-L21) 在原始数字串和普通森林之间直接互译。它们处理上述种子、末添 2 的词及其子项、任意多次添 4 所得的词，还覆盖末添 5 的点及两侧各自[展开一代和两代](TRIAD.md#基本列的下标)得到的全部项，以及末添 6、7、8、9 的点及两侧所有子项。末添 8 后还可直接译出上述路径中的每一对。
-
 ```lean
-import R5TranslatorNested
+import R5TranslatorSeeds
 open R5Translator
 open R5Series.Nine (ordinary)
 
 def t := ordinary 0 .mother
 def child := BTBMS.expand t 3
 def image :=
-  extended.toOrdinary
-    [1,4,2,6,4,6,7,11,9]
+  unified.toOrdinary [1,4,2,6,4,7,6]
 
-#eval extended.toWeak t
-#eval child.bind extended.toWeak
-#eval image.bind extended.toWeak
+#eval unified.toWeak t
+#eval child.bind unified.toWeak
+#eval image.bind unified.toWeak
 ```
 
-前两个 `#eval` 分别将 <i>T</i> 和 <i>T</i>&#91;3&#93; 译成弱词。第三个 `#eval` 将嵌套产生的弱词译到普通侧，再译回来。输出依次为
+前两行输出给出末添 9 的母项和它在普通侧的第 3 个子项所对应的弱词。第三行展示新增输入的往返。
 
 ```text
 some [1, 4, 2, 6, 4, 9]
 some [1, 4, 2, 6, 4, 8, 16]
-some [1, 4, 2, 6, 4, 6, 7, 11, 9]
+some [1, 4, 2, 6, 4, 7, 6]
 ```
 
-程序从列结构恢复参数，再重新生成输入并核对。若不匹配就返回 `none`。Lean 已证明[精确的成功条件、互逆性和保秩性](Proof/R5TranslatorNested.lean#L16-L25)。每次成功都与三域定理中的序同构一致。
+每次成功都能恢复标准性、等秩性和[与任一全域序同构的一致性](Proof/R5TranslatorUnified.lean#L17-L26)。程序返回 `none` 表示这次未译出。对二项种子 `(1,n+2)`，程序[恰好只漏掉 `(1,3)`](Proof/R5TranslatorSeeds.lean#L76-L89)。[更高层的双向拒绝点](TRIAD.md#统一程序的边界)也已形式化。全域可计算互译仍是开放问题。
 
 ## 原版 iBLP 的地址 `030111`
 

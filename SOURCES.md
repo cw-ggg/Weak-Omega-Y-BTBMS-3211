@@ -46,3 +46,5 @@ WO-PTO 的全部 2085 项、`Replay.lean` 和 `lake-manifest.json` 均取自 `pt
 末添 9 的[逐行祖先关系](Proof/R5SeriesStairs.lean)、[局部秩比较](Proof/R5SeriesRowsBound.lean)、[母项等式](Proof/R5SeriesNine.lean)和[双向程序](Proof/R5TranslatorNine.lean)使用同一组固定版本。
 
 [双头列的祖先表](Proof/R5SeriesFigure.lean)、[差分公式](Proof/R5SeriesFigureDifference.lean)、[原始输入译码](Proof/R5SeriesFigureFast.lean)和[统一程序](Proof/R5TranslatorDirect.lean)均在以上固定依赖内证明。[代换和嵌套](Proof/R5SeriesFigureNest.lean)、[双向识别](Proof/R5SeriesFigureRunNest.lean)和[成功域的比较](Proof/R5TranslatorNested.lean)沿用同一组上游模块。
+
+[双裸头识别](Proof/R5SeriesFigureAnyWords.lean)、[非增指标代换](Proof/R5SeriesFigureArchOptimal.lean)、[局部 ε 极限](Proof/R5ELimitRank.lean)和[统一程序](Proof/R5TranslatorUnified.lean)均为本仓的证明和实现。弱侧使用上文列出的 Phyrion 祖先表及局部权，普通侧沿用同一组基本列、标准性和秩定义。[统一程序边界](Proof/R5TranslatorFrontier.lean)只涉及这些具体的算法。
