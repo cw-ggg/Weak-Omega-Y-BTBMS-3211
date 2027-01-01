@@ -22,6 +22,12 @@
 
 对首个未配头，如果每项回调都落到严格较早的许可头，就能给[这一组请求](Proof/R5ZCantorLiftFrontierCalls.lean)取共同的执行预算。两侧分别用有限旧表试算。[相遇引理](Proof/R5ZCantorLiftFrontierStep.lean)证明，只要两个候选都合格、高于旧段，而且交叉比较保持严格次序，它们就恰好互译。[全域推论](Proof/R5ZCantorLiftFrontierNative.lean#L14-L40)仍需在一般读写和收费规则上验证这些条件。
 
+现在可在所有已配初段的并上应用一次这个论证。先看源端读树。对一般偶头，程序会压紧名字、调用另一层的换算，再展开名字。在已配段和相应的局部读写条件下，[反向换树](Proof/R5ZCantorLiftFrontierRecover.lean#L51-L70)可沿用同一预算与起始编号。调用日志保留次序，每一对输入输出交换位置。这里还没有给新候选预设全局许可。
+
+比较时，两份成功记录的临时编号和深度可以不同。[合并实际用过的名字](Proof/R5ZFrontBook.lean)并增加比较所用的深度，仍保留程序原来的结果和日志。要求比较始终使用原有固定深度会漏掉[已经成功的运行](Proof/R5ZFrontBookChecks.lean)。在[读树和物理首差条件](Proof/R5ZCantorLiftFrontierGrade.lean#L16-L69)下，只需比较涉及新端点的两份相反方向的轨迹。
+
+[端点定理](Proof/R5ZCantorLiftFrontierDiagnostic.lean#L25-L60)还需要每个实际存在的首缺头能读写成功，两侧森林能表示相应实头的支撑，并能验证[普通侧的首槽上界与低额返回，弱侧的入口与收费退回](Proof/R5ZCantorLiftFrontierIssue.lean)。这些一般条件仍待证明。
+
 ## 共尾种子和两种展开的分歧
 
 对任意自然数 <i>k</i>，外部父号从 1 开始，第二列只含一个头。它的附高先放 <i>k</i> 列双裸，再放一列单裸。于是有
@@ -90,6 +96,14 @@
 
 另一个词 (1,3,9) 的译表是 `(0)(S,1)`，末槽为裸槽。[已证的秩界](Proof/R5ZHZYMountainJoint.lean)为 ρ(1,3,9) ≤ <i>R</i>(`(0)(S,1)`)。上述整数点证明不覆盖这个末槽，反向界仍待证明。
 
+对于 (1,3,9)，[两层回合秩的上确界](Proof/R5ZBareClockRank.lean#L56-L80)和[记录这些回合的良序](Proof/R5ZBareClockOrder.lean)都已精确校准到弱词的秩。要证明普通侧的反向界，还需要为无界多支构造持续插入。[每次只检验有限长](Proof/R5ZBareClockFinite.lean)时可以随长度放宽限额，[持续插入的判据](Proof/R5ZBareClockCompact.lean#L125)却要求先固定每一项的限额，再同时满足所有有限长度。
+
+### 把提升支放回正规式
+
+对标准输入，用两端各自的康托尔正规式读取实际出现的 ε 叶。[叶的范围](Proof/R5ZTowerMixedFamily.lean)允许三类来源任意混合，分别为下表第五行的低段、任意两位种子和弱侧 (1,4) 的基本列支，普通端取各自的对应表。第 0 支在两侧都不是 ε 不动点，它本身的整词换算已由整列定理处理。
+
+`Tower`、`Self` 采用[自动预算或固定预算](Proof/R5ZTowerMixed.lean#L20-L47)都能给出[往返、绝对等秩和严格保序](Proof/R5ZTowerMixedGraph.lean)。实头递归预算取 2 就够，叶仅来自种子和提升列时取 1 即可。[三类同时出现的例子](Proof/R5ZTowerMixedForms.lean#L88-L95)对任意自然数参数成立。一般正规式中还有其他 ε 叶，仍需验证它们各自的换算。
+
 ### 程序能判定什么
 
 在上述稳定头上，[两侧的严格序和互逆](Proof/R5ZTowerBasis.lean)可以沿[实际升层调用](Proof/R5ZTowerBasisTransfer.lean)延拓。第 <i>n</i> 层取 1+<i>n</i> 的实头预算即可。这个集合包含任意高的头，中间仍有空缺。
@@ -102,7 +116,15 @@ zball [第 1.3 节](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218
 
 沿高接边计数只能得到 2。把低接边也计入以后，[树深](Proof/R5ZCantorLiftSelfDepth.lean#L13-L39)为 4。[逐行写回](Proof/R5ZCantorLiftSelfHead.lean#L22-L45)至少需要 4 步，换树使用 11 步。这两个内部预算与整词调用时给的实头递归预算分别计算。
 
-`Self` 在[任意正预算](Proof/R5ZCantorLiftSelfRun.lean#L13-L26)下都能将这一对逐字还原，并在相同预算下[保留 `Tower` 的每次成功换算](Proof/R5ZCantorLiftSelfRun.lean#L41-L61)。`Tower` 本身[在两个方向的所有预算下都拒绝这一对](Proof/R5ZSelfTermStrict.lean#L82-L108)。这证明了可处理输入的严格扩张。此例的绝对等秩尚待证明。
+`Self` 在[任意正预算](Proof/R5ZCantorLiftSelfRun.lean#L13-L26)下都能将这一对逐字还原，并在相同预算下[保留 `Tower` 的每次成功换算](Proof/R5ZCantorLiftSelfRun.lean#L41-L61)。`Tower` 本身[在两个方向的所有预算下都拒绝这一对](Proof/R5ZSelfTermStrict.lean#L82-L108)。这证明了可处理输入的严格扩张。[逐行的秩界](Proof/R5ZSelfPeak.lean#L17-L30)已给出弱词的绝对秩不超过普通译表的秩。对普通表的正支按零起点编号。由[局部秩关系](Proof/R5ZSelfWindowRows.lean#L61-L66)唯一确定相应的弱词 `read n`。这里用经典选择定义 `read`，还没有从普通支直接算出这个弱词。等号要求每个 <i>k</i> 对应的 `read (k+4)` 都有[规定的前缀和连续峰列](Proof/R5ZSelfWindowRun.lean#L71-L72)。[所有行通过等价于等秩，任一行失败等价于严格小于](Proof/R5ZSelfPeak.lean#L54-L59)。目前尚未证明所有项通过，也没有找到失败项。
+
+### 怎样区分预算不足和确定拒绝
+
+对稳定头，[`probe`](Proof/R5ZCantorLiftFrontierProbe.lean#L12-L58)先用预算 <i>n</i> 计算读树扫描出的全部子调用，再用 <i>n</i>+1 步执行父头。返回 `none` 表示尚有子调用未成功。`some none` 表示子调用已全部成功，父头在所有预算下都会拒绝。`some (some y)` 给出译像。
+
+[在 `Self` 上](Proof/R5ZCantorLiftFrontierExample.lean#L29-L62)，要确定所有稳定头的最终结果，弱侧取 <i>n</i> = 1 足够，普通侧取 0 足够。弱实头 (4,8,13) 在零子预算下未就绪，其后始终被 `Self` 拒绝。这里尚未涉及网页的执行限额。
+
+若前述读树、降序和比较条件成立而全域结论失败，[至少一侧的首缺头](Proof/R5ZCantorLiftFrontierDiagnostic.lean#L62)在所有足够大的预算下都会出现同一类障碍。可能是程序拒绝，也可能是[支撑来源或候选条件未满足](Proof/R5ZCantorLiftFrontierInspect.lean)。后两类还涉及数学谓词，不能只靠运行 `probe` 判定。
 
 [实际整词的有限预算定理](Proof/R5ZCantorLiftExecution.lean)给出条件式的全域结论。若两端满足上述稳定头判据，整词正向、反向的成功图都恰是等秩关系。每份有限等秩列表都可以共用一个足够大的预算。没有对所有输入给出一个固定预算。
 
@@ -125,6 +147,8 @@ zball [第 1.3 节](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218
 ```lean
 import R5ZCantorLiftTowerExact
 import R5ZSelfTermStrict
+import R5ZCantorLiftFrontierExample
+import R5ZTowerMixedForms
 import R5ZYLiftPosition
 open R5Z.Cantor.Queries.Seven
 
@@ -181,6 +205,11 @@ def towerRound (x : List Nat) :=
 
 example (i : Nat) : R5Translator.EqualRank (R5ZYLiftPosition.b i) (LiftRun.Tower.output i) :=
   LiftRun.Tower.equal_all i
+
+open LiftRun.Frontier.Example
+#eval (List.range 4).map fun n => (fromY n R5ZStableScanY.sample).map Option.isSome
+#eval (fromY 0 R5ZSelfReadY.w).bind fun x => x.bind fun v => (fromB 0 v).join
+#check R5ZTowerMixed.triple_run
 ```
 
 前两项返回含原词的 `some`，第三项返回 `none`。[最小实头上的一致性](Proof/R5ZCantorSevenHead.lean)还保证，任何一对在两端最小实头上给出正确值的头程序，接入同一外层后都会在第二个初段上得到相同答案。
@@ -191,7 +220,9 @@ example (i : Nat) : R5Translator.EqualRank (R5ZYLiftPosition.b i) (LiftRun.Tower
 
 `fullRound` 前三项返回含原词的 `some`。第 3 支 (1,3,10,37) 需要同一列中的两个 `S`，这个分支返回 `none`。`towerRound` 对第 3、4 支都能恢复原词。随后用自动预算从第 3 支的译表读回 (1,3,10,37)。对 (1,2,4,8) 的拒绝检查返回 `true`。
 
-收费转交例在 `towerRound` 下返回 `none`，在 `Self` 下返回含原词的 `some`。最后从普通表出发，用自动预算核对往返，结果为 `true`。末尾的 `example` 检查任意支号的等秩定理。
+收费转交例在 `towerRound` 下返回 `none`，在 `Self` 下返回含原词的 `some`。最后从普通表出发，用自动预算核对往返，结果为 `true`。`example` 检查任意支号的等秩定理。
+
+最后两个计算分别得到 `[none, some false, some false, some false]` 和 `some [4, 9, 24, 38, 79]`。前一个例子只显示是否有译像，保留了调用未就绪的标记。后一个例子恢复收费转交的实头。`#check` 展示三类叶混用的参数化定理。
 
 ## 真实升层保证覆盖到哪里
 
