@@ -59,16 +59,16 @@ python3 -B scripts/build-upstream.py --target BTBMS.Expansion --out .build/sampl
 python3 -B scripts/verify.py -j 4
 ```
 
-请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。新增的 2805 个本地模块还启用 `-DautoImplicit=false -s65536`。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
+请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。新增的 3044 个本地模块还启用 `-DautoImplicit=false -s65536`。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
 
 | 检查 | 本版结果 |
 |---|---|
-| 本地严编 | 4407 个模块。以 1602 个模块为基线，互译部分共 2805 个，较上一版增加 156 个。113 个上游 `Scale` 模块只在上游编译 |
-| 公理审计 | 80,814 条记录，80,688 个不同声明，逐项核查 126 条重复记录。只用 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
-| 本地联合重放 | 原版用 `Replay.lean` 单独重放。全体由 [R5Joint](scripts/R5Joint.lean) 重放 80,669 个安全声明。逐名核对原有的 19 个编译器运行时助手，它们均在证明闭包外。新增模块没有此类助手 |
-| 空环境重放 | [原有的 1674 个主入口](scripts/verify.py)涵盖 87,755 个类型和 83,223 个完整值。另取新增的 2805 个本地模块和 113 个 `Scale` 模块中的全部声明作根，共 51,183 条记录、51,116 个不同名字。合并后重放 164,198 个类型、155,308 个值，零跳过 |
+| 本地严编 | 4646 个模块。以 1602 个模块为基线，互译部分共 3044 个，较上一版增加 239 个。113 个上游 `Scale` 模块只在上游编译 |
+| 公理审计 | 85,812 条记录，85,673 个不同声明，逐项核查 139 条重复记录。只用 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
+| 本地联合重放 | 原版用 `Replay.lean` 单独重放。全体由 [R5Joint](scripts/R5Joint.lean) 重放 85,654 个安全声明。逐名核对原有的 19 个编译器运行时助手，它们均在证明闭包外。新增模块没有此类助手 |
+| 空环境重放 | [原有的 1674 个主入口](scripts/verify.py)涵盖 87,755 个类型和 83,223 个完整值。另取新增的 3044 个本地模块和 113 个 `Scale` 模块中的全部声明作根，共 56,181 条记录、56,101 个不同名字。合并后重放 169,306 个类型、160,193 个值，零跳过 |
 
-[收费转交的七个检查例](Proof/R5ZSelfPeakChecks.lean)用 `example` 书写。Lean 在编译时检查它们，模块没有导出的声明。上表中的声明和重放计数均不包含这些匿名例。
+[收费转交的七个检查例](Proof/R5ZSelfPeakChecks.lean)和[反向归约的十一个检查例](Proof/R5ZSelfReverseChecks.lean)均用 `example` 书写。Lean 在编译时检查它们，模块没有导出的声明。上表中的声明和重放计数均不包含这些匿名例。
 
 `.build/verify/` 中的 `audit.log`、`algebra-replay.log` 和 `replay.log` 分别记录公理审计、原有模块和全体本地模块的联合核验。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 开始，追踪类型、完整值及归纳结构。`closure.log` 记录原有入口的逐根增量与新增集合。`graph.tsv`、`modules.tsv` 和 `records.tsv` 给出依赖与来源。
 

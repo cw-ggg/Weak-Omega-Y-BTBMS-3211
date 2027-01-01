@@ -21,6 +21,8 @@
 
 zball-bz 提出了[双向算法](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L137-L206)和[全域证明稿](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L1-L15)。Lean 已把一般实头的双向换算[归约到稳定头](Proof/R5ZCantorLiftBridge.lean#L44)，也给出[只检查稳定头上有限计算的等价判据](Proof/R5ZCantorLiftCriterion.lean#L46)。**仍需证明一般稳定头的读写、递归换算满足判据，以及长正纯链捷径逐项等秩。**
 
+- [自动求值](Proof/R5ZCantorLiftAutomatic.lean#L19-L48)会检查实际子调用是否按原编号严格下降，再为当前输入计算足够的递归深度。它可以返回拒绝。要推出全域等秩，仍须证明[每对原始输入头的检查](Proof/R5ZCantorLiftFrontierDirect.lean#L55-L69)都通过。
+- [两族递归输入](Proof/R5ZCantorLiftDeepAutomatic.lean#L27-L45)已证明双向自动换算和绝对等秩。一族允许任意多个并列的偶孩子，另一族再嵌套一层。两族都在 (1,3) 以下。
 - [两位种子](Proof/R5ZCantorLiftCofinal.lean) (1,<i>k</i>+3) 在整个弱侧共尾，包含 (1,3)、(1,4)。在单树读写分支上，程序能双向处理全部种子，还允许在同一康托尔正规式中[混合不同高度的种子和已证低段的 ε 叶](Proof/R5ZCantorLiftLineGraph.lean)。
 - 按弱侧标准父词的字典序，[两套展开最早分歧于 (1,4)](Proof/R5ZYLiftPositionWeak.lean#L11)。复制两次时，1-Y 得 (1,3,9)，弱岩浆 ω-Y 得 (1,3,10)。弱侧此后[每条基本列子项都触发稳定头解析](Proof/R5ZYLiftPosition.lean#L59)。
 - [提升后的整列互译](Proof/R5ZCantorLiftTowerAll.lean)覆盖弱侧 (1,4) 的每一支。程序从两端的原始输入出发，逐字还原，[严格保持整列的次序](Proof/R5ZCantorLiftTowerChildren.lean#L32-L55)。记第 <i>i</i> 支的译表为 <i>T</i><sub>i</sub>，普通侧对应母项的第 <i>j</i> 支为 <i>B</i><sub>j</sub>。两列[严格交错](Proof/R5ZCantorLiftTowerSeparate.lean)，<i>T</i><sub>j+1</sub> < <i>B</i><sub>j</sub> < <i>T</i><sub>j+2</sub>。同号取支永远不会得到该支的译表。

@@ -128,6 +128,33 @@ zball [第 1.3 节](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218
 
 [实际整词的有限预算定理](Proof/R5ZCantorLiftExecution.lean)给出条件式的全域结论。若两端满足上述稳定头判据，整词正向、反向的成功图都恰是等秩关系。每份有限等秩列表都可以共用一个足够大的预算。没有对所有输入给出一个固定预算。
 
+## 自动求值与全域问题
+
+zball 的[稳定头分支](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L90-L135)读出森林，逐棵换算，再写回目标侧。遇到偶头，要压紧其弱区中的名字，递归换算压出的实头，再展开这些名字。下面区分一般求值方法与具体读写程序的覆盖范围。
+
+### 单次求值何时结束
+
+[下降检查](Proof/R5ZCantorLiftFrontierGuard.lean)遍历许可稳定头读出的实际子调用。每个子头都须有有限支撑，并按原编号严格小于父头。检查失败时拒绝本次读取。如果原来的读口已满足下降条件，[加检查前后两台机器相同](Proof/R5ZCantorLiftFrontierSafe.lean#L19-L36)。
+
+[实头求值](Proof/R5ZTermGeneral.lean)从零开始寻找第一个足以遍历调用树的预算。下降证明保证在许可头上能找到这个数，即使最终结果是拒绝。[整词求值](Proof/R5ZTermOuter.lean)汇总每个实际请求的预算。普通侧先检查标准性及严格界，再把候选弱词的正向复查也算进预算。在[加检查的程序](Proof/R5ZCantorLiftAutomatic.lean#L31-L48)中，弱侧自动接受恰好等价于某个有限预算能成功。普通侧还要求输入属于指定严格初段。
+
+### 怎样检验一对输入
+
+[`pair`](Proof/R5ZCantorLiftFrontierDirect.lean#L16-L35)的两个参数可以是任意原始弱头和普通头。它分别检查许可稳定头能否得到实头、支撑是否逐项对应，再比较相反方向两次成功输出的严格序及相等关系。两个输入无须事先配对。按[精确判据](Proof/R5ZCantorLiftFrontierDirect.lean#L55-L69)，所有输入对都通过，当且仅当原程序满足下降条件和稳定头规格。由此[推出整词双向等秩](Proof/R5ZCantorLiftAutomatic.lean#L50-L55)仍要证明这个全称前提。每个检查都能在有限步内完成，抽查有限多对不能消去全称量词。
+
+### 两个已核对的递归分支
+
+下表用一基父号，<i>n</i> 是任意自然数。末列列出双向成功需要的最小实头预算，分别对应 <i>n</i> = 0 和 <i>n</i> &gt; 0。预算只计递归层数。
+
+| 弱词 | 普通表 | 最小预算 |
+|---|---|---|
+| (1,2,4,8) 后接 <i>n</i> 个 13 | (0)(1,1,1) 后接 <i>n</i> 列 (2,2) | [1，2](Proof/R5ZCantorLiftEvenFamily.lean#L31-L42) |
+| (1,2,4,8,13,20) 后接 <i>n</i> 个 28 | (0)(1,1,1)(2,2)(3,3,3) 后接 <i>n</i> 列 (4,4) | [2，3](Proof/R5ZCantorLiftDeepRun.lean#L34-L61) |
+
+第一行同时处理 <i>n</i> 个同层孩子。第二行[直接调用一次](Proof/R5ZCantorLiftDeepRun.lean#L12-L23)，被调用者恰好是第一行的实头。两行均在 (1,3) 以下。绝对秩分别由[第一行](Proof/R5ZEvenLow.lean)和[第二行](Proof/R5ZNestRank.lean)的原生父号表计算。[自动程序的等秩定理](Proof/R5ZCantorLiftDeepAutomatic.lean#L27-L45)允许固定其中一端，另一端取任意候选。
+
+这里的 [`Deep`](Proof/R5ZCantorLiftDeepPort.lean#L20-L33) 按优先次序组合多个受限的读写分支。它[保留旧版的成功计算](Proof/R5ZCantorLiftDeepAutomatic.lean#L18-L31)。旧版拒绝第二行的整族输入，反映其读写覆盖范围。zball 的通用森林读写、物理三遍与完整收费反演仍需独立证明。
+
 ## 已证明的五个严格初段
 
 一次双裸字母换算允许先把字母拆成树。限制整枚字母和限制树上的每个实头，得到的范围不同。
@@ -149,6 +176,7 @@ import R5ZCantorLiftTowerExact
 import R5ZSelfTermStrict
 import R5ZCantorLiftFrontierExample
 import R5ZTowerMixedForms
+import R5ZCantorLiftDeepAutomatic
 import R5ZYLiftPosition
 open R5Z.Cantor.Queries.Seven
 
@@ -210,6 +238,15 @@ open LiftRun.Frontier.Example
 #eval (List.range 4).map fun n => (fromY n R5ZStableScanY.sample).map Option.isSome
 #eval (fromY 0 R5ZSelfReadY.w).bind fun x => x.bind fun v => (fromB 0 v).join
 #check R5ZTowerMixed.triple_run
+
+open LiftRun
+#eval Frontier.Decide.pair Self.yPort Self.bPort [4,8,13] .empty
+#eval Frontier.Decide.pair Deep.yRead Deep.bRead (Deep.letterY 0) (Deep.letterB 1)
+#eval (Deep.decideY [1,2,4,8,13,20,28]).bind Deep.decideBT
+
+example (n : Nat) (t : BTBMS.Forest) :
+    Deep.decideY (Deep.input n) = some t ↔ R5Translator.EqualRank (Deep.input n) t :=
+  (Deep.automatic n [] t).1
 ```
 
 前两项返回含原词的 `some`，第三项返回 `none`。[最小实头上的一致性](Proof/R5ZCantorSevenHead.lean)还保证，任何一对在两端最小实头上给出正确值的头程序，接入同一外层后都会在第二个初段上得到相同答案。
@@ -222,7 +259,9 @@ open LiftRun.Frontier.Example
 
 收费转交例在 `towerRound` 下返回 `none`，在 `Self` 下返回含原词的 `some`。最后从普通表出发，用自动预算核对往返，结果为 `true`。`example` 检查任意支号的等秩定理。
 
-最后两个计算分别得到 `[none, some false, some false, some false]` 和 `some [4, 9, 24, 38, 79]`。前一个例子只显示是否有译像，保留了调用未就绪的标记。后一个例子恢复收费转交的实头。`#check` 展示三类叶混用的参数化定理。
+`fromY` 开头的两个计算分别得到 `[none, some false, some false, some false]` 和 `some [4, 9, 24, 38, 79]`。前一个例子只显示是否有译像，保留了调用未就绪的标记。后一个例子恢复收费转交的实头。`#check` 展示三类叶混用的参数化定理。
+
+末尾三个计算依次给出 `false`、`true` 和 `some [1, 2, 4, 8, 13, 20, 28]`。第一个检查找到 `Self` 的拒绝例。第二个检查的两端来自不同支号，比较通过只说明这一对符合判据。最后的 `example` 检查含任意多个 28 的自动正向换算。
 
 ## 真实升层保证覆盖到哪里
 
