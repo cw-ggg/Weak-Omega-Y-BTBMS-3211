@@ -65,7 +65,12 @@
     "tb1/tbms-y/btbms-lean": [],
     "tb1/tbms-y/lean": [],
     "normalization/omega-y/normalization/lean": [],
-    "normalization/y1/normalization": []
+    "normalization/y1/normalization": [],
+    "tb1/formalization/Concrete": [],
+    "tb1/formalization/Normalization": [
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ]
   },
   "modules": {
     "Absorb": {
@@ -42340,6 +42345,2883 @@
       "imports": [
         "Init",
         "Lean"
+      ]
+    },
+    "TBMS.StageTwo": {
+      "path": "tb1/formalization/Concrete/TBMS/StageTwo.lean",
+      "stage": 5,
+      "sha256": "ed730772a4b89da95bdf2d397f303475190e80739373a2f358ae046aebf2b1e3",
+      "imports": [
+        "Init",
+        "TBMS.FloorGeometry",
+        "TBMS.PhysicalAccessibility"
+      ]
+    },
+    "NativeSize": {
+      "path": "tb1/tbms-y/lean/NativeSize.lean",
+      "stage": 5,
+      "sha256": "a568af015517d287d4de57ba921a68eea0e85026fa1a938f8a315f1bd621357a",
+      "imports": [
+        "Init",
+        "TBMS.NativeDecrease",
+        "TBMS.NativeErasure"
+      ]
+    },
+    "TransportRows": {
+      "path": "tb1/tbms-y/lean/TransportRows.lean",
+      "stage": 5,
+      "sha256": "d5f32d662aecd6a265bf7354754c222622b29af8925ace52ad45e4d730ba3123",
+      "imports": [
+        "Init",
+        "OneY.ExpansionRebuildPrefix",
+        "OneY.ExpansionProperties",
+        "OneY.ExpansionOrder"
+      ]
+    },
+    "BMShift": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMShift.lean",
+      "stage": 5,
+      "sha256": "c3c0e5e6a0e8e540ed20b3da483758f4a6f9496af28a21a38fe73aec1732e15d",
+      "imports": [
+        "Init",
+        "BMForest"
+      ]
+    },
+    "BMReady": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMReady.lean",
+      "stage": 5,
+      "sha256": "90604a119b0d3318b1ee71fd42955432e2613571dc4aacc7683a909be6475ca8",
+      "imports": [
+        "Init",
+        "BMAdvance"
+      ]
+    },
+    "ZeroY.Dynamics.Equivalence": {
+      "path": "tb1/formalization/ZeroY/Dynamics/Equivalence.lean",
+      "stage": 5,
+      "sha256": "daa9b0713d87b0ebeef6d07ca13b835786404368891950fa81862cba83746cd4",
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Prefix",
+        "ZeroY.Seed"
+      ]
+    },
+    "ZeroY.Expansion.LastColumn": {
+      "path": "tb1/formalization/ZeroY/Expansion/LastColumn.lean",
+      "stage": 5,
+      "sha256": "f3b7af58fe1ec67794d363d427760cdad0057596d509c198c16c0c4c529faee5",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion.Conjugacy"
+      ]
+    },
+    "BGHead": {
+      "path": "tb1/tbms-y/btbms-lean/BGHead.lean",
+      "stage": 5,
+      "sha256": "70b494d6d30e723548c323b2817c80b4bbc6bc160012fcb0ba6723b667016ea6",
+      "imports": [
+        "Init",
+        "BGGlobal"
+      ]
+    },
+    "FiniteGrid": {
+      "path": "tb1/tbms-y/lean/FiniteGrid.lean",
+      "stage": 5,
+      "sha256": "5f21fd4c122da014e667ff4c6abf76c31ac5f5a8adbeb54c07c1affded316576",
+      "imports": [
+        "Init",
+        "TBMS.StageTwo",
+        "ZeroY.PaddedExt"
+      ]
+    },
+    "VerticalSize": {
+      "path": "tb1/tbms-y/lean/VerticalSize.lean",
+      "stage": 5,
+      "sha256": "8bfff9bef4940c0a3c65bc1ec040f02f5756cadafc869d484490f2e4b42982a4",
+      "imports": [
+        "Init",
+        "NativeSize"
+      ]
+    },
+    "MassCut": {
+      "path": "tb1/tbms-y/lean/MassCut.lean",
+      "stage": 5,
+      "sha256": "86c9fdd3d8136101a13b0829d0f34405181153ca7e675f439fe4e8ee04815070",
+      "imports": [
+        "Init",
+        "NativeSize"
+      ]
+    },
+    "TransportCopy": {
+      "path": "tb1/tbms-y/lean/TransportCopy.lean",
+      "stage": 5,
+      "sha256": "fd17fa1cda49e28a10a09fcf170f767fedabdfb5ca9301ed17475a34d88fafec",
+      "imports": [
+        "Init",
+        "TransportRows"
+      ]
+    },
+    "BMLoop": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLoop.lean",
+      "stage": 5,
+      "sha256": "9f3a942c4739e7995819ab19d936d7a69b7b6ad8a373423eca7561ffdb4cfc9f",
+      "imports": [
+        "Init",
+        "BMReady"
+      ]
+    },
+    "ZeroYNormalization.Bridge": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Bridge.lean",
+      "stage": 5,
+      "sha256": "9dd636668379480511db3f566a997afad62f732582437ce64564588eeac48911",
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Equivalence",
+        "ZeroY.Structural.Expansion",
+        "ZeroY.BMS.PaddedDescent",
+        "BMLevels",
+        "BMShift"
+      ]
+    },
+    "BGPeak": {
+      "path": "tb1/tbms-y/btbms-lean/BGPeak.lean",
+      "stage": 5,
+      "sha256": "93b9e1ce010dc5e45a930e6b483d46c6015248d582208d68d0e9a1a66151b0a2",
+      "imports": [
+        "Init",
+        "BGHead",
+        "BGRight"
+      ]
+    },
+    "BGSeeds": {
+      "path": "tb1/tbms-y/btbms-lean/BGSeeds.lean",
+      "stage": 5,
+      "sha256": "e844d1f13c2ad54c9da07a8bbea503b4667ad47da8bc53634bb733fc8ecf558d",
+      "imports": [
+        "Init",
+        "BGHead"
+      ]
+    },
+    "BGBound": {
+      "path": "tb1/tbms-y/btbms-lean/BGBound.lean",
+      "stage": 5,
+      "sha256": "df0a5169d7189d9a5dc3961fc25d031e1ce006a0b8083503b7a0c91de12c7b1a",
+      "imports": [
+        "Init",
+        "BGHead"
+      ]
+    },
+    "FiniteStep": {
+      "path": "tb1/tbms-y/lean/FiniteStep.lean",
+      "stage": 5,
+      "sha256": "9a038011657d5869c7475c3f45917da2a8834e589aabdfce3b0b4b4692d3b48a",
+      "imports": [
+        "Init",
+        "FiniteGrid"
+      ]
+    },
+    "StableChild": {
+      "path": "tb1/tbms-y/lean/StableChild.lean",
+      "stage": 5,
+      "sha256": "794fb07af21b5fefdc86ca204340ff3e54edb3f5a8e42cdedf81476f8981f5a9",
+      "imports": [
+        "Init",
+        "VerticalSize"
+      ]
+    },
+    "CutMaximum": {
+      "path": "tb1/tbms-y/lean/CutMaximum.lean",
+      "stage": 5,
+      "sha256": "ddcb89ad761ac54bc1bab71f3a8a992f144fa4bcd3484e1c536a094f65f133c6",
+      "imports": [
+        "Init",
+        "MassCut"
+      ]
+    },
+    "TransportExpansion": {
+      "path": "tb1/tbms-y/lean/TransportExpansion.lean",
+      "stage": 5,
+      "sha256": "37511b2b3c988ea76148858831790f13c53bdad36b8127e6513b4206470f3225",
+      "imports": [
+        "Init",
+        "TransportCopy"
+      ]
+    },
+    "BMNormalize": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMNormalize.lean",
+      "stage": 5,
+      "sha256": "c9eddd4035639b3540e8eaa5bb305ceb151df3349bb935a558be52433647b906",
+      "imports": [
+        "Init",
+        "BMLoop"
+      ]
+    },
+    "ZeroYNormalization.Expansion": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Expansion.lean",
+      "stage": 5,
+      "sha256": "2a63806955599fa76f2f206f704b7bd36474a2375127c38ad3195f0ccb6480ca",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Bridge"
+      ]
+    },
+    "BGFront": {
+      "path": "tb1/tbms-y/btbms-lean/BGFront.lean",
+      "stage": 5,
+      "sha256": "0a62961f074a79cb730df7cfc604ed1cb3247348ed4ea6842bda9a7313ed6b0a",
+      "imports": [
+        "Init",
+        "BGPeak"
+      ]
+    },
+    "MonotoneChildren": {
+      "path": "tb1/tbms-y/lean/MonotoneChildren.lean",
+      "stage": 5,
+      "sha256": "0ee8b5950bb28f45e2ad55bb2917914923877d12c921acd5d308d8a43b2f2fd0",
+      "imports": [
+        "Init",
+        "StableChild",
+        "TBMS.WellOrdering"
+      ]
+    },
+    "TransportPort": {
+      "path": "tb1/tbms-y/lean/TransportPort.lean",
+      "stage": 5,
+      "sha256": "63945c963809cca048840a5c80c20d5bdb8216b371e3b95f464c39afa9480f14",
+      "imports": [
+        "Init",
+        "TransportExpansion",
+        "ZeroY.Forest.MatrixParents"
+      ]
+    },
+    "BMInput": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInput.lean",
+      "stage": 5,
+      "sha256": "e264a12c41aba9105938f3c280f9a86ab6592a23a680b3c9522125b01572b654",
+      "imports": [
+        "Init",
+        "BMNormalize"
+      ]
+    },
+    "ZeroYNormalization.Generated": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Generated.lean",
+      "stage": 5,
+      "sha256": "05351930037c08069e6777c890de525046e9f9b5f17dabddadbcd74cfd0ba0bd",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Expansion"
+      ]
+    },
+    "BGCross": {
+      "path": "tb1/tbms-y/btbms-lean/BGCross.lean",
+      "stage": 5,
+      "sha256": "40438405d1ded15d9934096ab2255322def88bb184a60e547591b92c6ce536c7",
+      "imports": [
+        "Init",
+        "BGFront",
+        "BGSeeds",
+        "BGBound"
+      ]
+    },
+    "ProbeControls": {
+      "path": "tb1/tbms-y/lean/ProbeControls.lean",
+      "stage": 5,
+      "sha256": "d811b781bfb30189801bde4d8f7232562e3bb68332a61e5e592479ead37fb72c",
+      "imports": [
+        "Init",
+        "TwoSidedTest",
+        "MonotoneChildren"
+      ]
+    },
+    "TransportTail": {
+      "path": "tb1/tbms-y/lean/TransportTail.lean",
+      "stage": 5,
+      "sha256": "552ba121d4e366a08bb06141820950f6b5e196987ec8b76dd4f1ac3432ed7e79",
+      "imports": [
+        "Init",
+        "TransportPort"
+      ]
+    },
+    "BMConvert": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMConvert.lean",
+      "stage": 5,
+      "sha256": "e25f08059e946a5f13814f94b502f2f6fe9fb85bc006b90134cec69e951c6820",
+      "imports": [
+        "Init",
+        "BMInput"
+      ]
+    },
+    "BGInitial": {
+      "path": "tb1/tbms-y/btbms-lean/BGInitial.lean",
+      "stage": 5,
+      "sha256": "6e544fa3245075dab03476736625856f99ca45236761ae54dc0a6d8664d51718",
+      "imports": [
+        "Init",
+        "BGCross",
+        "BFFinal"
+      ]
+    },
+    "SingleProbe": {
+      "path": "tb1/tbms-y/lean/SingleProbe.lean",
+      "stage": 5,
+      "sha256": "fd2169c821859e1abdfa05d677343b604d5d10a1082ee16f1209903377c46377",
+      "imports": [
+        "Init",
+        "ProbeControls"
+      ]
+    },
+    "TransportBlocks": {
+      "path": "tb1/tbms-y/lean/TransportBlocks.lean",
+      "stage": 5,
+      "sha256": "bb058a36cfb49876710c31726e3db2e1f0206467e6cde1b94aafb1d73ef73ebf",
+      "imports": [
+        "Init",
+        "TransportTail"
+      ]
+    },
+    "BMVerified": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMVerified.lean",
+      "stage": 5,
+      "sha256": "75faebfce78ce55828b7df888db1be2b8a0ffa2292306199abaade37c56a5537",
+      "imports": [
+        "Init",
+        "BMConvert",
+        "BMShift",
+        "BMAcc"
+      ]
+    },
+    "BoundedProbe": {
+      "path": "tb1/tbms-y/lean/BoundedProbe.lean",
+      "stage": 5,
+      "sha256": "f951584e5e87d8bfa72ced853d896d47d77d3ced4e8b5e26ba9f473a409cc452",
+      "imports": [
+        "Init",
+        "SingleProbe",
+        "CutMaximum"
+      ]
+    },
+    "FlatCopy": {
+      "path": "tb1/tbms-y/lean/FlatCopy.lean",
+      "stage": 5,
+      "sha256": "127c505f00825d978ef5165ba5d46cbbcd2c8de9ba8868f8f03d807a6c05a2d8",
+      "imports": [
+        "Init",
+        "MonotoneChildren",
+        "TransportBlocks"
+      ]
+    },
+    "FanCopies": {
+      "path": "tb1/tbms-y/lean/FanCopies.lean",
+      "stage": 5,
+      "sha256": "b11dd418c73d9183268e3cd456b1bcdca8221c0a28f7a2efc727c7e4975a5f0b",
+      "imports": [
+        "Init",
+        "TransportBlocks"
+      ]
+    },
+    "ZeroYNormalization.Rank": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Rank.lean",
+      "stage": 5,
+      "sha256": "989393f8a8118ff2622a03bffd77f96ea7fb256b17fa9b59b900319ef1d57d4d",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Generated",
+        "BMVerified"
+      ]
+    },
+    "FlatRoot": {
+      "path": "tb1/tbms-y/lean/FlatRoot.lean",
+      "stage": 5,
+      "sha256": "685e02b49d5cc12a36ffc21483d77aa76558e7c740db7a1878c1084b82d8eeab",
+      "imports": [
+        "Init",
+        "FlatCopy"
+      ]
+    },
+    "FanAnchors": {
+      "path": "tb1/tbms-y/lean/FanAnchors.lean",
+      "stage": 5,
+      "sha256": "42e1da3fe4c0ae078cb6f756423dfd8498c526e65e8baf08015398fb6b7563ee",
+      "imports": [
+        "Init",
+        "FanCopies"
+      ]
+    },
+    "ZeroYNormalization.Normalize": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Normalize.lean",
+      "stage": 5,
+      "sha256": "ea7f03271a55302d30d8c0cfe337da62d63a72a43a29e72323e4b0f62b7ca09b",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Rank"
+      ]
+    },
+    "FlatSuccessor": {
+      "path": "tb1/tbms-y/lean/FlatSuccessor.lean",
+      "stage": 5,
+      "sha256": "72976d85b6858c70c64ab691c42f9cf93a28b8b15bfc7b1f4d5705dbf372fd23",
+      "imports": [
+        "Init",
+        "FlatRoot"
+      ]
+    },
+    "ZeroYNormalization.PowerSeed": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/PowerSeed.lean",
+      "stage": 5,
+      "sha256": "69e7fc6857457cea798033a90f8873520887340836b5623672ac770d6ce0bfd6",
+      "imports": [
+        "Init",
+        "BMVerified",
+        "Mathlib.Data.Nat.Find",
+        "ZeroYNormalization.Normalize"
+      ]
+    },
+    "FlatWords": {
+      "path": "tb1/tbms-y/lean/FlatWords.lean",
+      "stage": 5,
+      "sha256": "8ab6e8c3c3fad5168c0792666d13276ba4f9fef671fe7bf6cd0bb0c15daae61e",
+      "imports": [
+        "Init",
+        "FlatSuccessor"
+      ]
+    },
+    "FlatEquality": {
+      "path": "tb1/tbms-y/lean/FlatEquality.lean",
+      "stage": 5,
+      "sha256": "f730f771b26a098ba27c826608cb618e057e550094e7eb337ee272227a84f1b7",
+      "imports": [
+        "Init",
+        "FlatWords",
+        "ProbeControls"
+      ]
+    },
+    "FiniteRank": {
+      "path": "tb1/tbms-y/lean/FiniteRank.lean",
+      "stage": 5,
+      "sha256": "3a91e2dfe0b0d5e126c05d127e70afb4509e69c68cb56e64dc3eaa2ea67bd680",
+      "imports": [
+        "Init",
+        "FiniteStep",
+        "FlatEquality",
+        "ZeroYNormalization.PowerSeed"
+      ]
+    },
+    "FlatTails": {
+      "path": "tb1/tbms-y/lean/FlatTails.lean",
+      "stage": 5,
+      "sha256": "256012c3da34887ce655f1c67897df54c8d51e7ac87b74bcea8060a0c2c0cc44",
+      "imports": [
+        "Init",
+        "FlatEquality",
+        "FanAnchors"
+      ]
+    },
+    "SparseParent": {
+      "path": "tb1/tbms-y/lean/SparseParent.lean",
+      "stage": 5,
+      "sha256": "3986f07eebe787eae1d122b4330e4ad9f06480b6f01e7ad6b032c3e8c15fdc36",
+      "imports": [
+        "Init",
+        "FiniteRank",
+        "OneY.TerminalTowerRebuild"
+      ]
+    },
+    "FiniteSeed": {
+      "path": "tb1/tbms-y/lean/FiniteSeed.lean",
+      "stage": 5,
+      "sha256": "fd9f011e16793a9cd92c1482d60c6abbe3ecf9c7fe2263b7d00b33a9862e01f0",
+      "imports": [
+        "Init",
+        "FiniteRank"
+      ]
+    },
+    "FalsePositive": {
+      "path": "tb1/tbms-y/lean/FalsePositive.lean",
+      "stage": 5,
+      "sha256": "ef5da7b710c2ec679e2e60473b2adf15e4989ff0b20146a4fdff68f3dcf9d6c1",
+      "imports": [
+        "Init",
+        "FlatTails"
+      ]
+    },
+    "SparseRows": {
+      "path": "tb1/tbms-y/lean/SparseRows.lean",
+      "stage": 5,
+      "sha256": "5cd7c9d0d6ee88a76028e8ec20c0c5b447401ccf5d682c0cadf0c49009f729d6",
+      "imports": [
+        "Init",
+        "SparseParent"
+      ]
+    },
+    "InitialSegment": {
+      "path": "tb1/tbms-y/lean/InitialSegment.lean",
+      "stage": 5,
+      "sha256": "7dc8df55f6ae18c1b015cfb6bdbb3f959f78e00f1c9015b5c8bc551b6bfad796",
+      "imports": [
+        "Init",
+        "FalsePositive",
+        "BoundedProbe"
+      ]
+    },
+    "SparseCopy": {
+      "path": "tb1/tbms-y/lean/SparseCopy.lean",
+      "stage": 5,
+      "sha256": "a4965716eb19f820a0156ef4568656be87f7d34b7af602c883f948b4f21feb5d",
+      "imports": [
+        "Init",
+        "SparseRows"
+      ]
+    },
+    "SparseSite": {
+      "path": "tb1/tbms-y/lean/SparseSite.lean",
+      "stage": 5,
+      "sha256": "b366779adfe0dc81bd854ca0643a162e80e2078f3525246ce13dca1504f2c343",
+      "imports": [
+        "Init",
+        "SparseRows",
+        "ZeroY.Expansion.LastColumn"
+      ]
+    },
+    "SparseRebuild": {
+      "path": "tb1/tbms-y/lean/SparseRebuild.lean",
+      "stage": 5,
+      "sha256": "cbff8008c25616b8f42d2d933bbfff9cdc929f07c7a0de7affdb9459a503b599",
+      "imports": [
+        "Init",
+        "SparseCopy",
+        "SparseSite",
+        "OneY.ExpansionRebuildPrefix"
+      ]
+    },
+    "SparseEquality": {
+      "path": "tb1/tbms-y/lean/SparseEquality.lean",
+      "stage": 5,
+      "sha256": "70f80fde14861f4fc6fa7bcb5c501f9021c224e6957a2935845d7b619174b702",
+      "imports": [
+        "Init",
+        "SparseRebuild"
+      ]
+    },
+    "SparsePowers": {
+      "path": "tb1/tbms-y/lean/SparsePowers.lean",
+      "stage": 5,
+      "sha256": "668937cbc219f8fd9cf8dbce9c5a94b190fc3c2d37b582e9e573f31123f0b128",
+      "imports": [
+        "Init",
+        "SparseEquality",
+        "FlatTails"
+      ]
+    },
+    "OmegaAnchor": {
+      "path": "tb1/tbms-y/lean/OmegaAnchor.lean",
+      "stage": 5,
+      "sha256": "47a9e55af8dc2cf2410772ed63ccccdb2c5e197c001569730bced5980efd0f5a",
+      "imports": [
+        "Init",
+        "SparsePowers",
+        "FiniteSeed",
+        "InitialSegment"
+      ]
+    },
+    "ScaleRegular": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRegular.lean",
+      "stage": 5,
+      "sha256": "abdd58ee49c290b13facaa89d3ccd4b87c077539f3391daf25dddc9121d114b1",
+      "imports": [
+        "Init",
+        "ScalePeriod"
+      ]
+    },
+    "ScaleRise": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRise.lean",
+      "stage": 5,
+      "sha256": "79414e007b4a07bc60b45a342fc76bd1e7f672fe02ca44e917bae2da10c416c2",
+      "imports": [
+        "Init",
+        "ScaleRegular"
+      ]
+    },
+    "ScaleStream": {
+      "path": "normalization/omega-y/normalization/lean/ScaleStream.lean",
+      "stage": 5,
+      "sha256": "df7f3a4ceafcb7cf1ecdf14d087513528f0e2f6101a8c1bcfb334fbd3803ee82",
+      "imports": [
+        "Init",
+        "ScaleRise"
+      ]
+    },
+    "ScaleReturns": {
+      "path": "normalization/omega-y/normalization/lean/ScaleReturns.lean",
+      "stage": 5,
+      "sha256": "9762afaf597c965391c630ae37f4da1b58a671fba248c2d44b964f43ba15e8e1",
+      "imports": [
+        "Init",
+        "ScaleStream",
+        "OmegaReach"
+      ]
+    },
+    "ScaleAbove": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAbove.lean",
+      "stage": 5,
+      "sha256": "0f00be31bcd1f0ea1561cbbbb4e699d854d9348b209c8ef77bcc23cf7fb9b627",
+      "imports": [
+        "Init",
+        "ScaleReturns"
+      ]
+    },
+    "ScaleAbsorb": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAbsorb.lean",
+      "stage": 5,
+      "sha256": "d622837025e4c732e304d61ed4bf62e90e6d78793fc45d76bb731470f576a8e1",
+      "imports": [
+        "Init",
+        "ScaleUniform"
+      ]
+    },
+    "ScaleAccept": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAccept.lean",
+      "stage": 5,
+      "sha256": "6b78d5007b5f505467163a43f919bdcfbe2eec9f5b0080b276eca0f90b7918fb",
+      "imports": [
+        "Init",
+        "ScaleHighAt"
+      ]
+    },
+    "ScaleAddresses": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAddresses.lean",
+      "stage": 5,
+      "sha256": "0e28b6da2dee5eaefb56a43ac44498b2ae5b4401779733d9c7f6691330077986",
+      "imports": [
+        "Init",
+        "ScaleFanSize"
+      ]
+    },
+    "ScaleAdopt": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAdopt.lean",
+      "stage": 5,
+      "sha256": "0005294e1b8aad0dd479bf26bd134637ebb757f7225fa7eb074c555da39361d8",
+      "imports": [
+        "Init",
+        "ScaleDivision"
+      ]
+    },
+    "ScaleAfter": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAfter.lean",
+      "stage": 5,
+      "sha256": "115fdb533e97a28e65982fb3648aa12706547cd5e079f29ec6e9f166d1572cc7",
+      "imports": [
+        "Init",
+        "ScaleFaceBack"
+      ]
+    },
+    "ScaleAfterHead": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAfterHead.lean",
+      "stage": 5,
+      "sha256": "f8bffcd8bcedba5b63568e66a0a264b373aac70cd06c68c06b8fec34874dd225",
+      "imports": [
+        "Init",
+        "ScaleRedirect"
+      ]
+    },
+    "ScaleAlert": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlert.lean",
+      "stage": 5,
+      "sha256": "0ad7f810053228b5b677356451c0b6f4ba47d7d42429ef2d19714635621cf000",
+      "imports": [
+        "Init",
+        "ScaleRisk"
+      ]
+    },
+    "ScaleAlgoBalance": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoBalance.lean",
+      "stage": 5,
+      "sha256": "f3d6763fa2058a75385e74e5ebf109cc1ea48b3707db1a6e233c5b16b63f15b7",
+      "imports": [
+        "Init",
+        "ScaleAlgoMass"
+      ]
+    },
+    "ScaleAlgoBits": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoBits.lean",
+      "stage": 5,
+      "sha256": "0b64dd7fb7a555fef5cc7c58ee74dbf3b5a107138ba1475c224d48aa224607b2",
+      "imports": [
+        "Init",
+        "ScaleTermination",
+        "AlgoSearch"
+      ]
+    },
+    "ScaleAlgoChange": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoChange.lean",
+      "stage": 5,
+      "sha256": "9ea7a84a79af2b7f0a9118a59febd330b2a99a22afaeb363a7c0a52f5107897d",
+      "imports": [
+        "Init",
+        "ScaleAlgoSplit"
+      ]
+    },
+    "ScaleAlgoCopy": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoCopy.lean",
+      "stage": 5,
+      "sha256": "1788b07f86935bc9fe94b59abdc96929303100226c04b438f7f0850bc3b644cf",
+      "imports": [
+        "Init",
+        "ScaleAlgoSuccessor"
+      ]
+    },
+    "ScaleAlgoCore": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoCore.lean",
+      "stage": 5,
+      "sha256": "81052d57403ece0d2a588ff59d778191698c401f2afff41b3622b9f801de30c5",
+      "imports": [
+        "Init",
+        "ScaleAlgoChange"
+      ]
+    },
+    "ScaleAlgoCross": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoCross.lean",
+      "stage": 5,
+      "sha256": "ed2bfd459c862e1e36dfbec5dc69ccc450c7e19c04e855d3c83528e39a74131b",
+      "imports": [
+        "Init",
+        "ScaleAlgoPartial"
+      ]
+    },
+    "ScaleAlgoCutoff": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoCutoff.lean",
+      "stage": 5,
+      "sha256": "8174c1221282baba7ac238f8ac1e9f386e177f5d5b43ace39517c82ec601bc2e",
+      "imports": [
+        "Init",
+        "ScaleAlgoGreedy"
+      ]
+    },
+    "ScaleAlgoDecode": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoDecode.lean",
+      "stage": 5,
+      "sha256": "b1768e6137b7f209bdac4e4bfabe246984cc8de6365afccea1b768ab131f14d3",
+      "imports": [
+        "Init",
+        "ScaleAlgoBalance"
+      ]
+    },
+    "ScaleAlgoDuplicate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoDuplicate.lean",
+      "stage": 5,
+      "sha256": "70ff720f19c69be28109640563880b3bacdb8174847959779d9d1387666f6cea",
+      "imports": [
+        "Init",
+        "ScaleAlgoSheet"
+      ]
+    },
+    "ScaleAlgoEncode": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoEncode.lean",
+      "stage": 5,
+      "sha256": "806e8420c75ab8988204f94c773e78b6df9f55447e3b3e8c5f3d3de2924a4e70",
+      "imports": [
+        "Init",
+        "ScaleAlgoState"
+      ]
+    },
+    "ScaleAlgoFail": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoFail.lean",
+      "stage": 5,
+      "sha256": "b1bf7f7ed86a30cb9dc79dcc82d707398ec52e557b6659d096cf041a7c1457ce",
+      "imports": [
+        "Init",
+        "ScaleAlgoCopy"
+      ]
+    },
+    "ScaleAlgoFeed": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoFeed.lean",
+      "stage": 5,
+      "sha256": "0ac4e0c1e60499a5bbb72277011bbdf8f722ff272dc502d801989aed1a740cf2",
+      "imports": [
+        "Init",
+        "ScaleAlgoCutoff"
+      ]
+    },
+    "ScaleAlgoFlags": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoFlags.lean",
+      "stage": 5,
+      "sha256": "e2b33ab8cb62a31971923f28fd8c8d8ab847822d8189e6d7793f4ec9bd3e583a",
+      "imports": [
+        "Init",
+        "ScaleAlgoGate"
+      ]
+    },
+    "ScaleAlgoGate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoGate.lean",
+      "stage": 5,
+      "sha256": "7ffd97d2b08a83990c4e58b218a9c73a8e71365b604d0bcd7d8d2699f8d12a10",
+      "imports": [
+        "Init",
+        "ScaleAlgoReach"
+      ]
+    },
+    "ScaleAlgoGreedy": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoGreedy.lean",
+      "stage": 5,
+      "sha256": "27140c42deceb46973b6a1b40b419d572384a4fd0b1bc8db2fd4bbccd17b37bc",
+      "imports": [
+        "Init",
+        "ScaleAlgoInitial"
+      ]
+    },
+    "ScaleAlgoGuard": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoGuard.lean",
+      "stage": 5,
+      "sha256": "3fbfe93c04c88a68e7ed3dbf16f2a5e9d2a894cf848f742d44431e3bf0475236",
+      "imports": [
+        "Init",
+        "ScaleAlgoFlags"
+      ]
+    },
+    "ScaleAlgoInitial": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoInitial.lean",
+      "stage": 5,
+      "sha256": "2982905bb382bc8b2328fa9164287f20ea1e2081001f1b626fcc241d6ff82cbd",
+      "imports": [
+        "Init",
+        "ScaleAlgoMenu"
+      ]
+    },
+    "ScaleAlgoLast": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoLast.lean",
+      "stage": 5,
+      "sha256": "fffadbb8b39f7c44e9129d142cac097ddbcfea1b752f4cb914f1a922cbf99937",
+      "imports": [
+        "Init",
+        "ScaleAlgoDuplicate"
+      ]
+    },
+    "ScaleAlgoMass": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoMass.lean",
+      "stage": 5,
+      "sha256": "2f4ab46a17822aa9948f6a3baf504da2966921487cf3663f4768a99a2d18e04d",
+      "imports": [
+        "Init",
+        "ScaleAlgoEncode"
+      ]
+    },
+    "ScaleAlgoMenu": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoMenu.lean",
+      "stage": 5,
+      "sha256": "9901f78990578f83415d15a7402365b9ae9614e38bce0c38b2594e84fdd94395",
+      "imports": [
+        "Init",
+        "ScaleAlgoWalk"
+      ]
+    },
+    "ScaleAlgoPartial": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoPartial.lean",
+      "stage": 5,
+      "sha256": "d17404a77706dbfb1688a32e4c8cce9e63c92d8ee2f4b00502bc0402d03e5e71",
+      "imports": [
+        "Init",
+        "ScaleNormalization"
+      ]
+    },
+    "ScaleAlgoProject": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoProject.lean",
+      "stage": 5,
+      "sha256": "53033f11e16be4cb8cc58c36f8bab80fab241342f188053226d7d7015a8b07a7",
+      "imports": [
+        "Init",
+        "ScaleAlgoSample"
+      ]
+    },
+    "ScaleAlgoReach": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoReach.lean",
+      "stage": 5,
+      "sha256": "032acd2f9fdebe4eff9628bfaf491bd4f82f02eda21cc1a8785b150850021c17",
+      "imports": [
+        "Init",
+        "ScaleAlgoProject"
+      ]
+    },
+    "ScaleAlgoRun": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoRun.lean",
+      "stage": 5,
+      "sha256": "d7e19e1dd9fabf14b759ec02efa56ac15320476376877dc86b08ef4abb8597e9",
+      "imports": [
+        "Init",
+        "ScaleAlgoDecode"
+      ]
+    },
+    "ScaleAlgoSample": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSample.lean",
+      "stage": 5,
+      "sha256": "6b9af2a953a9f12756b3e372a40fbcab0c62521dc4dbef2b5a1855af832fdcca",
+      "imports": [
+        "Init",
+        "ScaleAlgoSelect"
+      ]
+    },
+    "ScaleAlgoSelect": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSelect.lean",
+      "stage": 5,
+      "sha256": "89b5c2993aec8923e60b6983036adb9d907b148aea5a591583f62b81141e15e3",
+      "imports": [
+        "Init",
+        "ScaleAlgoFail"
+      ]
+    },
+    "ScaleAlgoSheet": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSheet.lean",
+      "stage": 5,
+      "sha256": "65f2e6b903655181f51168d5dbefd4721ec3ed0732300239360fa75497107234",
+      "imports": [
+        "Init",
+        "ScaleAlgoGuard"
+      ]
+    },
+    "ScaleAlgoSlots": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSlots.lean",
+      "stage": 5,
+      "sha256": "aa1103b595f4f8114ac0e396692ee6fac72ed256137cbb9c98293fcda927d211",
+      "imports": [
+        "Init",
+        "ScaleAlgoBits"
+      ]
+    },
+    "ScaleAlgoSplit": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSplit.lean",
+      "stage": 5,
+      "sha256": "2401e68e39578cc10bd56fed7494d534c2f684c22b6deb322141f4ef73e018b4",
+      "imports": [
+        "Init",
+        "ScaleAlgoLast"
+      ]
+    },
+    "ScaleAlgoState": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoState.lean",
+      "stage": 5,
+      "sha256": "b29cb2f2d5ee71a468a34bcc79d3a3cad2173d0ae1536baff0713a47d82f6425",
+      "imports": [
+        "Init",
+        "ScaleAlgoCore"
+      ]
+    },
+    "ScaleAlgoSuccessor": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoSuccessor.lean",
+      "stage": 5,
+      "sha256": "348c2e42c4d778a0d575be6cc4b4f00740a467fb3869797a0ff3762539d49bd0",
+      "imports": [
+        "Init",
+        "ScaleAlgoSlots"
+      ]
+    },
+    "ScaleAlgoTotals": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoTotals.lean",
+      "stage": 5,
+      "sha256": "2baf045c252e746116fe6a63d09b259c384796dfea0dc827f70c4680d5df9a06",
+      "imports": [
+        "Init",
+        "ScaleAlgoFeed"
+      ]
+    },
+    "ScaleAlgoWalk": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAlgoWalk.lean",
+      "stage": 5,
+      "sha256": "c0b04e7335f48481e2425c9bd37cf77ad0d154c11849d8e391e297a47f251492",
+      "imports": [
+        "Init",
+        "ScaleAlgoCross"
+      ]
+    },
+    "ScaleAllotment": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAllotment.lean",
+      "stage": 5,
+      "sha256": "1bcc09c794c03f879613cec1e98c0bff33a38ff0bc5cc6e0773321c1f1c0c696",
+      "imports": [
+        "Init",
+        "ScaleGauge"
+      ]
+    },
+    "ScaleAnchorSwap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAnchorSwap.lean",
+      "stage": 5,
+      "sha256": "3536d2df647cdfcc7e0fcefeb905feaadc4fbc53e543f46e026ea2898cfb373a",
+      "imports": [
+        "Init",
+        "ScaleInside"
+      ]
+    },
+    "ScaleApplyClone": {
+      "path": "normalization/omega-y/normalization/lean/ScaleApplyClone.lean",
+      "stage": 5,
+      "sha256": "a3bfc653a57c5c16e242c077594780eba9153291ebe2ab4b55237c4512040a40",
+      "imports": [
+        "Init",
+        "ScaleClonePath"
+      ]
+    },
+    "ScaleAssembly": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAssembly.lean",
+      "stage": 5,
+      "sha256": "39de49d27dbac4655f90abb8c9f80b4f4e23d0e6f741cbe14a0a78bd0d73034c",
+      "imports": [
+        "Init",
+        "ScaleSafeTail"
+      ]
+    },
+    "ScaleAtClone": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAtClone.lean",
+      "stage": 5,
+      "sha256": "26e6578ca71002995b211bdce4084078b2a77b170ee2965099b54cf8956c2ef0",
+      "imports": [
+        "Init",
+        "ScaleFixedMark"
+      ]
+    },
+    "ScaleAvoid": {
+      "path": "normalization/omega-y/normalization/lean/ScaleAvoid.lean",
+      "stage": 5,
+      "sha256": "2bfc3f36b713efc6434293d737a04e8a07ae696e106b269b4d626ea592bbc1a1",
+      "imports": [
+        "Init",
+        "ScalePerColumn"
+      ]
+    },
+    "ScaleBackMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBackMark.lean",
+      "stage": 5,
+      "sha256": "3a88cef2dac0bb619bfa80b9b7440359bb878530383bc642d4fbf94fb8f1736b",
+      "imports": [
+        "Init",
+        "ScaleIndependent"
+      ]
+    },
+    "ScaleBar": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBar.lean",
+      "stage": 5,
+      "sha256": "71da380ac1bc6215a55b469b1e2e9cd9697c56af2430596bdc222637d626ed4f",
+      "imports": [
+        "Init",
+        "ScaleGrade"
+      ]
+    },
+    "ScaleBarrier": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBarrier.lean",
+      "stage": 5,
+      "sha256": "90adde3aa023c2f239d91a7e9920765d52845f5ca35cabf7a9bc97425cd8c2e3",
+      "imports": [
+        "Init",
+        "ScaleCollapsedOrder"
+      ]
+    },
+    "ScaleBoundHeight": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBoundHeight.lean",
+      "stage": 5,
+      "sha256": "f95af18fb752b849e0683edc7bc8268559705be0c0ece42e0c36a30313835de5",
+      "imports": [
+        "Init",
+        "ScaleLevels"
+      ]
+    },
+    "ScaleBranchLow": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBranchLow.lean",
+      "stage": 5,
+      "sha256": "5422cc3c3855c8728616624ff56f0a9f1c9f5094662aebad3e70d1cc5c350bb9",
+      "imports": [
+        "Init",
+        "ScaleSeamRows"
+      ]
+    },
+    "ScaleBridge": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBridge.lean",
+      "stage": 5,
+      "sha256": "9882d40514239cb2c9952358f370c902e2392cb6ccfb50b3d7e7dc32ba448d7a",
+      "imports": [
+        "Init",
+        "ScaleExact"
+      ]
+    },
+    "ScaleBrighter": {
+      "path": "normalization/omega-y/normalization/lean/ScaleBrighter.lean",
+      "stage": 5,
+      "sha256": "bc318a5f92392bd888e129bcf6751af9296c778c0f32643ee8a70b730cbaf117",
+      "imports": [
+        "Init",
+        "ScaleAddresses"
+      ]
+    },
+    "ScaleCap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCap.lean",
+      "stage": 5,
+      "sha256": "a4e10431fda70ab766383f5a561f8f25b4da27e66405c6b207f6c0be9ae0b929",
+      "imports": [
+        "Init",
+        "ScaleWalk"
+      ]
+    },
+    "ScaleCarry": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCarry.lean",
+      "stage": 5,
+      "sha256": "66a22ae4dcc3c72bd2d23d415b8c96849e684ea2dc604d03e63b517b42121830",
+      "imports": [
+        "Init",
+        "ScaleSample"
+      ]
+    },
+    "ScaleChildCases": {
+      "path": "normalization/omega-y/normalization/lean/ScaleChildCases.lean",
+      "stage": 5,
+      "sha256": "5def42722f0417ce3bbfe3025f322ddf4b6c4cbd2ac90106c7af218680466eff",
+      "imports": [
+        "Init",
+        "ScaleCarry"
+      ]
+    },
+    "ScaleChildTags": {
+      "path": "normalization/omega-y/normalization/lean/ScaleChildTags.lean",
+      "stage": 5,
+      "sha256": "007048aaaed4ce2b2ee7ae9b55b2904b1e902a5e06617b01b1ba647d2b106dcd",
+      "imports": [
+        "Init",
+        "ScaleNeighbor"
+      ]
+    },
+    "ScaleClassify": {
+      "path": "normalization/omega-y/normalization/lean/ScaleClassify.lean",
+      "stage": 5,
+      "sha256": "dfbfad63cec635605f0217cf22e10d4da3fb606d727535f9c8e3a947b1ec09ce",
+      "imports": [
+        "Init",
+        "ScaleCross"
+      ]
+    },
+    "ScaleClear": {
+      "path": "normalization/omega-y/normalization/lean/ScaleClear.lean",
+      "stage": 5,
+      "sha256": "821f7a9aa18ca726aae80a49b2e7a7e5658eb0ad7f0a9972e5051c4e7c8dc6cf",
+      "imports": [
+        "Init",
+        "ScaleTraceCut"
+      ]
+    },
+    "ScaleClone": {
+      "path": "normalization/omega-y/normalization/lean/ScaleClone.lean",
+      "stage": 5,
+      "sha256": "f21de3c8c3af815f6e2d7948d36116ef80016d9f404735b26f733ad25b37f8e8",
+      "imports": [
+        "Init",
+        "ScalePlain"
+      ]
+    },
+    "ScaleCloneCap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCloneCap.lean",
+      "stage": 5,
+      "sha256": "5fbd366ee3a0eae3bc2190804ab2b06b7f9f3c20eaf4a5d804a7b1bfa406aae3",
+      "imports": [
+        "Init",
+        "ScaleRobust"
+      ]
+    },
+    "ScaleCloneEdge": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCloneEdge.lean",
+      "stage": 5,
+      "sha256": "7d5d7f09e1a9e03ab56b7e06e63b982a122a13c2ed3d2c764fd28338c1e5ada9",
+      "imports": [
+        "Init",
+        "ScaleEnding"
+      ]
+    },
+    "ScaleClonePath": {
+      "path": "normalization/omega-y/normalization/lean/ScaleClonePath.lean",
+      "stage": 5,
+      "sha256": "6a0b19c6baccd0d6979aad3729f423c6dbadae444e7e194950dfd6d14364bb16",
+      "imports": [
+        "Init",
+        "ScaleJoint"
+      ]
+    },
+    "ScaleCloneRows": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCloneRows.lean",
+      "stage": 5,
+      "sha256": "d281466ee5a8b86cd09acf374e49c7fa247f0bf0841e3db80c40a3669b8b4b92",
+      "imports": [
+        "Init",
+        "ScaleCloneEdge"
+      ]
+    },
+    "ScaleCollapse": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCollapse.lean",
+      "stage": 5,
+      "sha256": "6525fa5d9163267b847d39ecd83eb55b353906dbfda5dd272a539c4b87811128",
+      "imports": [
+        "Init",
+        "ScaleKeeper"
+      ]
+    },
+    "ScaleCollapsedOrder": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCollapsedOrder.lean",
+      "stage": 5,
+      "sha256": "9d9151881f2d28089bf5713e56414e9c10650b48bb9cd6b34a05a832a4d51053",
+      "imports": [
+        "Init",
+        "ScaleCollapse"
+      ]
+    },
+    "ScaleContext": {
+      "path": "normalization/omega-y/normalization/lean/ScaleContext.lean",
+      "stage": 5,
+      "sha256": "45eccfbdb3de42db35a6ca6a494a0f99344d300ed34f537ca4edf09421462de8",
+      "imports": [
+        "Init",
+        "ScaleStable",
+        "ScalePeriod"
+      ]
+    },
+    "ScaleControlled": {
+      "path": "normalization/omega-y/normalization/lean/ScaleControlled.lean",
+      "stage": 5,
+      "sha256": "109aa79a93c65c007723187623e869b57b6601db273b61fe1803f149252de5b5",
+      "imports": [
+        "Init",
+        "ScalePin"
+      ]
+    },
+    "ScaleCredit": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCredit.lean",
+      "stage": 5,
+      "sha256": "e035a325900e52145121a4e177883450833ba3f7309b97939661635db51b40ce",
+      "imports": [
+        "Init",
+        "ScaleLowerAfter"
+      ]
+    },
+    "ScaleCross": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCross.lean",
+      "stage": 5,
+      "sha256": "3bace2ca708c807fe33577ea1831b769e77c5a96f9923c69beb498b3f46dcfd2",
+      "imports": [
+        "Init",
+        "ScaleInserted"
+      ]
+    },
+    "ScaleCrossMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCrossMark.lean",
+      "stage": 5,
+      "sha256": "94c18dd130de20a60d687c4b61d1edcfea5061ed19b3b9490588094412953e0c",
+      "imports": [
+        "Init",
+        "ScaleOldAtCut"
+      ]
+    },
+    "ScaleCrown": {
+      "path": "normalization/omega-y/normalization/lean/ScaleCrown.lean",
+      "stage": 5,
+      "sha256": "393b7fcf5cf1c60eaa3ba393ee7e47e63ae4aab6ca1561bb62f4dcf17095c89e",
+      "imports": [
+        "Init",
+        "ScaleSibling",
+        "ScaleLocal"
+      ]
+    },
+    "ScaleDeep": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDeep.lean",
+      "stage": 5,
+      "sha256": "a209867511e4532d899b9a3e9602cb79125727295b9e232ebf85af0ce70c4e66",
+      "imports": [
+        "Init",
+        "ScaleRemedy"
+      ]
+    },
+    "ScaleDivision": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDivision.lean",
+      "stage": 5,
+      "sha256": "8bb53925b46acde6a3cad9a4be9258c3008ae46d4d93d5e32a482bc7826bf04d",
+      "imports": [
+        "Init",
+        "ScaleShiftCover"
+      ]
+    },
+    "ScaleDrop": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDrop.lean",
+      "stage": 5,
+      "sha256": "58e8414290927fe0827d0dbf2e852bbf54770aaf02467209c4f9aeef3861c65b",
+      "imports": [
+        "Init",
+        "ScaleInsert"
+      ]
+    },
+    "ScaleDuplicate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleDuplicate.lean",
+      "stage": 5,
+      "sha256": "3b0f5d15d8d0cfa6b2f2f2dce25e15785f3fd44a2989b8034274636b9f93b563",
+      "imports": [
+        "Init",
+        "ScaleTouch"
+      ]
+    },
+    "ScaleEarlyRoot": {
+      "path": "normalization/omega-y/normalization/lean/ScaleEarlyRoot.lean",
+      "stage": 5,
+      "sha256": "4997963d1f28ad386bc67b1200736688846f9aa9dbfc2d349bf021a903f3ba53",
+      "imports": [
+        "Init",
+        "ScaleChildTags"
+      ]
+    },
+    "ScaleEndStay": {
+      "path": "normalization/omega-y/normalization/lean/ScaleEndStay.lean",
+      "stage": 5,
+      "sha256": "f1faaa4f9f43f4e7ca3c4a8efd55b503450975dee971126b74f48b50ba9b67ae",
+      "imports": [
+        "Init",
+        "ScaleShieldEnd"
+      ]
+    },
+    "ScaleEnding": {
+      "path": "normalization/omega-y/normalization/lean/ScaleEnding.lean",
+      "stage": 5,
+      "sha256": "b6ac007d8df3e947afd16471ad9866b5b5646ca942afe8bd008a93896b2fb706",
+      "imports": [
+        "Init",
+        "ScaleFinish"
+      ]
+    },
+    "ScaleErase": {
+      "path": "normalization/omega-y/normalization/lean/ScaleErase.lean",
+      "stage": 5,
+      "sha256": "908f7310aaa57602691f107bd00107b3cd1236ec44088b17354d3db3d16a4c9d",
+      "imports": [
+        "Init",
+        "ScaleDrop"
+      ]
+    },
+    "ScaleExact": {
+      "path": "normalization/omega-y/normalization/lean/ScaleExact.lean",
+      "stage": 5,
+      "sha256": "078ca20e08e786e92ec21a71b6ab41a6143e6e77d21740ac4d71fc604ec7c9c9",
+      "imports": [
+        "Init",
+        "ScaleImmediate"
+      ]
+    },
+    "ScaleExtended": {
+      "path": "normalization/omega-y/normalization/lean/ScaleExtended.lean",
+      "stage": 5,
+      "sha256": "4c666a64337c9a67714aad7e65b7a3782b5725c6e4bd5eaf2a61b36d6af5f18a",
+      "imports": [
+        "Init",
+        "ScaleTwig"
+      ]
+    },
+    "ScaleExtra": {
+      "path": "normalization/omega-y/normalization/lean/ScaleExtra.lean",
+      "stage": 5,
+      "sha256": "030eacb7f70bbc9e1cba5e8f4a89af3d4c7788d432f47eb951f57abe5775bbff",
+      "imports": [
+        "Init",
+        "ScaleFrame"
+      ]
+    },
+    "ScaleExtraLeaf": {
+      "path": "normalization/omega-y/normalization/lean/ScaleExtraLeaf.lean",
+      "stage": 5,
+      "sha256": "2689667fb515e1be248fcf0cbc280f1f44421b993bdf429fadcb786e456b13b2",
+      "imports": [
+        "Init",
+        "ScaleProjected"
+      ]
+    },
+    "ScaleFace": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFace.lean",
+      "stage": 5,
+      "sha256": "8d62803a49cce7ae823651db2cb5d9d5da5ce8f38b274b188d0517fa4d8d08bd",
+      "imports": [
+        "Init",
+        "ScaleExtra"
+      ]
+    },
+    "ScaleFaceBack": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFaceBack.lean",
+      "stage": 5,
+      "sha256": "791b7f52bfd37820d944d9b84fcd84c0865f2110061626afe4649057aeb0f903",
+      "imports": [
+        "Init",
+        "ScaleFace"
+      ]
+    },
+    "ScaleFactor": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFactor.lean",
+      "stage": 5,
+      "sha256": "393e8b77b636199bb1db802a746c323ef14109c46b7fc181233d831082b92065",
+      "imports": [
+        "Init",
+        "ScaleStream"
+      ]
+    },
+    "ScaleFanSize": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFanSize.lean",
+      "stage": 5,
+      "sha256": "400485a7be25d0b2d7e14ca890144ef10fbf9cc95d56ca4ddba2197fc96ee557",
+      "imports": [
+        "Init",
+        "ScaleScore"
+      ]
+    },
+    "ScaleFilled": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFilled.lean",
+      "stage": 5,
+      "sha256": "801899593173da182fe0f3c9cc694133aabb6835e9c55ce42e943ea5b141cdc2",
+      "imports": [
+        "Init",
+        "ScaleSlice"
+      ]
+    },
+    "ScaleFinish": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFinish.lean",
+      "stage": 5,
+      "sha256": "3615aebb310ba1d99b7aeb78e3043da89168d82ca3590931656a12dbae77cfd1",
+      "imports": [
+        "Init",
+        "ScaleTrimmed"
+      ]
+    },
+    "ScaleFiniteRun": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFiniteRun.lean",
+      "stage": 5,
+      "sha256": "e7c783697ffbe9305f53ff845f386373fc0a9d7f9037c9659b070ac967808974",
+      "imports": [
+        "Init",
+        "ScaleLineage"
+      ]
+    },
+    "ScaleFixedLast": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFixedLast.lean",
+      "stage": 5,
+      "sha256": "5eb54f1238af016dfa129ce4178a6d7a2a0c243d329728322f89aae02ea488ce",
+      "imports": [
+        "Init",
+        "ScaleLastSides"
+      ]
+    },
+    "ScaleFixedMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFixedMark.lean",
+      "stage": 5,
+      "sha256": "3e1c4c0ff91b2a196f0a1b0048d1312bd926a9cebd1488bfeb9dfa966def995b",
+      "imports": [
+        "Init",
+        "ScaleFrontTop"
+      ]
+    },
+    "ScaleFixedPre": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFixedPre.lean",
+      "stage": 5,
+      "sha256": "0e46c9d0eefafb2edf9b01113b132e2fd8e7223de5e2ef1a6809da037d75c18e",
+      "imports": [
+        "Init",
+        "ScaleEndStay"
+      ]
+    },
+    "ScaleForest": {
+      "path": "normalization/omega-y/normalization/lean/ScaleForest.lean",
+      "stage": 5,
+      "sha256": "c01e0d5d43abad4a467ada6b6ce08a8a9b42dc5a4edaad670e30874fb7e0dc77",
+      "imports": [
+        "Init",
+        "ScaleAllotment"
+      ]
+    },
+    "ScaleForwardMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleForwardMark.lean",
+      "stage": 5,
+      "sha256": "e4195a5e25d7a9309311f4d42d353996002e2d91c4f71ce965adbadb102daa75",
+      "imports": [
+        "Init",
+        "ScaleBackMark"
+      ]
+    },
+    "ScaleFrame": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFrame.lean",
+      "stage": 5,
+      "sha256": "c9d30daebb492f02a0696ed890872781ced4091e02ad10d10705d117767e2d6c",
+      "imports": [
+        "Init",
+        "ScaleClear"
+      ]
+    },
+    "ScaleFront": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFront.lean",
+      "stage": 5,
+      "sha256": "bd12eba9794f4746f23d9ab0488f283da3849af75979f97fe71f78c7dedbd333",
+      "imports": [
+        "Init",
+        "ScaleAvoid"
+      ]
+    },
+    "ScaleFrontTop": {
+      "path": "normalization/omega-y/normalization/lean/ScaleFrontTop.lean",
+      "stage": 5,
+      "sha256": "e70ce6f1cc0c7b79d7cc7ce27bbb720643cdf6671bba23ef58ff6636a5e9912d",
+      "imports": [
+        "Init",
+        "ScaleLeftPart"
+      ]
+    },
+    "ScaleGapOrigin": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGapOrigin.lean",
+      "stage": 5,
+      "sha256": "e2dcaa9d76f71a4a3892f323d4186195bb2b7a1445e7e8395faac57d811d2c00",
+      "imports": [
+        "Init",
+        "ScaleCap"
+      ]
+    },
+    "ScaleGapRows": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGapRows.lean",
+      "stage": 5,
+      "sha256": "07bc5db557023f6515e1f6011c7338f991566051d6cbc5cb85f64e356e2728e4",
+      "imports": [
+        "Init",
+        "ScaleSegment"
+      ]
+    },
+    "ScaleGate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGate.lean",
+      "stage": 5,
+      "sha256": "fa742967f15fe3ec61656e4587cfa07a5a7f4ab5bd6348e8ee714995c81e1a26",
+      "imports": [
+        "Init",
+        "ScaleSeparate"
+      ]
+    },
+    "ScaleGauge": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGauge.lean",
+      "stage": 5,
+      "sha256": "38221fcfd0e850385431beec391e270ca7c4e6389d5115b56002f2a30aab2860",
+      "imports": [
+        "Init",
+        "ScaleBrighter"
+      ]
+    },
+    "ScaleGlue": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGlue.lean",
+      "stage": 5,
+      "sha256": "6d1475d8897543975325d4025fa961c5567571e47c962e77e895960894c18b45",
+      "imports": [
+        "Init",
+        "ScaleSupply"
+      ]
+    },
+    "ScaleGrade": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGrade.lean",
+      "stage": 5,
+      "sha256": "ee2f6cb4cc409764a656f1ca392b2561dc67ca979029bc85ead40bb864e8f4ae",
+      "imports": [
+        "Init",
+        "ScalePrice"
+      ]
+    },
+    "ScaleGreatest": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGreatest.lean",
+      "stage": 5,
+      "sha256": "a44b0c9442ba749acf44e8ddc2c3fde84eb08b41c1d22836fb4f3811626fd5e6",
+      "imports": [
+        "Init",
+        "ScaleAbove"
+      ]
+    },
+    "ScaleGrowing": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGrowing.lean",
+      "stage": 5,
+      "sha256": "89c960dafa727a94aff9c2219167d622530ced02d4586657e7d6f1cd45be747a",
+      "imports": [
+        "Init",
+        "ScalePool"
+      ]
+    },
+    "ScaleGuard": {
+      "path": "normalization/omega-y/normalization/lean/ScaleGuard.lean",
+      "stage": 5,
+      "sha256": "5928fe2f4d0353180cc780088b66b8ef8f0af1580007093d6dc129ff157e1442",
+      "imports": [
+        "Init",
+        "ScaleTracks"
+      ]
+    },
+    "ScaleHeight": {
+      "path": "normalization/omega-y/normalization/lean/ScaleHeight.lean",
+      "stage": 5,
+      "sha256": "efe77ee856316574a9a0bf63fd0f5a8795d4fd377a1cc18cc48523f9deb3e1a9",
+      "imports": [
+        "Init",
+        "ScaleFiniteRun"
+      ]
+    },
+    "ScaleHighAt": {
+      "path": "normalization/omega-y/normalization/lean/ScaleHighAt.lean",
+      "stage": 5,
+      "sha256": "f887dca3bf64830dd565ab7e728f71f3d1b6291608e20c940cca0532b238bac0",
+      "imports": [
+        "Init",
+        "ScaleTall"
+      ]
+    },
+    "ScaleImmediate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleImmediate.lean",
+      "stage": 5,
+      "sha256": "e1e25fe0ab3206418b6a0dd5090da3f14976bb06520d811bcc2092cac4a02aee",
+      "imports": [
+        "Init",
+        "ScaleClassify"
+      ]
+    },
+    "ScaleIndependent": {
+      "path": "normalization/omega-y/normalization/lean/ScaleIndependent.lean",
+      "stage": 5,
+      "sha256": "67cacb15b8b80619aa5eb4a0835a1b139bc7e0a1505e806fa0c7ccdec74a10fd",
+      "imports": [
+        "Init",
+        "ScalePassShift"
+      ]
+    },
+    "ScaleInsert": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInsert.lean",
+      "stage": 5,
+      "sha256": "4adb907b596976b0852fb928656d46779fd0b35c920e7abb96636e8b0bce1d42",
+      "imports": [
+        "Init",
+        "ScaleSelect"
+      ]
+    },
+    "ScaleInserted": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInserted.lean",
+      "stage": 5,
+      "sha256": "92717b48697f1b63e18700b7bc9295e79cc6a4714b256d49e7e90fb9445df4ff",
+      "imports": [
+        "Init",
+        "ScalePivot"
+      ]
+    },
+    "ScaleInside": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInside.lean",
+      "stage": 5,
+      "sha256": "475bc0937e49726770280a5ad58e62ec0e77f6f9e05280b018400f98ece03aff",
+      "imports": [
+        "Init",
+        "ScaleControlled"
+      ]
+    },
+    "ScaleInsideMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInsideMark.lean",
+      "stage": 5,
+      "sha256": "b830c30c9dec019163b489c4f16779014215b136352b0accd29bae03a24759e9",
+      "imports": [
+        "Init",
+        "ScalePrevTall"
+      ]
+    },
+    "ScaleInterval": {
+      "path": "normalization/omega-y/normalization/lean/ScaleInterval.lean",
+      "stage": 5,
+      "sha256": "bc14f47cafe6ffade2b1744ced402900da134e5f64fe489a09374a0acc081737",
+      "imports": [
+        "Init",
+        "ScaleGate"
+      ]
+    },
+    "ScaleIsolated": {
+      "path": "normalization/omega-y/normalization/lean/ScaleIsolated.lean",
+      "stage": 5,
+      "sha256": "d6da1d887a52aea9909240e3415b6675d253871a796738e830987dab746763eb",
+      "imports": [
+        "Init",
+        "ScalePrune"
+      ]
+    },
+    "ScaleJoint": {
+      "path": "normalization/omega-y/normalization/lean/ScaleJoint.lean",
+      "stage": 5,
+      "sha256": "c5a8bae9969d8433bc9ff7e0502ca83cfc05ed47ce031a735f2457dd7c4392b9",
+      "imports": [
+        "Init",
+        "ScalePlainDone"
+      ]
+    },
+    "ScaleKeepLock": {
+      "path": "normalization/omega-y/normalization/lean/ScaleKeepLock.lean",
+      "stage": 5,
+      "sha256": "405e3aaf21dbd0b0de87e19689ab01b32afb3ff45b3e4e64ab7179b76ec90ffd",
+      "imports": [
+        "Init",
+        "ScaleOldLock"
+      ]
+    },
+    "ScaleKeeper": {
+      "path": "normalization/omega-y/normalization/lean/ScaleKeeper.lean",
+      "stage": 5,
+      "sha256": "a5ffe427fe9e54e84b86f48e1cde09d0ce73a4aaee774566144f9eb89ee4d0f3",
+      "imports": [
+        "Init",
+        "ScaleSupport"
+      ]
+    },
+    "ScaleLabelOrder": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLabelOrder.lean",
+      "stage": 5,
+      "sha256": "a232efc6366d338b49a47353ee8a7f630eb894fb61a783bc3cb1b449a7652214",
+      "imports": [
+        "Init",
+        "ScaleSpliceFunds"
+      ]
+    },
+    "ScaleLastGap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLastGap.lean",
+      "stage": 5,
+      "sha256": "c1c7885b9a5acb470bc170bde6e2bf954dd134af96a8af41f64ff12610a4d728",
+      "imports": [
+        "Init",
+        "ScaleMiddle"
+      ]
+    },
+    "ScaleLastSides": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLastSides.lean",
+      "stage": 5,
+      "sha256": "2ad4f35803f1fd91555195b55077de5158a93ea14c1e7400e34294a5d05f8dc4",
+      "imports": [
+        "Init",
+        "ScaleLastGap"
+      ]
+    },
+    "ScaleLateChild": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLateChild.lean",
+      "stage": 5,
+      "sha256": "ca9195af60b4348ebcf9ccb7f11f2f1d629a61b40af1e997358c199e6feb34d2",
+      "imports": [
+        "Init",
+        "ScaleAfterHead"
+      ]
+    },
+    "ScaleLeftPart": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLeftPart.lean",
+      "stage": 5,
+      "sha256": "ff967e27584731505cd7bc77df3237b3602638b9fd85e76817a51ada73079c54",
+      "imports": [
+        "Init",
+        "ScaleFront"
+      ]
+    },
+    "ScaleLevels": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLevels.lean",
+      "stage": 5,
+      "sha256": "e24c8c9cb5ae83d5741d0517bfde19feddc993b8a29a86368035571c355dbe67",
+      "imports": [
+        "Init",
+        "ScaleHeight"
+      ]
+    },
+    "ScaleLift": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLift.lean",
+      "stage": 5,
+      "sha256": "6de15803ada0db5bc2db89ff3bd9a975bb7d541800551604a0225d78b356f417",
+      "imports": [
+        "Init",
+        "ScaleRebase"
+      ]
+    },
+    "ScaleLine": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLine.lean",
+      "stage": 5,
+      "sha256": "464117219744c888467d6f38a11172368276555185dd731e3c052d0fd4aab3ab",
+      "imports": [
+        "Init",
+        "ScaleGreatest"
+      ]
+    },
+    "ScaleLineage": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLineage.lean",
+      "stage": 5,
+      "sha256": "8b918c35dfcfffe6518f704b9eaf7996076edd89d0773934cab1088b9533427e",
+      "imports": [
+        "Init",
+        "ScaleFixedLast"
+      ]
+    },
+    "ScaleLip": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLip.lean",
+      "stage": 5,
+      "sha256": "3f8c4b86c2e94cb5a31c5354e2547f6df6d5c18620b71d7129b820b9d0d2b182",
+      "imports": [
+        "Init",
+        "ScaleInterval"
+      ]
+    },
+    "ScaleLocal": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLocal.lean",
+      "stage": 5,
+      "sha256": "7392b1f5c45d6fe7a7fcdbe0df70b234656d88c91a1885769bd743f333129d42",
+      "imports": [
+        "Init",
+        "ScaleShortest"
+      ]
+    },
+    "ScaleLowMap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLowMap.lean",
+      "stage": 5,
+      "sha256": "4576e7af3810a34e9fc977fbdf29313a2abfdfe9b0718b4f728f7d2b3a3a85a2",
+      "imports": [
+        "Init",
+        "ScaleBridge"
+      ]
+    },
+    "ScaleLower": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLower.lean",
+      "stage": 5,
+      "sha256": "732b79f8ef11b665b6b59f268394c1619caa83341d7e2c0c9e000cf3a6d5b141",
+      "imports": [
+        "Init",
+        "ScaleLowMap"
+      ]
+    },
+    "ScaleLowerAfter": {
+      "path": "normalization/omega-y/normalization/lean/ScaleLowerAfter.lean",
+      "stage": 5,
+      "sha256": "032a01234de71e9a4a174154e5638533a3562d2e4e1cec8ed067a9a600094107",
+      "imports": [
+        "Init",
+        "ScalePropagate"
+      ]
+    },
+    "ScaleMarkMap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMarkMap.lean",
+      "stage": 5,
+      "sha256": "c6e85ca965b51e1357c4505112269b4706aa1f7c6bd6249aa4cfbcdb17a4aaf0",
+      "imports": [
+        "Init",
+        "ScaleProxy"
+      ]
+    },
+    "ScaleMarked": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMarked.lean",
+      "stage": 5,
+      "sha256": "24ccf1a9ae0370d4496c6c2b4f00e0ea35fefc161a79d387fa1343d1c6b8d3d2",
+      "imports": [
+        "Init",
+        "ScaleZero"
+      ]
+    },
+    "ScaleMiddle": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMiddle.lean",
+      "stage": 5,
+      "sha256": "bc460dcde5fd6e08889b6fed351a8e1bed4d0ff3f34c678bac7cf04b6739f255",
+      "imports": [
+        "Init",
+        "ScaleFixedPre"
+      ]
+    },
+    "ScaleMismatch": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMismatch.lean",
+      "stage": 5,
+      "sha256": "45ac7f0b5c3501b48a923d0b133e73d9bb61e70bb63ebdc6380c01e5be297365",
+      "imports": [
+        "Init",
+        "ScaleFilled"
+      ]
+    },
+    "ScaleMixed": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMixed.lean",
+      "stage": 5,
+      "sha256": "98fd139da2648bdc0ee48998137160110ba8dacb67aeb4d887c43d3319ac8b1d",
+      "imports": [
+        "Init",
+        "ScaleErase"
+      ]
+    },
+    "ScaleMoveFunds": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMoveFunds.lean",
+      "stage": 5,
+      "sha256": "f43e524194a7541dda10b6ff72eb68d6a2651580c69d77f2fd6f479304cc3af9",
+      "imports": [
+        "Init",
+        "ScaleReindex"
+      ]
+    },
+    "ScaleMovedMark": {
+      "path": "normalization/omega-y/normalization/lean/ScaleMovedMark.lean",
+      "stage": 5,
+      "sha256": "79d1f84d805de87e8f8ddac0b37d0001713945a59e36b7e38aeb8fb040e6d091",
+      "imports": [
+        "Init",
+        "ScaleInsideMark"
+      ]
+    },
+    "ScaleNeighbor": {
+      "path": "normalization/omega-y/normalization/lean/ScaleNeighbor.lean",
+      "stage": 5,
+      "sha256": "f487a9e114cbd577467cdd2fad1360d23cde3b099ccd3ed56430a7ae4b9480fb",
+      "imports": [
+        "Init",
+        "ScaleAssembly"
+      ]
+    },
+    "ScaleNormalization": {
+      "path": "normalization/omega-y/normalization/lean/ScaleNormalization.lean",
+      "stage": 5,
+      "sha256": "494666a5070dc2a0a73ea162007c33e4fd374c7cc31198fc2cb2dd691aef0cf5",
+      "imports": [
+        "Init",
+        "ScaleAlgoRun"
+      ]
+    },
+    "ScaleOldAtCut": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOldAtCut.lean",
+      "stage": 5,
+      "sha256": "973a8c7e98a009a7f1439532b6a8525722b32bbf3641d66b418cb0c5cbab0682",
+      "imports": [
+        "Init",
+        "ScaleAtClone"
+      ]
+    },
+    "ScaleOldGap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOldGap.lean",
+      "stage": 5,
+      "sha256": "c8a14491d4a029375f091e63ec0bf3cdd7647e1aa3b4105331caedbc4d9461d2",
+      "imports": [
+        "Init",
+        "ScaleBranchLow"
+      ]
+    },
+    "ScaleOldLock": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOldLock.lean",
+      "stage": 5,
+      "sha256": "54f2dbf13fc9426226bf2b77bdcaa77dca2f4cef3ebe6fea754dcea58a4abcaf",
+      "imports": [
+        "Init",
+        "ScaleExtraLeaf"
+      ]
+    },
+    "ScaleOrderedMove": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOrderedMove.lean",
+      "stage": 5,
+      "sha256": "d8bef3ee257fdfb0c4f82011a061e3f3f7494bb24f36b16c205bf40ec9a1bc51",
+      "imports": [
+        "Init",
+        "ScaleProjection"
+      ]
+    },
+    "ScaleOrigins": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOrigins.lean",
+      "stage": 5,
+      "sha256": "980e88fbe39a9c3a0eedfc3f052568da2cf87a83ea537658bcb05d5b7ad38d1c",
+      "imports": [
+        "Init",
+        "ScaleRoutes"
+      ]
+    },
+    "ScaleOuterCycle": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOuterCycle.lean",
+      "stage": 5,
+      "sha256": "1659406729ea636c6f98b621814128d9df0e624e02f3f9266643c73472642d75",
+      "imports": [
+        "Init",
+        "ScaleOuterMap"
+      ]
+    },
+    "ScaleOuterMap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleOuterMap.lean",
+      "stage": 5,
+      "sha256": "de3c3dea55c7c1213a86ac06e1ebce73afa150f5807d64d594fd451d60ad1253",
+      "imports": [
+        "Init",
+        "ScaleRoundCut"
+      ]
+    },
+    "ScalePair": {
+      "path": "normalization/omega-y/normalization/lean/ScalePair.lean",
+      "stage": 5,
+      "sha256": "f75ec43c93c752f32c1bf7919157f6209879fe71871e06ac63936d294c1b99d2",
+      "imports": [
+        "Init",
+        "ScaleDuplicate",
+        "ScaleSwap"
+      ]
+    },
+    "ScalePairRows": {
+      "path": "normalization/omega-y/normalization/lean/ScalePairRows.lean",
+      "stage": 5,
+      "sha256": "01789ac8f83e51f0a55d7ba47704315dba1d00bbaf67bb8b8325408b0b7a0298",
+      "imports": [
+        "Init",
+        "ScaleAfter"
+      ]
+    },
+    "ScaleParallel": {
+      "path": "normalization/omega-y/normalization/lean/ScaleParallel.lean",
+      "stage": 5,
+      "sha256": "1843f99221795f680199e40379d835e4e2ec15c8878e6f6fc64f8d07267fbf88",
+      "imports": [
+        "Init",
+        "ScaleIsolated",
+        "Parallel"
+      ]
+    },
+    "ScalePassShift": {
+      "path": "normalization/omega-y/normalization/lean/ScalePassShift.lean",
+      "stage": 5,
+      "sha256": "3e1ea76d8882f01eb2713255eb5226ffb84bec390e2c4bc0a75100b06922d378",
+      "imports": [
+        "Init",
+        "ScaleCloneRows"
+      ]
+    },
+    "ScalePaste": {
+      "path": "normalization/omega-y/normalization/lean/ScalePaste.lean",
+      "stage": 5,
+      "sha256": "98348855965a356c9749dfa0bd1428c6182c581b18c1028dc993c44215a7899a",
+      "imports": [
+        "Init",
+        "ScaleAccept"
+      ]
+    },
+    "ScalePayEarly": {
+      "path": "normalization/omega-y/normalization/lean/ScalePayEarly.lean",
+      "stage": 5,
+      "sha256": "d76440e5f1a6c3869669cb663e0804535586f2c4742be58aceaa83cf3cb8927b",
+      "imports": [
+        "Init",
+        "ScaleMoveFunds"
+      ]
+    },
+    "ScalePerColumn": {
+      "path": "normalization/omega-y/normalization/lean/ScalePerColumn.lean",
+      "stage": 5,
+      "sha256": "598b2f09cf5aef012fd07e6cc55076c1dc004749cac8bc233d3d161881879f54",
+      "imports": [
+        "Init",
+        "ScaleSegmentTag"
+      ]
+    },
+    "ScalePick": {
+      "path": "normalization/omega-y/normalization/lean/ScalePick.lean",
+      "stage": 5,
+      "sha256": "f93dfe7d24fa625a4d36bcabc8e319d3d0749541af31dee35da07899ae4326f8",
+      "imports": [
+        "Init",
+        "ScaleSplitUse"
+      ]
+    },
+    "ScalePickBounds": {
+      "path": "normalization/omega-y/normalization/lean/ScalePickBounds.lean",
+      "stage": 5,
+      "sha256": "219add9de6b57e6df43e6cad5f28484ec947461daca670559814298592f2b68c",
+      "imports": [
+        "Init",
+        "ScalePick"
+      ]
+    },
+    "ScalePin": {
+      "path": "normalization/omega-y/normalization/lean/ScalePin.lean",
+      "stage": 5,
+      "sha256": "b873e7d2a3631f4a5334f86125e70945d2571a23c1fcc2a7ea9913579d0b8f88",
+      "imports": [
+        "Init",
+        "ScaleGlue"
+      ]
+    },
+    "ScalePinned": {
+      "path": "normalization/omega-y/normalization/lean/ScalePinned.lean",
+      "stage": 5,
+      "sha256": "f6f634991a91b7bc2a4aa725c737e09cbca197dfae61141bc1c47010ac377c29",
+      "imports": [
+        "Init",
+        "ScaleCloneCap"
+      ]
+    },
+    "ScalePivot": {
+      "path": "normalization/omega-y/normalization/lean/ScalePivot.lean",
+      "stage": 5,
+      "sha256": "bb35f244154cc302a20a7574a0409e201d87db5ea1d6153e4697fbaa85ae294b",
+      "imports": [
+        "Init",
+        "ScaleLip"
+      ]
+    },
+    "ScalePlain": {
+      "path": "normalization/omega-y/normalization/lean/ScalePlain.lean",
+      "stage": 5,
+      "sha256": "43fb0fda907d165509b38a0dde1fa9ad9c6c48bb8fed319762d1c3264133b5e5",
+      "imports": [
+        "Init",
+        "ScaleRetain"
+      ]
+    },
+    "ScalePlainDone": {
+      "path": "normalization/omega-y/normalization/lean/ScalePlainDone.lean",
+      "stage": 5,
+      "sha256": "7f3621ff5661cfbfcd8e38bd0c5140aef4fa6268e88f3e8710dd8d0e5113a038",
+      "imports": [
+        "Init",
+        "ScaleReplaceSat"
+      ]
+    },
+    "ScalePool": {
+      "path": "normalization/omega-y/normalization/lean/ScalePool.lean",
+      "stage": 5,
+      "sha256": "8670bff8428bcdd4b1560f473b6fd247f403e4333c9c9af915dfa2fc63696a0d",
+      "imports": [
+        "Init",
+        "ScaleBoundHeight"
+      ]
+    },
+    "ScalePower": {
+      "path": "normalization/omega-y/normalization/lean/ScalePower.lean",
+      "stage": 5,
+      "sha256": "1c75d52aeaac495c0deb8bac519fd9050eba6237c78ea93d2723ef6d42bf0c34",
+      "imports": [
+        "Init",
+        "ScaleUpper"
+      ]
+    },
+    "ScalePressure": {
+      "path": "normalization/omega-y/normalization/lean/ScalePressure.lean",
+      "stage": 5,
+      "sha256": "8d0c6f2a5ec7b12dc125d40d477bb8d51474b415729589db7b76566d2935d897",
+      "imports": [
+        "Init",
+        "ScaleDeep"
+      ]
+    },
+    "ScalePrevEdges": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrevEdges.lean",
+      "stage": 5,
+      "sha256": "0433a120e1d62154146a78f9776e4a1cef3d8315152620e9ae22add6f0ab2d86",
+      "imports": [
+        "Init",
+        "ScalePrevTree"
+      ]
+    },
+    "ScalePrevTall": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrevTall.lean",
+      "stage": 5,
+      "sha256": "3255aaadbe929729775d662b9d8feabf88abe05e3cc7d5ce9f02a8911373aaf7",
+      "imports": [
+        "Init",
+        "ScalePrevEdges"
+      ]
+    },
+    "ScalePrevTree": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrevTree.lean",
+      "stage": 5,
+      "sha256": "7c5efdbb9a813efa51c82f6e70ed254697019f37c52288cd77a2a60cc02c8a84",
+      "imports": [
+        "Init",
+        "ScaleOrigins"
+      ]
+    },
+    "ScalePrice": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrice.lean",
+      "stage": 5,
+      "sha256": "1531ecdddc96564c8b60c9c3dd4f887a10365bba374880eacb0d9c84f7592bdf",
+      "imports": [
+        "Init",
+        "ScaleRenewed"
+      ]
+    },
+    "ScaleProbe": {
+      "path": "normalization/omega-y/normalization/lean/ScaleProbe.lean",
+      "stage": 5,
+      "sha256": "dcf5eafcd5fe8ef492b9be84c12db3a9f65dbaa009fde320468970a0351906ac",
+      "imports": [
+        "Init",
+        "ScaleMixed"
+      ]
+    },
+    "ScaleProjected": {
+      "path": "normalization/omega-y/normalization/lean/ScaleProjected.lean",
+      "stage": 5,
+      "sha256": "148c3aea1927aebd2acde4cd245741297bbde565b51890293a6a569fcbfdff8a",
+      "imports": [
+        "Init",
+        "ScaleLabelOrder"
+      ]
+    },
+    "ScaleProjection": {
+      "path": "normalization/omega-y/normalization/lean/ScaleProjection.lean",
+      "stage": 5,
+      "sha256": "85fc839807cdf7cf3ba986d0592aa315ccb0b95e8077065f10f38bfcb6b5dcde",
+      "imports": [
+        "Init",
+        "ScaleWindow"
+      ]
+    },
+    "ScalePropagate": {
+      "path": "normalization/omega-y/normalization/lean/ScalePropagate.lean",
+      "stage": 5,
+      "sha256": "446157bf28ec486fd1cadd8fbf8b28c60a0346278727e038253b70874a644473",
+      "imports": [
+        "Init",
+        "ScaleWeakening"
+      ]
+    },
+    "ScaleProvision": {
+      "path": "normalization/omega-y/normalization/lean/ScaleProvision.lean",
+      "stage": 5,
+      "sha256": "b72efc1d8d7dc35da6546e3bf0ef88c6e79b3c86acabf65de35ae6333bdd7e12",
+      "imports": [
+        "Init",
+        "ScaleAdopt"
+      ]
+    },
+    "ScaleProxy": {
+      "path": "normalization/omega-y/normalization/lean/ScaleProxy.lean",
+      "stage": 5,
+      "sha256": "f37266286225ca2f650e10386e65fd795d93c87f3d7b6c4975134fbf87404428",
+      "imports": [
+        "Init",
+        "ScaleParallel"
+      ]
+    },
+    "ScalePrune": {
+      "path": "normalization/omega-y/normalization/lean/ScalePrune.lean",
+      "stage": 5,
+      "sha256": "4e3c22c9f8365740cc79a81a3a3a367332f76298fa162f3a7be1e176e269df1f",
+      "imports": [
+        "Init",
+        "ScaleAlert"
+      ]
+    },
+    "ScaleRearFunds": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRearFunds.lean",
+      "stage": 5,
+      "sha256": "d2132a631a8a9086975d978137c459a806dbe5cf0c1eafa93d53823e8db040cf",
+      "imports": [
+        "Init",
+        "ScaleSplitPayment"
+      ]
+    },
+    "ScaleRebase": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRebase.lean",
+      "stage": 5,
+      "sha256": "60d830a556dd0396e49b806929adb69ec62df9d0bafffc4ab5e9f64d2849ec4b",
+      "imports": [
+        "Init",
+        "ScaleLine"
+      ]
+    },
+    "ScaleRedirect": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRedirect.lean",
+      "stage": 5,
+      "sha256": "ee914e9d6b5a59e3807e35a63077f627c0987864b27dee3efa8fd99fcff076f1",
+      "imports": [
+        "Init",
+        "ScaleRearFunds"
+      ]
+    },
+    "ScaleReindex": {
+      "path": "normalization/omega-y/normalization/lean/ScaleReindex.lean",
+      "stage": 5,
+      "sha256": "e2d8d77f62f13764192e556e6d2cb9e6de377186584504b3f69373b3e354c507",
+      "imports": [
+        "Init",
+        "ScaleForest"
+      ]
+    },
+    "ScaleRemedy": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRemedy.lean",
+      "stage": 5,
+      "sha256": "a88306615fed27320e86dfe0e649278a20ba9a5db75755487daa4982ea411450",
+      "imports": [
+        "Init",
+        "ScaleSplitControl"
+      ]
+    },
+    "ScaleRenewed": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRenewed.lean",
+      "stage": 5,
+      "sha256": "cdc11212a5b2256cad0aca0bf1c78f74485c7976bae8dabac8031eae00dcc898",
+      "imports": [
+        "Init",
+        "ScaleBarrier"
+      ]
+    },
+    "ScaleRepeat": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRepeat.lean",
+      "stage": 5,
+      "sha256": "1017d3f6bdebc53db12bf372dbe747bac591e065bb36884c3db81d161ec1dbf6",
+      "imports": [
+        "Init",
+        "ScalePower"
+      ]
+    },
+    "ScaleReplaceSat": {
+      "path": "normalization/omega-y/normalization/lean/ScaleReplaceSat.lean",
+      "stage": 5,
+      "sha256": "919ea1a721cf0d615481acc56a91b7989c07d445f6b5ad9a3332cbfe31f8d489",
+      "imports": [
+        "Init",
+        "ScaleSpliceProxy"
+      ]
+    },
+    "ScaleRetain": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRetain.lean",
+      "stage": 5,
+      "sha256": "985b8074e921808c3afb7746d6abd75b819498c193a88d7e4dfc6b73c0f46d4e",
+      "imports": [
+        "Init",
+        "ScaleCredit"
+      ]
+    },
+    "ScaleRewrite": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRewrite.lean",
+      "stage": 5,
+      "sha256": "a82acc6b477147c9cce62c4f1b7705639b424f1b9e7a0357d3dc861ee2e6b01e",
+      "imports": [
+        "Init",
+        "ScaleSpace"
+      ]
+    },
+    "ScaleRisk": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRisk.lean",
+      "stage": 5,
+      "sha256": "beece5fb556b638856fce382635b523e4a6d3b87dc43ac0470a55534fb05ac93",
+      "imports": [
+        "Init",
+        "ScalePaste"
+      ]
+    },
+    "ScaleRobust": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRobust.lean",
+      "stage": 5,
+      "sha256": "90b0bc9f831f1f4e89b4d89c1fd489ed3a69d72e007cae275f3bbda5de720e70",
+      "imports": [
+        "Init",
+        "ScaleSaturated"
+      ]
+    },
+    "ScaleRoof": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRoof.lean",
+      "stage": 5,
+      "sha256": "74d071a36800b26b91b8181bc79a17872e8ecf2acbb622a2ce01b1461687b3bf",
+      "imports": [
+        "Init",
+        "ScaleGuard"
+      ]
+    },
+    "ScaleRoundCut": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRoundCut.lean",
+      "stage": 5,
+      "sha256": "da5bd9f6d7faee1cc93ec76fa6d82f0041a3fffa3997bef45168904e7b3e304a",
+      "imports": [
+        "Init",
+        "ScaleAnchorSwap"
+      ]
+    },
+    "ScaleRoutes": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRoutes.lean",
+      "stage": 5,
+      "sha256": "d9a5fe0f1bbe864fb4828f28055dfc915ef90cbe139bf066df72cddd1ee1ee6d",
+      "imports": [
+        "Init",
+        "ScaleForwardMark"
+      ]
+    },
+    "ScaleRuns": {
+      "path": "normalization/omega-y/normalization/lean/ScaleRuns.lean",
+      "stage": 5,
+      "sha256": "05d9d9dc6f788bb4a8d9aeb00844fe46bb0b22536d4b8a7440adb32b02590a94",
+      "imports": [
+        "Init",
+        "ScaleTree"
+      ]
+    },
+    "ScaleSafeTail": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSafeTail.lean",
+      "stage": 5,
+      "sha256": "e5c02040fa5712cd1e0e91530dc6e67f18e49a742eec79fdb85743be044c94ad",
+      "imports": [
+        "Init",
+        "ScaleCrossMark"
+      ]
+    },
+    "ScaleSample": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSample.lean",
+      "stage": 5,
+      "sha256": "3ae8f318ea466ef8f2326f097fd214629fdb0aa9fdd868514ee4e06960ee2730",
+      "imports": [
+        "Init",
+        "ScaleExtended"
+      ]
+    },
+    "ScaleSaturated": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSaturated.lean",
+      "stage": 5,
+      "sha256": "49813b641126b2af5adfed43f1207854bb017edb672a746941270f8077c7ad36",
+      "imports": [
+        "Init",
+        "ScalePressure"
+      ]
+    },
+    "ScaleScene": {
+      "path": "normalization/omega-y/normalization/lean/ScaleScene.lean",
+      "stage": 5,
+      "sha256": "65aa5661f68ef5f6b3d9d2623a0371e4099fc89e37206eaf1f5431c8b8305927",
+      "imports": [
+        "Init",
+        "ScalePairRows"
+      ]
+    },
+    "ScaleScore": {
+      "path": "normalization/omega-y/normalization/lean/ScaleScore.lean",
+      "stage": 5,
+      "sha256": "a1d3566ea4f27900afb25ce9cab31e4979bbaa1c6124621e79515ef30720a2a5",
+      "imports": [
+        "Init",
+        "ScaleBar"
+      ]
+    },
+    "ScaleSeamBound": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSeamBound.lean",
+      "stage": 5,
+      "sha256": "580040288df1bed2289ca1d67f913def9ce9ff44b3429afc5f8a79b915441b6e",
+      "imports": [
+        "Init",
+        "ScalePinned"
+      ]
+    },
+    "ScaleSeamRows": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSeamRows.lean",
+      "stage": 5,
+      "sha256": "9da5ab756bbb58f862744fdc05f9e999e915e957cdc8f745041670985218b879",
+      "imports": [
+        "Init",
+        "ScaleMarked"
+      ]
+    },
+    "ScaleSegEnd": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSegEnd.lean",
+      "stage": 5,
+      "sha256": "788129384466de2ea29aaa67ab6df160d4c6a2306943f2687a51f513f7742581",
+      "imports": [
+        "Init",
+        "ScaleSegRows"
+      ]
+    },
+    "ScaleSegRows": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSegRows.lean",
+      "stage": 5,
+      "sha256": "ec8cbfb109b0964a36600d0562fb3037711b6d8a6f3c1248416dfc3bcfd8b7d8",
+      "imports": [
+        "Init",
+        "ScaleGapRows"
+      ]
+    },
+    "ScaleSegment": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSegment.lean",
+      "stage": 5,
+      "sha256": "ab8532203c554f0d8964ec8a7b2753fc451cca8fcefe03b0e6c49c37a6cbd5f4",
+      "imports": [
+        "Init",
+        "ScaleTailTags"
+      ]
+    },
+    "ScaleSegmentTag": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSegmentTag.lean",
+      "stage": 5,
+      "sha256": "2a779e474f41a7e0e2e0eaf813a11e4c396da3ad439cba47185588f10f2263cf",
+      "imports": [
+        "Init",
+        "ScaleSegEnd"
+      ]
+    },
+    "ScaleSelect": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSelect.lean",
+      "stage": 5,
+      "sha256": "0845bda43406dca068d1f28b4ca7343ef3bbf01eb49a1c34dba63066983a32d6",
+      "imports": [
+        "Init",
+        "ScaleStricter"
+      ]
+    },
+    "ScaleSeparate": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSeparate.lean",
+      "stage": 5,
+      "sha256": "b449b6b01316330cbc99e1e5608076452cc8e4d9620cbb3ae70d827cbaec73d9",
+      "imports": [
+        "Init",
+        "ScaleRuns"
+      ]
+    },
+    "ScaleShieldEnd": {
+      "path": "normalization/omega-y/normalization/lean/ScaleShieldEnd.lean",
+      "stage": 5,
+      "sha256": "731a5a0bb491e73520c4d54afe304d8eef84f05ea190299df5611c3029bba49f",
+      "imports": [
+        "Init",
+        "ScaleEarlyRoot"
+      ]
+    },
+    "ScaleShiftCover": {
+      "path": "normalization/omega-y/normalization/lean/ScaleShiftCover.lean",
+      "stage": 5,
+      "sha256": "5f2f7ba696d028d690814765d4922eefdaa13c0c6f74626279861a69fb2e515f",
+      "imports": [
+        "Init",
+        "ScaleApplyClone"
+      ]
+    },
+    "ScaleShiftPair": {
+      "path": "normalization/omega-y/normalization/lean/ScaleShiftPair.lean",
+      "stage": 5,
+      "sha256": "c00f2092f2b8e5af1d207f9ebdd034818d110557d41294181c298448200eb37e",
+      "imports": [
+        "Init",
+        "ScaleRewrite"
+      ]
+    },
+    "ScaleShortest": {
+      "path": "normalization/omega-y/normalization/lean/ScaleShortest.lean",
+      "stage": 5,
+      "sha256": "ef117ec7c34b773c59bcda04e6bd0bdbf3ca2bc3919edb049e9e728712eb047c",
+      "imports": [
+        "Init",
+        "ScaleFactor"
+      ]
+    },
+    "ScaleSibling": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSibling.lean",
+      "stage": 5,
+      "sha256": "a55c9cd4483fe50f54df75ad07a556925ec5fe4276c5fe1f897a5ea71e8cd201",
+      "imports": [
+        "Init",
+        "ScaleAbsorb"
+      ]
+    },
+    "ScaleSiblingFunds": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSiblingFunds.lean",
+      "stage": 5,
+      "sha256": "58c8abf11fc1d92349572d49b598e5d591fdd14f36e4531111d6941ec317a96b",
+      "imports": [
+        "Init",
+        "ScalePayEarly"
+      ]
+    },
+    "ScaleSlice": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSlice.lean",
+      "stage": 5,
+      "sha256": "fc1a17e66744d82131bf3c8f774080c7603697afa0d2395e2d0841b0406c76cc",
+      "imports": [
+        "Init",
+        "ScaleCrown"
+      ]
+    },
+    "ScaleSpace": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSpace.lean",
+      "stage": 5,
+      "sha256": "214f6381c06b17bb18daa610bbdd7d9993bdd1a04b8db9e4ec8b5473c830349a",
+      "imports": [
+        "Init",
+        "ScaleChildCases"
+      ]
+    },
+    "ScaleSpacer": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSpacer.lean",
+      "stage": 5,
+      "sha256": "245b4304ab800979eeaa436add17c8063ef5f2cbb492be01e8d027a2a7d9709a",
+      "imports": [
+        "Init",
+        "ScalePickBounds"
+      ]
+    },
+    "ScaleSplice": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplice.lean",
+      "stage": 5,
+      "sha256": "4ee47b2c4ebec853a473e965b76f1a1e0146139b27857ed04aea83b0298a0ead",
+      "imports": [
+        "Init",
+        "ScaleSeamBound"
+      ]
+    },
+    "ScaleSpliceFunds": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSpliceFunds.lean",
+      "stage": 5,
+      "sha256": "29cb875ad84915815fc048037dc684267994ada766cebba8ab0aa47615816d95",
+      "imports": [
+        "Init",
+        "ScaleLateChild"
+      ]
+    },
+    "ScaleSpliceProxy": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSpliceProxy.lean",
+      "stage": 5,
+      "sha256": "61d07bcffeecf5b8da315a76c2375b93714d178cd97aad77f93eae0762db3f73",
+      "imports": [
+        "Init",
+        "ScaleSplice"
+      ]
+    },
+    "ScaleSplitCapacity": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitCapacity.lean",
+      "stage": 5,
+      "sha256": "4392011ed2374f9a3de11bb66dd48fd62c02d0958906e1161b2f17d9dd51a686",
+      "imports": [
+        "Init",
+        "ScaleSiblingFunds"
+      ]
+    },
+    "ScaleSplitControl": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitControl.lean",
+      "stage": 5,
+      "sha256": "9c5b59c4435121699ae90a934ed1a3ee66b5b482368ba62be79b36a1a9f7288c",
+      "imports": [
+        "Init",
+        "ScaleClone"
+      ]
+    },
+    "ScaleSplitPayment": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitPayment.lean",
+      "stage": 5,
+      "sha256": "eb92fe666d712bfe74ffab7246c1dcef13fba7340c44fe64786b082f273355da",
+      "imports": [
+        "Init",
+        "ScaleSplitThreshold"
+      ]
+    },
+    "ScaleSplitRound": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitRound.lean",
+      "stage": 5,
+      "sha256": "3eceea13939e02c309089bc6ee69c674c55853684672b8564588b61c69a4ebb2",
+      "imports": [
+        "Init",
+        "ScaleSplitTrack"
+      ]
+    },
+    "ScaleSplitStrength": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitStrength.lean",
+      "stage": 5,
+      "sha256": "e34c7def971646e752866ef941f24aa6cd94d27789f31e96e50ef2e5551bf926",
+      "imports": [
+        "Init",
+        "ScaleOldGap"
+      ]
+    },
+    "ScaleSplitThreshold": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitThreshold.lean",
+      "stage": 5,
+      "sha256": "4551b1351bdbe348bfe56adb18982b805cadfc51270e6ed2ad41c238d70f6089",
+      "imports": [
+        "Init",
+        "ScaleSplitRound"
+      ]
+    },
+    "ScaleSplitTrack": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitTrack.lean",
+      "stage": 5,
+      "sha256": "84fdc24b166281d7666c34141b2ec0bdf4dd3540e7945ced19bded33631adbc5",
+      "imports": [
+        "Init",
+        "ScaleSplitCapacity"
+      ]
+    },
+    "ScaleSplitUse": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSplitUse.lean",
+      "stage": 5,
+      "sha256": "a588d011c4f41570df618fc290350f6ef4b8366ee97a7928579c538876e1020f",
+      "imports": [
+        "Init",
+        "ScaleStage"
+      ]
+    },
+    "ScaleStable": {
+      "path": "normalization/omega-y/normalization/lean/ScaleStable.lean",
+      "stage": 5,
+      "sha256": "fbe10c66995bc033452e179164b422536e691f386f552ee06c3d11a9213841f0",
+      "imports": [
+        "Init",
+        "ScaleProbe"
+      ]
+    },
+    "ScaleStage": {
+      "path": "normalization/omega-y/normalization/lean/ScaleStage.lean",
+      "stage": 5,
+      "sha256": "61b4465c7565040e22c790e113023de07fadd0b8e454cab3a8ed3e9145f7a798",
+      "imports": [
+        "Init",
+        "ScaleProvision"
+      ]
+    },
+    "ScaleStrength": {
+      "path": "normalization/omega-y/normalization/lean/ScaleStrength.lean",
+      "stage": 5,
+      "sha256": "3ccabb69a2b9c9ec80918a6d2ca2c1e9c2190ab8b17503ed4436633eef542a35",
+      "imports": [
+        "Init",
+        "ScaleShiftPair"
+      ]
+    },
+    "ScaleStricter": {
+      "path": "normalization/omega-y/normalization/lean/ScaleStricter.lean",
+      "stage": 5,
+      "sha256": "f32dd0f67f08302c090005e5092a8d85ea1cc982f2dbb78c7738954d965fc119",
+      "imports": [
+        "Init",
+        "ScaleLift"
+      ]
+    },
+    "ScaleSupply": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSupply.lean",
+      "stage": 5,
+      "sha256": "a39b5241fcdce00c0c9b697fa68dbdfa25048c68361181d1afbf36864fe85c13",
+      "imports": [
+        "Init",
+        "ScaleLower"
+      ]
+    },
+    "ScaleSupport": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSupport.lean",
+      "stage": 5,
+      "sha256": "c7b8b3bd3bfa5e7b03192ca6de03c017d36734154f258eddafd33db18f58ea71",
+      "imports": [
+        "Init",
+        "ScaleGrowing"
+      ]
+    },
+    "ScaleSwap": {
+      "path": "normalization/omega-y/normalization/lean/ScaleSwap.lean",
+      "stage": 5,
+      "sha256": "bcb679a8e976ce6eafec6ff74a185b77a529654b9825d9f01ef44d8fa33acb43",
+      "imports": [
+        "Init",
+        "ScaleTouch"
+      ]
+    },
+    "ScaleTailTags": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTailTags.lean",
+      "stage": 5,
+      "sha256": "a3104ada0e88b2c279e925f4d16cecd3011d3074ea394c7a54c4146d1407f35a",
+      "imports": [
+        "Init",
+        "ScaleMovedMark"
+      ]
+    },
+    "ScaleTall": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTall.lean",
+      "stage": 5,
+      "sha256": "eca8d1a6a4b7462955684fefb7de67483c8c2a90472dee435930e3331d11f88a",
+      "imports": [
+        "Init",
+        "ScaleOrderedMove"
+      ]
+    },
+    "ScaleTermination": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTermination.lean",
+      "stage": 5,
+      "sha256": "6bf974d92f95873d7a7b7be71ec9bdb5a9b180b77cf54abe0e26a8d30ae0c035",
+      "imports": [
+        "Init",
+        "ScaleKeepLock"
+      ]
+    },
+    "ScaleTouch": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTouch.lean",
+      "stage": 5,
+      "sha256": "a86c12e7b6dd8eca4aa0cdc2271701d0af33268375048154c1b77df3a351ecaf",
+      "imports": [
+        "Init",
+        "ScaleContext"
+      ]
+    },
+    "ScaleTraceCut": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTraceCut.lean",
+      "stage": 5,
+      "sha256": "dd4905c8608c6b7ed1cb4f0425ac4b0d877f3f86eaadc98339fef5625e23549b",
+      "imports": [
+        "Init",
+        "ScaleRepeat"
+      ]
+    },
+    "ScaleTracks": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTracks.lean",
+      "stage": 5,
+      "sha256": "a8768ab8440182ddf80a762a0dde6881b2c35adc0d543776343cc4c311af6efa",
+      "imports": [
+        "Init",
+        "ScaleGapOrigin"
+      ]
+    },
+    "ScaleTree": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTree.lean",
+      "stage": 5,
+      "sha256": "f39d180170351410bb0ba3930abf416d2e749b91f66659a941d0bacaa9fd1b79",
+      "imports": [
+        "Init",
+        "ScaleMismatch"
+      ]
+    },
+    "ScaleTrimmed": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTrimmed.lean",
+      "stage": 5,
+      "sha256": "8a94c30ab2fea8a14d6263e242805d3d13a855b5c2b697ec7dbf36fd5c8d1f07",
+      "imports": [
+        "Init",
+        "ScaleSplitStrength"
+      ]
+    },
+    "ScaleTwig": {
+      "path": "normalization/omega-y/normalization/lean/ScaleTwig.lean",
+      "stage": 5,
+      "sha256": "b9ac3e176872f67173747ea1207cc5d7837813ac7907890dec34111ac2a4e75a",
+      "imports": [
+        "Init",
+        "ScaleSpacer"
+      ]
+    },
+    "ScaleUniform": {
+      "path": "normalization/omega-y/normalization/lean/ScaleUniform.lean",
+      "stage": 5,
+      "sha256": "551582e100fe7a512a638e9bd477459091be9fb7155ad7a8e928cc876518a80c",
+      "imports": [
+        "Init",
+        "ScalePair"
+      ]
+    },
+    "ScaleUpper": {
+      "path": "normalization/omega-y/normalization/lean/ScaleUpper.lean",
+      "stage": 5,
+      "sha256": "5ee502baef6c94160308939b2fcf23dd40968f7dbef79e5fd81074030e714b5a",
+      "imports": [
+        "Init",
+        "ScaleOuterCycle"
+      ]
+    },
+    "ScaleWalk": {
+      "path": "normalization/omega-y/normalization/lean/ScaleWalk.lean",
+      "stage": 5,
+      "sha256": "6f629dfa1f86de655493f786320dc6babc0c535db9998852b3f2c92ef8c8150e",
+      "imports": [
+        "Init",
+        "ScaleScene"
+      ]
+    },
+    "ScaleWeakening": {
+      "path": "normalization/omega-y/normalization/lean/ScaleWeakening.lean",
+      "stage": 5,
+      "sha256": "f8f961148b3f75d82c52717c5fb6e2a223355b0bc632798d199c5672d476f6de",
+      "imports": [
+        "Init",
+        "ScaleMarkMap"
+      ]
+    },
+    "ScaleWindow": {
+      "path": "normalization/omega-y/normalization/lean/ScaleWindow.lean",
+      "stage": 5,
+      "sha256": "d267676a440b9da81c33ef2659631ac318694cfd3306a2caabf585d51fa28778",
+      "imports": [
+        "Init",
+        "ScaleRoof"
+      ]
+    },
+    "ScaleZero": {
+      "path": "normalization/omega-y/normalization/lean/ScaleZero.lean",
+      "stage": 5,
+      "sha256": "ed664691ed60d2f35b631f5e427feecc52a74f6fdf4a1aff3048a9425626fd28",
+      "imports": [
+        "Init",
+        "ScaleStrength"
       ]
     }
   },

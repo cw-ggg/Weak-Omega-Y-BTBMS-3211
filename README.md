@@ -1,8 +1,8 @@
 # 无提取弱岩浆 ω-Y、iBLP 030111 与 BTBMS 3211
 
-## iBLP 更新
+## 三个良序的关系
 
-在原有的普通 BTBMS `3211` 等式上，新增了原版 iBLP `030111` 的 [Lean 4 证明](Proof/R5TriFinal.lean#L46)。无提取弱岩浆 ω-Y 的全序型 <i>W</i> 同时等于这两个点的严格初段序型。
+[Lean 主定理](Proof/R5TriFinal.lean#L46)给出了三个良序的精确关系。无提取弱岩浆 ω-Y 的全序型 <i>W</i> 同时等于这两个点的严格初段序型。
 
 <p align="center">
   <picture>
@@ -16,6 +16,16 @@
 **定义与证明来源。** 无提取弱岩浆 ω-Y 采用 Phyrion 的[展开](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/Build.lean#L238-L268)和[生成规则](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/OmegaY/Expansion/LegalDynamics.lean#L200)。普通 BTBMS 见 test_alpha0 的[论文](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/paper/BTBMS_Independent_Reconstruction_20261027.pdf)和 zball-bz 的[标准域定义](https://github.com/zball-bz/btbms-formalization/blob/4f31c78af5b13e779a2a98c2e93db511be2ef83d/lean/BTBMS/Expansion.lean#L240-L247)。原版 iBLP 采用 HZY 的[图操作](https://github.com/hzyhhzy/laver-table-results/blob/d736642700645d84b608f9cf264a91f80889d543/iblp/030/lean/IBLP030.lean#L150-L164)和 zball-bz 的[秩函数](https://github.com/zball-bz/IBLP-PTO-Lean/blob/22a16f5008816ea8c52de9e37b3748202c3b0102/lean/dependencies/IBLPShift/Ranks.lean#L120)。 从有限树读回 iBLP 图的构造出自 [HZY 的论文](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/0d3409396b9cafe8cace3dc6cb18affa051ef520/research/ordinal-comparisons-20261226/papers/ard/IBLP.md)。[本文使用的特例与证明范围](TRIAD.md#证明来源与范围)列出了本仓库形式化的部分。
 
 [三域证明与来源](TRIAD.md) · [普通侧主定理](Proof/R5WEquality.lean#L10) · [普通侧证明导读](PROOF.md) · [构建说明](BUILD.md) · [上游来源](SOURCES.md)
+
+## zball 互译算法的部分形式化
+
+zball-bz 提出了[双向算法](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L137-L206)和[全域证明稿](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L1-L15)。这里用 Lean 独立实现并证明其中的外层递归和两个受限程序。**一般实头换算和长正纯链捷径的全域正确性仍待证明。**
+
+- 只使用最小双裸字母时，[准确范围](Proof/R5ZCantorQueryFirst.lean#L102)是两侧所有秩低于 ε<sub>ω</sub> 的标准项。
+- 允许最小实头构成任意有限深度的树时，[双向互逆、严格保序和逐项等秩](Proof/R5ZCantorSevenDomain.lean#L21-L66)恰好覆盖弱词 (1,2,4,7) 以下及其[普通侧对应点](Proof/R5ZCantorSeventh.lean#L14-L18)以下的全部标准项。这个程序已能处理[秩为 ε<sub>ω</sub> 的 (1,2,4,5)](Proof/R5ZCantorSevenLimit.lean#L72-L98)。
+- 另有基于 Phyrion 两项工作的[独立程序](Proof/R5ZLowEndpoint.lean#L33-L47)，覆盖普通 `311` 及以下，弱侧闭端点为 (1,3,4,2,5,8,10)。
+
+[互译程序、算例和全域条件](CONVERTER.md#全域还需证明什么) · [来源及版本](SOURCES.md) · [重建与审计](BUILD.md)
 
 ## 高位种子的双向互译
 

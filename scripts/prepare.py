@@ -15,7 +15,10 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / '.build'
 REPOS = BUILD / 'repos'
-LOCK = json.loads(Path(__file__).with_name("upstream-lock.json").read_text(encoding="utf-8"))
+LOCK_BYTES = Path(__file__).with_name("upstream-lock.json").read_bytes()
+if hashlib.sha256(LOCK_BYTES).hexdigest() != "b7fc4eb46703e8cf4e502ff33cd8228bdcd26bce85f0b335daec54c657373cbf":
+    sys.exit("upstream-lock.json SHA-256 不符")
+LOCK = json.loads(LOCK_BYTES)
 SOURCES = LOCK["snapshots"]
 
 

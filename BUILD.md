@@ -35,7 +35,7 @@ export MATHLIB="$PWD/.build/deps/.lake/packages/mathlib"
 export LIBS=$(IFS=:; libs=("$PWD"/.build/deps/.lake/packages/*/.lake/build/lib/lean/); echo "${libs[*]}")
 ```
 
-## 构建 4440 个模块
+## 构建 4755 个模块
 
 ```bash
 python3 -B scripts/build-upstream.py -j 4
@@ -43,7 +43,7 @@ python3 -B scripts/build-upstream.py -j 4
 
 脚本重新核验源码与导入图，只向 Lean 暴露当前输出和 `LIBS` 中的外部包。若仅缺 `Mathlib.SetTheory.Cardinal.Cofinality.Club`，脚本从 `MATHLIB` 补编并在输出中链接同版数学库的其余目录。请保持外库路径不变。内存不足时可降低 `-j`。
 
-输出目录 `.build/upstream/` 必须为空或尚不存在。成功时其中的 `upstream-modules.txt` 列出全部 4440 个模块。本地证明可使用 `"$PWD/.build/upstream:$LIBS"` 作为上游搜索路径。内核重放器位于 `.build/repos/ptopin/Replay.lean`。构建上游本身不执行本地证明审计或内核重放。
+输出目录 `.build/upstream/` 必须为空或尚不存在。成功时其中的 `upstream-modules.txt` 列出全部 4755 个模块。本地证明可使用 `"$PWD/.build/upstream:$LIBS"` 作为上游搜索路径。内核重放器位于 `.build/repos/ptopin/Replay.lean`。构建上游本身不执行本地证明审计或内核重放。
 
 如需先试编小样本，另用新目录，避免影响完整构建。
 
@@ -51,7 +51,7 @@ python3 -B scripts/build-upstream.py -j 4
 python3 -B scripts/build-upstream.py --target BTBMS.Expansion --out .build/sample -j 2
 ```
 
-## 复验三域等式、高位互译与展开
+## 复验三域等式、互译和展开
 
 在同一个终端中运行
 
@@ -59,15 +59,19 @@ python3 -B scripts/build-upstream.py --target BTBMS.Expansion --out .build/sampl
 python3 -B scripts/verify.py -j 4
 ```
 
-请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
+请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。新增的 1462 个本地模块还启用 `-DautoImplicit=false -s65536`。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
 
 | 检查 | 本版结果 |
 |---|---|
-| 本地严编 | 共 1602 个模块，包含原有的 699 个模块。82 个 `R5Tri` 模块给出三域等式、普通侧地址及辅助定理，247 个 `R5High` 模块证明逐项比较及高位种子的双向互译，30 个 `R5Point` 模块给出高位点的秩与展开，362 个 `R5Series`、21 个 `R5Translator` 和 161 个算术与分层模块给出种子之后的互译和统一程序 |
-| 公理审计 | 32,446 条记录，32,397 个不同声明，核对了 49 条重复记录。公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
-| 本地联合重放 | `Replay.lean` 重放 32,378 个安全声明。另有 19 个编译器生成的运行时助手，脚本逐名核对，它们全在证明闭包之外 |
-| 空环境重放 | [入口清单](scripts/verify.py)中的 1674 项合计 87,755 个类型和 83,223 个完整值，共享依赖只计一次，零跳过 |
+| 本地严编 | 3064 个模块。保留原版的 1602 个模块，新增 1462 个。113 个上游 `Scale` 模块只在上游编译 |
+| 公理审计 | 58,445 条记录，58,362 个不同声明，逐项核查 83 条重复记录。只用 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
+| 本地联合重放 | 原版用 `Replay.lean` 单独重放。全体由 [R5Joint](scripts/R5Joint.lean) 重放 58,343 个安全声明。逐名核对原有的 19 个编译器运行时助手，它们均在证明闭包外。新增模块没有此类助手 |
+| 空环境重放 | [原有的 1674 个主入口](scripts/verify.py)涵盖 87,755 个类型和 83,223 个完整值。另取新增的 1462 个本地模块和 113 个 `Scale` 模块中的全部声明作根，共 28,814 条记录、28,787 个不同名字。合并后重放 140,433 个类型、133,073 个值，零跳过 |
 
-审计与重放记录见 `.build/verify/`。`audit.log` 覆盖本地声明，`replay.log` 记录联合重放。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 起步，按类型、完整值和归纳结构追踪每个入口，核对重建结果。`closure.log` 给出逐根增量，`graph.tsv` 和 `records.tsv` 可追踪依赖及来源。`OmegaY.Canonical.growColumn.eq_def` 在上游有两份同型异证，闭包采用 `Locality` 的证明。检查器还在独立扩展中重放 `Fuel` 所需的两个额外依赖，核验其证明和类型。
+`.build/verify/` 中的 `audit.log`、`algebra-replay.log` 和 `replay.log` 分别记录公理审计、原有模块和全体本地模块的联合核验。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 开始，追踪类型、完整值及归纳结构。`closure.log` 记录原有入口的逐根增量与新增集合。`graph.tsv`、`modules.tsv` 和 `records.tsv` 给出依赖与来源。
+
+同名异证只接受两组。`OmegaY.Canonical.growColumn.eq_def` 在主闭包中取 `Locality` 的版本，`Fuel` 的版本单独补入两个依赖。`R5Z.Charge.dropHead.eq_2` 取 `R5ZChargeLabelWrite` 的版本，另验 `R5ZFirst` 的版本。核对每组的类型和限定私名替换后的证明项，再分别由内核检查原证明。
+
+[互译导读](CONVERTER.md)列出受限程序的准确范围、独立参考程序及全域定理的假设。新增声明全部经过核验，包括尚有数学前提的条件定理。
 
 [三域导读](TRIAD.md)说明高位种子、末添 2、4、5、6、7、8、9 的对应及其展开，并给出末添 8 后的双头路径、直接译码、非增指标代换与局部指数的覆盖范围。[统一入口](Proof/R5TranslatorUnified.lean#L15-L26)的两个函数、成功条件、双向互逆与保秩性都在 1674 项入口中。`R5TriAnchorSamples` 中的有限核算不承担一般等秩结论。

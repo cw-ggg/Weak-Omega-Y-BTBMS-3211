@@ -1,6 +1,50 @@
 import Lean
 -- MODULE_IMPORTS
 
+namespace ZAudit
+open Lean
+
+def grow := `OmegaY.Canonical.growColumn.eq_def
+def dropEq := `R5Z.Charge.dropHead.eq_2
+
+def variant (n : Name) : Option (Name × Name × List Name) :=
+  if n == grow then some (`OmegaY.Canonical.Fuel, `OmegaY.Canonical.Locality,
+    [`OmegaY.Canonical.growColumn.match_1.splitter, `OmegaY.Canonical.cellAt.match_1.splitter])
+  else if n == dropEq then some (`R5ZFirst, `R5ZChargeLabelWrite,
+    [`R5Z.Charge.dropHead.match_1.eq_2])
+  else none
+
+def auxName (m suffix : Name) := Name.append (.num (`_private ++ m) 0) suffix
+
+-- Compare the actual two records. The module index of a name need not own its selected value.
+def checkPair (a b : Name) (x y : ConstantInfo) : IO Unit := do
+  unless a != b && x.name == y.name && x.isTheorem && y.isTheorem &&
+      x.levelParams == y.levelParams && x.all == y.all && Expr.equal x.type y.type &&
+      !x.isUnsafe && !x.isPartial && !y.isUnsafe && !y.isPartial do
+    throw <| IO.userError s!"inconsistent duplicate {x.name} in {a} and {b}"
+  let v := x.value! true
+  let w := y.value! true
+  let some (p, q, names) := variant x.name | do
+    unless Expr.equal v w do throw <| IO.userError s!"different proof {x.name} in {a} and {b}"
+    return
+  unless ((a == p && b == q) || (a == q && b == p)) && !Expr.equal v w do
+    throw <| IO.userError s!"unexpected variant {x.name} in {a} and {b}"
+  let mut renamed := v
+  for suffix in names do
+    let src := auxName a suffix
+    let dst := auxName b suffix
+    unless v.getUsedConstantsAsSet.contains src && !v.getUsedConstantsAsSet.contains dst &&
+        w.getUsedConstantsAsSet.contains dst && !w.getUsedConstantsAsSet.contains src do
+      throw <| IO.userError s!"missing or mixed private constants {src} and {dst}"
+    renamed := renamed.replace fun e => match e with
+      | .const n us => if n == src then some (.const dst us) else none
+      | _ => none
+  unless Expr.equal renamed w do
+    throw <| IO.userError s!"wrong proof after private-name substitution {x.name} {a} -> {b}"
+
+end ZAudit
+
+set_option maxRecDepth 30000
 open Lean in
 run_elab do
   let env ← getEnv
@@ -16,10 +60,7 @@ run_elab do
       if ci.isUnsafe || ci.isAxiom then throwError "unexpected declaration {ci.name}"
       if ci.isPartial then IO.println s!"runtime {mod} {ci.name}"
       if let some (first, prev) := seen[ci.name]? then
-        unless first != mod && ci.isTheorem && prev.isTheorem &&
-            ci.levelParams == prev.levelParams && ci.all == prev.all &&
-            Expr.equal ci.type prev.type && Expr.equal (ci.value! true) (prev.value! true) do
-          throwError "inconsistent duplicate {ci.name} in {mod} and {first}"
+        ZAudit.checkPair first mod prev ci
         IO.println s!"duplicate {ci.name} {first} {mod}"
       else
         seen := seen.insert ci.name (mod, ci)

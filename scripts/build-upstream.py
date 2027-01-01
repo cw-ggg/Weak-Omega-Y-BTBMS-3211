@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核对并构建锁定的 4440 个上游模块。--check 只核对源码、外库版本清单及导入图。"""
+"""核对并构建锁定的 4755 个上游模块。--check 只核对源码、外库版本清单及导入图。"""
 import argparse
 import collections
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -22,6 +22,13 @@ EXTERNAL = {'Mathlib', 'ConstructibleUniverse', 'YesMetaZFC', 'Batteries', 'Aeso
             'Qq', 'ImportGraph', 'Plausible', 'ProofWidgets', 'LeanSearchClient', 'Cli'}
 
 
+def compile_flags(name, stage, options):
+    if stage == 5:
+        return ['-j2', '-s65536', '-DElab.async=false'] + options
+    limit = [] if name.startswith('BTBMS.') else ['-M6000']
+    return ['-j2', *limit, *options]
+
+
 def module_file(name, suffix):
     return Path(name.replace('.', '/') + suffix)
 
@@ -35,7 +42,7 @@ def read_source(path, row):
 
 def verify(args, lean, env, lock):
     modules = lock['modules']
-    if collections.Counter(r['stage'] for r in modules.values()) != {1: 3356, 2: 664, 3: 38, 4: 382}:
+    if collections.Counter(r['stage'] for r in modules.values()) != {1: 3356, 2: 664, 3: 38, 4: 382, 5: 315}:
         raise ValueError('各阶段模块计数不符')
     files, options = {}, {}
     for name, row in modules.items():
@@ -162,8 +169,8 @@ def build(args, lean, env, modules, files, options, graph, order):
             (work / src).parent.mkdir(parents=True, exist_ok=True)
             (work / src).write_bytes(read_source(files[name], modules[name]))
             dest.parent.mkdir(parents=True, exist_ok=True)
-            limit = [] if name.startswith('BTBMS.') else ['-M6000']
-            cmd = [lean, '-j2', *limit, *options[name], '-o', dest, src]
+            flags = compile_flags(name, modules[name]['stage'], options[name])
+            cmd = [lean, *flags, '-o', dest, src]
             proc = subprocess.run(cmd, cwd=work, env=env, stdout=subprocess.PIPE,
                                   stderr=subprocess.STDOUT, text=True)
             if (proc.returncode or not dest.is_file() or 'declaration uses `sorry`' in proc.stdout
