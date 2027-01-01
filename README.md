@@ -19,11 +19,14 @@
 
 ## zball 互译算法的部分形式化
 
-zball-bz 提出了[双向算法](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L137-L206)和[全域证明稿](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L1-L15)。这里用 Lean 独立实现并证明其中的外层递归、实头升层和三个受限程序。**一般实头换算和长正纯链捷径的全域正确性仍待证明。**
+zball-bz 提出了[双向算法](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L137-L206)和[全域证明稿](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L1-L15)。Lean 已把一般实头的双向换算[归约到稳定头](Proof/R5ZCantorLiftBridge.lean#L44)，也给出[只检查稳定头上有限计算的等价判据](Proof/R5ZCantorLiftCriterion.lean#L46)。**仍需证明一般稳定头的读写、递归换算满足判据，以及长正纯链捷径逐项等秩。**
 
+- [两位种子](Proof/R5ZCantorLiftCofinal.lean) (1,<i>k</i>+3) 在整个弱侧共尾，包含 (1,3)、(1,4)。在单树读写分支上，程序能双向处理全部种子，还允许在同一康托尔正规式中[混合不同高度的种子和已证低段的 ε 叶](Proof/R5ZCantorLiftLineGraph.lean)。
+- 按弱侧标准父词的字典序，[两套展开最早分歧于 (1,4)](Proof/R5ZYLiftPositionWeak.lean#L11)。复制两次时，1-Y 得 (1,3,9)，弱岩浆 ω-Y 得 (1,3,10)。弱侧此后[每条基本列子项都触发稳定头解析](Proof/R5ZYLiftPosition.lean#L59)。
 - 只使用最小双裸字母时，[准确范围](Proof/R5ZCantorQueryFirst.lean#L102)是两侧所有秩低于 ε<sub>ω</sub> 的标准项。
 - 允许最小实头构成任意有限深度的树时，[双向互逆、严格保序和逐项等秩](Proof/R5ZCantorSevenDomain.lean#L21-L66)恰好覆盖弱词 (1,2,4,7) 以下及其[普通侧对应点](Proof/R5ZCantorSeventh.lean#L14-L18)以下的全部标准项。这个程序已能处理[秩为 ε<sub>ω</sub> 的 (1,2,4,5)](Proof/R5ZCantorSevenLimit.lean#L72-L98)。
 - 允许前两枚实头时，[准确初段](Proof/R5ZSiteTwo.lean#L92-L129)延伸到 (1,2,4,7,7) 以下。进一步使用[实际的升层程序](Proof/R5ZCantorLiftRun.lean)，令 α 为这个端点的秩，则[所有秩低于 α 之后第一个 ε 数的标准项](Proof/R5ZCantorLiftNext.lean#L27-L69)都能双向互译，包含端点本身。这个覆盖结论对任意稳定头解析器都成立。
+- 允许任意多个 7 组成实头尾部，再接入首枚族外实头，[两个受限程序](Proof/R5ZSiteRun.lean)的准确截止分别为 (1,2,4,7,8) 和 (1,2,4,7,8,7)，均不含端点。
 - 另有基于 Phyrion 两项工作的[独立程序](Proof/R5ZLowEndpoint.lean#L33-L47)，覆盖普通 `311` 及以下，弱侧闭端点为 (1,3,4,2,5,8,10)。
 
 [互译程序、算例和全域条件](CONVERTER.md#全域还需证明什么) · [来源及版本](SOURCES.md) · [重建与审计](BUILD.md)

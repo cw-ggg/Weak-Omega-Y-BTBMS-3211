@@ -4,15 +4,38 @@
 
 ## 全域还需证明什么
 
-**完整算法的正确性仍未证明。** [外层定理](Proof/R5ZCantorHeadNative.lean#L23-L69)接受两个有限下标实头程序作为参数。一个实头是拆去孩子和普通尾以后留下的头部，支撑是其普通弱区实际用到的 ε 叶。每个输入支撑有限，下标可以有空档。[`Core` 和 `Undo`](Proof/R5ZCantorHeadCore.lean#L16-L36)要求以下三件事。
+**完整算法的正确性仍未证明。** 两个方向的程序各把一枚字母拆成树，去掉孩子和普通尾以后剩下实头。普通弱区中实际出现的 ε 叶构成支撑。下标可以有空档。升层在稳定实头上产生自返，此时[原程序](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/convert.cpp#L121-L182)转入 `resolve` 读树、换树、写回。换树时，偶头还可能调用实头程序。
 
-1. 弱侧每个有限下标实头都能译出普通实头，实际支撑逐个对应，并且程序严格保序。
-2. 从普通侧出发也满足同样的条件。
-3. 弱侧译出后再反译，得到原实头。
+[有限计算判据](Proof/R5ZCantorLiftCriterion.lean#L43-L61)将[完整实头定律](Proof/R5ZCantorHeadNative.lean#L32-L51)等价地改写为以下三个条件。这里量化所有普通支撑全为有限下标的稳定实头，预算可随输入变化。验证有限组样例不足以判定这个条件。
 
-从这三条出发，已由[有限下标实头的良序](Proof/R5ZHeadWF.lean)和[良序同构的唯一性](Proof/R5ZHeadNatural.lean)推出另一方向的还原以及重编号相容性。因此 `Laws` 下的 `graphY`、`graphBT` 对任意原始输入给出成功当且仅当两端标准且等秩，`acceptsY`、`acceptsBT` 确定定义域，`ordered` 给出严格保序。要用于 zball 的整个算法，还需对具体 `head`、`resolve` 和 `convertTip` 完成以上三条，包括内部递归、跨侧降层和收费反演。[作者对当前证明的说明](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/STATUS.md#L3-L13)也区分了往返测试和保秩性。
+1. 每一侧的每个这种输入都有一次预算足够的成功运行，输出为另一侧实头，实际支撑逐项按同下标换侧。
+2. 在同一侧取两个不同输入，任取两次成功运行，严格次序保持。两个预算可以不同。
+3. 每次从弱侧出发的成功运行都能找到一个反向预算，还原原头。
 
-## 已证明的三个严格初段
+[双向归纳](Proof/R5ZCantorLiftInduct.lean)把全部稳定头放在第零层。其余实头按升层后的实际调用深度加入。[任意有限下标实头都在某层](Proof/R5ZCantorLiftLevels.lean)。比较两项时，用两册分别合并排序后的[共同编号](Proof/R5ZLiftAcrossOrder.lean)传递每个高名的严格界，继而证明[目标确有原像](Proof/R5ZCantorLiftLand.lean)。这一步只要求候选本身的支撑、顺序和字母条件。它让反向装配和不同深度之间的比较能在同一归纳中完成。证明依据为 zball 的[升层与自返论证](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/full/template_self.md#L63-L119)。
+
+由此得到的[全域条件定理](Proof/R5ZCantorLiftBridge.lean#L44)和[外层定理](Proof/R5ZCantorHeadNative.lean#L49-L67)给出双向成功当且仅当两端标准且等秩，同时确定定义域并保证严格保序。仍待核查一般稳定头的满价和转交、偶头内部调用界以及普通侧多处改写的逆向恢复。
+
+## 共尾种子和两种展开的分歧
+
+对任意自然数 <i>k</i>，外部父号从 1 开始，第二列只含一个头。它的附高先放 <i>k</i> 列双裸，再放一列单裸。于是有
+
+**(1,<i>k</i>+3) ↔ (0)(1<sup>(2,2)<sup><i>k</i></sup>(2)</sup>)**。
+
+例如 (1,3) 对应 `(0)(1^(2))`，(1,4) 对应 `(0)(1^((2,2)(2)))`。[弱侧读树](Proof/R5ZStableScanYFamily.lean)、[普通侧读写](Proof/R5ZStableLineBT.lean)和[弱侧反读](Proof/R5ZStableLineY.lean)接入[实际森林换侧](Proof/R5ZCantorLiftLine.lean)。森林预算取 5，任意正的实头预算都足够。普通侧读写器在此只覆盖上述单树分支。整词程序包含标准性检查和反向复核，给出[双向执行、等秩、共尾性以及四位词的精确图](Proof/R5ZCantorLiftCofinal.lean#L20-L43)。
+
+[混合正规式定理](Proof/R5ZCantorLiftLineGraph.lean)允许各 ε 叶独立取自两位种子或下表第五行所覆盖的低段。只要输入标准且满足该叶条件，整词正逆换算、等秩和严格保序均有保证。共尾性允许任意高的输入，不能据此断言中间所有标准项都已覆盖。
+
+两个系统中的 Y 展开须分开计算。[按弱侧标准父词的字典序](Proof/R5ZYLiftPositionWeak.lean#L11)，最早分歧在 (1,4)。复制次数从零开始，[恰在 0、1 两次相同](Proof/R5ZYLiftPositionNative.lean#L71)。
+
+| 展开规则 | 复制两次的结果 | 结果按弱侧读出的字母 |
+|---|---|---|
+| 带提取和复制提升的 1-Y | (1,3,9) | `[4,9,23]` |
+| 无提取弱岩浆 ω-Y | (1,3,10) | `[4,9,24]` |
+
+弱侧复制次数至少为 2 时，[每个子项都进入稳定分支](Proof/R5ZYLiftPosition.lean#L59)。本版的局部读树器在第一个满价处[返回空结果](Proof/R5ZYLiftPosition.lean#L116)。[原程序的满价分支](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/read_y.cpp#L260-L351)另有相应处理。未由此推出原程序拒绝这些输入。
+
+## 已证明的五个严格初段
 
 一次双裸字母换算允许先把字母拆成树。限制整枚字母和限制树上的每个实头，得到的范围不同。
 
@@ -21,13 +44,16 @@
 | `Queries.first` | 两侧秩严格小于 ε<sub>ω</sub> 的标准项 | [与有限下标程序相同](Proof/R5ZCantorQueryFirst.lean#L102)，[等秩图](Proof/R5ZCantorLabels.lean) |
 | `Queries.Seven.program` | 标准弱词严格小于 (1,2,4,7)，普通标准表严格小于 `[[],00,11]` | [正向、反向、接受判据与保序](Proof/R5ZCantorSevenDomain.lean#L21-L66) |
 | `R5ZSiteTwo.program` | 标准弱词严格小于 (1,2,4,7,7)，普通标准表严格小于 `[[],00,11,11]` | [两方向、接受判据和严格序](Proof/R5ZSiteTwo.lean#L92-L165) |
+| `R5ZSiteRun.program` | 弱词严格小于 (1,2,4,7,8)，普通表严格小于 `[[],00,11,2]` | [任意非负次重复 7](Proof/R5ZSiteRunProgram.lean#L38) |
+| `R5ZSiteRun.Plus.program` | 弱词严格小于 (1,2,4,7,8,7)，普通表严格小于 `[[],00,11,2,11]` | [加入首个族外实头](Proof/R5ZSiteRun.lean#L56) |
 
-这里 `00` 和 `11` 分别表示父号为 0 和 1 的双裸列，按 Lean 的零基编号。第二行的两个端点由[独立字面证书](Proof/R5ZCantorSeventh.lean#L14-L18)配对，均被 `Seven.program` [拒绝](Proof/R5ZCantorSevenGraph.lean)。只允许最小实头仍可有[任意高的树](Proof/R5ZSiteMin.lean)。例如 (1,2,4,5) 已被第二个程序接受，它的秩[恰为 ε<sub>ω</sub>](Proof/R5ZCantorSevenLimit.lean#L72-L98)。
+这里 `00` 和 `11` 分别表示父号为 0 和 1 的双裸列，`2` 是父号为 2 的单裸列，按 Lean 的零基编号。各行均限标准输入。第二行的两个端点由[独立字面证书](Proof/R5ZCantorSeventh.lean#L14-L18)配对，均被 `Seven.program` [拒绝](Proof/R5ZCantorSevenGraph.lean)。只允许最小实头仍可有[任意高的树](Proof/R5ZSiteMin.lean)。例如 (1,2,4,5) 已被第二个程序接受，它的秩[恰为 ε<sub>ω</sub>](Proof/R5ZCantorSevenLimit.lean#L72-L98)。
 
 在[完成构建](BUILD.md)后，可将以下内容保存为 `Example.lean`，用 `LEAN_PATH="$PWD/.build/proof:$PWD/.build/upstream:$LIBS" lean Example.lean` 运行。
 
 ```lean
-import R5ZCantorLiftNext
+import R5ZCantorLiftLineGraph
+import R5ZYLiftPosition
 open R5Z.Cantor.Queries.Seven
 
 def back (x : List Nat) :=
@@ -48,11 +74,24 @@ def liftRound (x : List Nat) :=
 #eval liftRound [1,2,4,7,7]
 #eval liftRound [1,2,4,7,7,1]
 #eval liftRound [1,2,4,8]
+
+open R5Z.Cantor.Queries.LiftRun.Line
+
+def seedRound (x : List Nat) := (ordinaryOf x).bind weakOf
+
+#eval seedRound [1,3]
+#eval seedRound [1,4]
+#eval seedRound [1,16]
+#eval seedRound [1,5,2,6]
+#eval [[1,3,9],[1,3,10]].map weak.blocks
+#eval [[4,9,23],[4,9,24]].map (fun x => (R5ZStableScanY.read x).isNone)
 ```
 
 前两项返回含原词的 `some`，第三项返回 `none`。[最小实头上的一致性](Proof/R5ZCantorSevenHead.lean)还保证，任何一对在两端最小实头上给出正确值的头程序，接入同一外层后都会在第二个初段上得到相同答案。
 
-`liftRound` 执行两侧的升层程序，碰到需要单独解析的稳定头便返回 `none`。后三个成功例子展示了两枚旧端点及后继项的往返。最后一例 (1,2,4,8) 触发了这个人为选定的停止条件。
+`liftRound` 执行两侧的升层程序，碰到需要单独解析的稳定头便返回 `none`。前三次调用展示了两枚旧端点及后继项的往返。第四次输入 (1,2,4,8) 时触发了这个人为选定的停止条件。
+
+`seedRound` 的四项均返回含原词的 `some`。最后两项分别列出两个子项的字母和本版读树器的停止标记 `[true, true]`。
 
 ## 真实升层保证覆盖到哪里
 
@@ -60,11 +99,13 @@ def liftRound (x : List Nat) :=
 
 证明用到任意正规式的 ε 叶均不超过整项的秩。整项低于 β 时，每枚 ε 叶的秩至多为 α，因而每个字母都落在已证明的[前三枚实头树](Proof/R5ZCantorLiftTriple.lean)中。实头 [(4)](Proof/R5ZCantorLiftFirst.lean)、[(4,7)](Proof/R5ZCantorLiftSecond.lean) 和 [(4,7,7)](Proof/R5ZCantorLiftThird.lean) 都能在升层中处理，整个计算无需调用稳定头解析器。
 
+这个保证还可继续扩大。[第五行端点以下](Proof/R5ZSiteRun.lean#L19-L39)的双向换算对任意稳定头解析器成立。[逐次扩张](Proof/R5ZSiteSweepPlus.lean#L58)还给出无限递进的实头序列。[共同序号](Proof/R5ZSiteSweepRank.lean#L51)在两侧实头中取值遍历 ε<sub>0</sub> 以下。这是实头段内的序号，和输入原词的绝对秩要分开。
+
 ## 从实头到标准输入
 
 [双裸词判据](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L162-L227)要求字母有序、每一枚字母可用、支撑中每个 ε 叶的编码都严格小于整词。Lean 在[弱侧](Proof/R5ZYFirst.lean)和[普通侧](Proof/R5ZBTFirst.lean)证明了精确反读条件。[树的支撑和反向挂接](Proof/R5ZCantorSiteNative.lean)将整枚字母换算落实到实头和普通尾。共同表中的临时编号只需保持比较。回到原生项后，[双向的秩支配与单向还原](Proof/R5ZCantorQueryInverse.lean)才给出绝对等秩。
 
-[外层递归的路径界](Proof/R5ZCantorQueryPath.lean#L14-L55)来自每次实际支撑调用时最大字母重量的严格下降。弱侧用词长，普通侧用展开扫描长度。两侧都可取最大重量加一作为预算。[普通实头的升层递归](Proof/R5ZCantorClimbBT.lean#L20-L32)允许上层表示变长，改用可见列的权重和末位修正，直到遇见稳定头或没有子调用。弱侧用去掉普通区后保留的长度和末位标记。[两侧的下降定理](Proof/R5ZCantorLiftClimb.lean#L19-L68)证明非稳定实头的所有递归调用严格变小、有限下标保持，升层后在原侧反装一定恢复原头。换侧后的反装还需证明新词属于目标侧的升层值域。[弱侧无高名的例子](Proof/R5ZRaiseImageY.lean#L58)说明单独压名和共用名表时必须区分下标缺口。直接读有限下标时还要核实调用域，[同后缀的两个输入](Proof/R5ZCantorGuard.lean#L46)说明其必要性。
+[外层递归的路径界](Proof/R5ZCantorQueryPath.lean#L14-L55)来自每次实际支撑调用时最大字母重量的严格下降。弱侧用词长，普通侧用展开扫描长度。两侧都可取最大重量加一作为预算。[普通实头的升层递归](Proof/R5ZCantorClimbBT.lean#L20-L32)允许上层表示变长，改用可见列的权重和末位修正，直到遇见稳定头或没有子调用。弱侧用去掉普通区后保留的长度和末位标记。[两侧的下降定理](Proof/R5ZCantorLiftClimb.lean#L19-L68)证明非稳定实头的所有递归调用严格变小、有限下标保持，升层后在原侧反装一定恢复原头。换侧后的反装使用两侧的像判据，见[弱侧](Proof/R5ZLiftJointY.lean)、[普通侧](Proof/R5ZLiftJointBT.lean)和[目标原像的构造](Proof/R5ZCantorLiftLand.lean)。[弱侧无高名的例子](Proof/R5ZRaiseImageY.lean#L58)说明单独压名和共用名表时必须区分下标缺口。直接读有限下标时还要核实调用域，[同后缀的两个输入](Proof/R5ZCantorGuard.lean#L46)说明其必要性。
 
 [全词首败的收费定理](Proof/R5ZFeeActiveJoint.lean)涉及首次越界的位置。仅从第 2 列起检查越界时，即使满足对应的五项局部条件，[反例](Proof/R5ZFeeRelativeReject.lean#L28)也排除了将原结论逐字推广的做法。相关的[标准 ε 输入](Proof/R5ZFeeRelativeInput.lean#L58)能读回原词。这个反例限定了辅助引理的适用范围，尚未发现由此导致的标准输入错译。
 
