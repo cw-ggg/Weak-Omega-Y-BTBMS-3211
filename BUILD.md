@@ -59,14 +59,14 @@ python3 -B scripts/build-upstream.py --target BTBMS.Expansion --out .build/sampl
 python3 -B scripts/verify.py -j 4
 ```
 
-请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。新增的 2082 个本地模块还启用 `-DautoImplicit=false -s65536`。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
+请使用新的工作副本，或预先移走 `.build/proof/` 和 `.build/verify/` 中的旧产物。脚本按 [PROOF.sha256](PROOF.sha256) 逐份核对本地源码，用 `lean --deps-json --stdin` 检查直接导入，再使用 `-DElab.async=false -DwarningAsError=true` 重编。新增的 2198 个本地模块还启用 `-DautoImplicit=false -s65536`。已验证的输入只向 Lean 提供工具链、锁定的上游模块和外部库。
 
 | 检查 | 本版结果 |
 |---|---|
-| 本地严编 | 3684 个模块。以 1602 个模块为基线，互译部分共 2082 个，较上一版增加 447 个。113 个上游 `Scale` 模块只在上游编译 |
-| 公理审计 | 68,364 条记录，68,256 个不同声明，逐项核查 108 条重复记录。只用 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
-| 本地联合重放 | 原版用 `Replay.lean` 单独重放。全体由 [R5Joint](scripts/R5Joint.lean) 重放 68,237 个安全声明。逐名核对原有的 19 个编译器运行时助手，它们均在证明闭包外。新增模块没有此类助手 |
-| 空环境重放 | [原有的 1674 个主入口](scripts/verify.py)涵盖 87,755 个类型和 83,223 个完整值。另取新增的 2082 个本地模块和 113 个 `Scale` 模块中的全部声明作根，共 38,733 条记录、38,683 个不同名字。合并后重放 150,424 个类型、142,373 个值，零跳过 |
+| 本地严编 | 3800 个模块。以 1602 个模块为基线，互译部分共 2198 个，较上一版增加 116 个。113 个上游 `Scale` 模块只在上游编译 |
+| 公理审计 | 70,350 条记录，70,237 个不同声明，逐项核查 113 条重复记录。只用 `propext`、`Classical.choice`、`Quot.sound` 的子集 |
+| 本地联合重放 | 原版用 `Replay.lean` 单独重放。全体由 [R5Joint](scripts/R5Joint.lean) 重放 70,218 个安全声明。逐名核对原有的 19 个编译器运行时助手，它们均在证明闭包外。新增模块没有此类助手 |
+| 空环境重放 | [原有的 1674 个主入口](scripts/verify.py)涵盖 87,755 个类型和 83,223 个完整值。另取新增的 2198 个本地模块和 113 个 `Scale` 模块中的全部声明作根，共 40,719 条记录、40,664 个不同名字。合并后重放 153,394 个类型、145,195 个值，零跳过 |
 
 `.build/verify/` 中的 `audit.log`、`algebra-replay.log` 和 `replay.log` 分别记录公理审计、原有模块和全体本地模块的联合核验。[闭包检查](scripts/R5EqualityClosure.lean.in)从 `mkEmptyEnvironment 0` 开始，追踪类型、完整值及归纳结构。`closure.log` 记录原有入口的逐根增量与新增集合。`graph.tsv`、`modules.tsv` 和 `records.tsv` 给出依赖与来源。
 

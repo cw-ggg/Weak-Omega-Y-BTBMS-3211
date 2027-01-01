@@ -33,7 +33,24 @@
 | 带提取和复制提升的 1-Y | (1,3,9) | `[4,9,23]` |
 | 无提取弱岩浆 ω-Y | (1,3,10) | `[4,9,24]` |
 
-弱侧复制次数至少为 2 时，[每个子项都进入稳定分支](Proof/R5ZYLiftPosition.lean#L59)。本版的局部读树器在第一个满价处[返回空结果](Proof/R5ZYLiftPosition.lean#L116)。[原程序的满价分支](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/read_y.cpp#L260-L351)另有相应处理。未由此推出原程序拒绝这些输入。
+弱侧复制次数至少为 2 时，[每个子项都进入稳定分支](Proof/R5ZYLiftPosition.lean#L59)。只处理简单收费的局部读树器在第一个满价处[返回空结果](Proof/R5ZYLiftPosition.lean#L116)。[原程序的满价分支](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/cpp/src/read_y.cpp#L260-L351)另有相应处理。未由此推出原程序拒绝这些输入。
+
+## 复制提升附近的整词换算
+
+[同一程序](Proof/R5ZCantorLiftFullRun.lean)先尝试单树分支，再处理满价。下表两行左侧都按弱岩浆 ω-Y 读取，右侧用一基父号。每行正反向的实头预算取任意正数都足够。
+
+| 弱侧输入 | 普通 BTBMS | 末笔 |
+|---|---|---|
+| (1,3,9) | `(0)(1^(2,2),1)` | 裸头 |
+| (1,3,10) | `(0)(1^(2,2),1^(2))` | 附一列单裸 |
+
+两端的[分支选择](Proof/R5ZCantorLiftFullPort.lean)、[满价换树](Proof/R5ZCantorLiftFullHead.lean)和[单树换算](Proof/R5ZCantorLiftFullSeed.lean)都在实际读写器上验证。弱侧计算[各行的收费和转交](Proof/R5ZFullReadYPrice.lean)，逆向[逐行分配并补表](Proof/R5ZFullWriteYPair.lean)。普通侧有[实际三遍及反演](Proof/R5ZFullBTPair.lean)，[两个目标](Proof/R5ZFullPairRankNative.lean)均为严格低于 3211 的标准表。换树中没有偶头调用。整词出口有[普通侧反向提议和正向复核](Proof/R5ZCantorLiftFullAtom.lean)。
+
+**两行的绝对等秩仍待证明。** 对应的两个弱侧词已经[校准](Proof/R5ZFullPairRankBridge.lean)为带提升 1-Y 的 (1,3,9) 与 (1,4)。更一般地，任意 <i>n</i> ≥ 1 时，弱侧 (1,4)[<i>n</i>] 的秩等于 1-Y 的 (1,<i>n</i>+2) 的秩，见[整数位置证明](Proof/R5ZFullPairRankInteger.lean)及[双向标准化](Proof/R5ZFullPairRankPosition.lean)。普通侧的对应位置参见 HZY 的[整数篇](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L5-L32)。[第二行的等秩判据](Proof/R5ZFullPairRankSpectrum.lean#L44-L65)还需要普通侧的序嵌入和各支的可证良序覆盖。
+
+[弱侧读树和两向换树](Proof/R5ZFullReadY.lean)覆盖所有 <i>n</i> ≥ 2，森林预算为 2<i>n</i>+3。此处[约化写回](Proof/R5ZFullWriteY.lean)使用已知的复制次数。上述两个例子的逐行写回使用固定递归深度，本版只在这两个满价输入上主张整词往返。
+
+[实际整词的有限预算定理](Proof/R5ZCantorLiftExecution.lean)给出条件式的全域结论。若两端满足上述稳定头判据，整词正向、反向的成功图都恰是等秩关系。每份有限等秩列表都可以共用一个足够大的预算。没有对所有输入给出一个固定预算。
 
 ## 已证明的五个严格初段
 
@@ -52,7 +69,7 @@
 在[完成构建](BUILD.md)后，可将以下内容保存为 `Example.lean`，用 `LEAN_PATH="$PWD/.build/proof:$PWD/.build/upstream:$LIBS" lean Example.lean` 运行。
 
 ```lean
-import R5ZCantorLiftLineGraph
+import R5ZCantorLiftFullRun
 import R5ZYLiftPosition
 open R5Z.Cantor.Queries.Seven
 
@@ -85,13 +102,24 @@ def seedRound (x : List Nat) := (ordinaryOf x).bind weakOf
 #eval seedRound [1,5,2,6]
 #eval [[1,3,9],[1,3,10]].map weak.blocks
 #eval [[4,9,23],[4,9,24]].map (fun x => (R5ZStableScanY.read x).isNone)
+
+open R5Z.Cantor.Queries.LiftRun.Full
+
+def fullRound (x : List Nat) := (toOrdinary 1 x).bind (toWeak 1)
+
+#eval fullRound [1,3,9]
+#eval fullRound [1,3,10]
+#eval fullRound [1,4]
+#eval fullRound [1,3,10,37]
 ```
 
 前两项返回含原词的 `some`，第三项返回 `none`。[最小实头上的一致性](Proof/R5ZCantorSevenHead.lean)还保证，任何一对在两端最小实头上给出正确值的头程序，接入同一外层后都会在第二个初段上得到相同答案。
 
 `liftRound` 执行两侧的升层程序，碰到需要单独解析的稳定头便返回 `none`。前三次调用展示了两枚旧端点及后继项的往返。第四次输入 (1,2,4,8) 时触发了这个人为选定的停止条件。
 
-`seedRound` 的四项均返回含原词的 `some`。最后两项分别列出两个子项的字母和本版读树器的停止标记 `[true, true]`。
+`seedRound` 的四项均返回含原词的 `some`。接下来两项分别列出两个子项的字母和简单收费读树器的停止标记 `[true, true]`。
+
+`fullRound` 前三项返回含原词的 `some`。最后一个输入的树在本版的普通侧分支中尚无对应写法，返回 `none`。
 
 ## 真实升层保证覆盖到哪里
 
