@@ -1,0 +1,93 @@
+import R5ZTowerTermOuter
+
+namespace R5ZTowerTerm
+open R5Z.Cantor.Queries R5ZHeadWF R5ZTipDepth
+open LiftRun (yRun bRun)
+open LiftRun.Tower (yPort bPort toOrdinary toWeak)
+open R5Z.Cantor.Weak (Word)
+open BTBMS (Forest)
+open R5ZFullTerm (budgetY budgetB)
+open R5ZOuterFuel.Native (approxY approxBT)
+set_option maxHeartbeats 2300000
+
+variable {x : Word} {y : Forest} {n : ℕ}
+
+def probeY (n : ℕ) (x : Word) := if readyY n x then some (toOrdinary n x) else none
+def probeBT (n : ℕ) (y : Forest) := if readyBT n y then some (toWeak n y) else none
+
+theorem probeY_eq (n : ℕ) (x : Word) : probeY n x = if readyY n x then some (finalY x) else none := by
+  unfold probeY; split
+  · next h => rw [word_eq h]
+  rfl
+
+theorem probeBT_eq (n : ℕ) (y : Forest) : probeBT n y = if readyBT n y then some (finalBT y) else none := by
+  unfold probeBT; split
+  · next h => rw [reverse_eq h]
+  rfl
+
+private theorem no_success {X Z : Type} {u : X} {f : X → Option Z} {g : ℕ → X → Option Z}
+    (a : R5ZOuterFuel.Approximates g f) : f u = none ↔ ∀ m, g m u = none := by
+  simp only [Option.eq_none_iff_forall_not_mem,Option.mem_def]
+  exact ⟨fun h m z e => h z ((a.graph u z).mpr ⟨m,e⟩),fun h z e => by
+    obtain ⟨m,k⟩ := (a.graph u z).mp e
+    exact h m z k⟩
+
+theorem probeY_reject : probeY n x = some none ↔ readyY n x = true ∧ ∀ m, toOrdinary m x = none := by
+  have g : finalY x = none ↔ ∀ m, toOrdinary m x = none := no_success (approxY yPort bPort)
+  rw [probeY_eq,←g]; split <;> simp_all
+
+theorem probeBT_reject : probeBT n y = some none ↔ readyBT n y = true ∧ ∀ m, toWeak m y = none := by
+  have g : finalBT y = none ↔ ∀ m, toWeak m y = none := no_success (approxBT yPort bPort)
+  rw [probeBT_eq,←g]; split <;> simp_all
+
+/-- 原始普通输入先验 Cut。域外无需对未检查的递归调用作任何假设。 -/
+def rawBudget (y : Forest) := if R5ZPaste.check y then budgetBT y else 0
+def checkedBT (n : ℕ) (y : Forest) := if R5ZPaste.check y then probeBT n y else some none
+
+def decideY (x : Word) := toOrdinary (budgetY x) x
+def decideBT (y : Forest) := if R5ZPaste.check y then toWeak (budgetBT y) y else none
+
+theorem word_done (l : budgetY x ≤ n) : probeY n x = some (decideY x) := by
+  rw [probeY_eq,if_pos (enoughWord x l),decideY,(outerY x le_rfl).2]
+
+theorem raw_done (l : rawBudget y ≤ n) : checkedBT n y = some (decideBT y) := by
+  unfold checkedBT decideBT
+  unfold rawBudget at l
+  split
+  · next h =>
+    rw [if_pos h] at l
+    have v := native_ready (R5ZPaste.check_iff.mp h)
+    rw [probeBT_eq,if_pos (passes v l).1,(outerBT v le_rfl).2.2]
+  rfl
+
+theorem decideY_graph : decideY x = some y ↔ ∃ m, toOrdinary m x = some y := by
+  rw [decideY,(outerY x le_rfl).2]
+  exact (approxY yPort bPort).graph x y
+
+theorem decideBT_graph : decideBT y = some x ↔ R5ZSupportBT.Native y ∧ ∃ m, toWeak m y = some x := by
+  unfold decideBT
+  split
+  · next h =>
+    have v := R5ZPaste.check_iff.mp h
+    rw [(outerBT (native_ready v) le_rfl).2.2,and_iff_right v]
+    exact (approxBT yPort bPort).graph y x
+  next h => simp [mt R5ZPaste.check_iff.mpr h]
+
+theorem decideBT_reject : decideBT y = none ↔
+    ¬ R5ZSupportBT.Native y ∨ ∀ m, toWeak m y = none := by
+  by_cases v : R5ZSupportBT.Native y
+  · rw [decideBT,if_pos (R5ZPaste.check_iff.mpr v),(outerBT (native_ready v) le_rfl).2.2,
+      or_iff_right (not_not.mpr v)]
+    exact no_success (approxBT yPort bPort)
+  simp [decideBT,mt R5ZPaste.check_iff.mp v,v]
+
+theorem outside (h : R5ZPaste.check y = false) : rawBudget y = 0 ∧ decideBT y = none ∧
+    ∀ w, ¬ R5Translator.EqualRank w y := by
+  refine ⟨by simp [rawBudget,h],by simp [decideBT,h],?_⟩
+  rintro _ ⟨_,t,_,rfl,_⟩
+  exact Bool.false_ne_true (h.symm.trans (R5ZPaste.check_iff.mpr ⟨t,rfl⟩))
+
+theorem rechecked (e : decideBT y = some x) : decideY x = some y := by
+  obtain ⟨_,m,h⟩ := decideBT_graph.mp e
+  exact decideY_graph.mpr ⟨m,(checked.mp h).2⟩
+end R5ZTowerTerm
