@@ -16,6 +16,12 @@
 
 由此得到的[全域条件定理](Proof/R5ZCantorLiftBridge.lean#L44)和[外层定理](Proof/R5ZCantorHeadNative.lean#L49-L67)给出双向成功当且仅当两端标准且等秩，同时确定定义域并保证严格保序。仍待核查一般稳定头的满价和转交、偶头内部调用界以及普通侧多处改写的逆向恢复。
 
+### 怎样处理首个尚未配对的稳定头
+
+依照 zball [第 11.5 节](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L893-L944)，两侧都保留原来的名字编号，按稳定头的顺序取[已配初段的并](Proof/R5ZCantorLiftFrontierUnion.lean)。在两侧截点之前，[式 (11.8)](Proof/R5ZCantorLiftFrontierPaired.lean#L19-L32)把已有配对延伸到此前所有许可实头，保留支撑和局部换名。某侧已经用尽时，取该侧全段。
+
+对首个未配头，如果每项回调都落到严格较早的许可头，就能给[这一组请求](Proof/R5ZCantorLiftFrontierCalls.lean)取共同的执行预算。两侧分别用有限旧表试算。[相遇引理](Proof/R5ZCantorLiftFrontierStep.lean)证明，只要两个候选都合格、高于旧段，而且交叉比较保持严格次序，它们就恰好互译。[全域推论](Proof/R5ZCantorLiftFrontierNative.lean#L14-L40)仍需在一般读写和收费规则上验证这些条件。
+
 ## 共尾种子和两种展开的分歧
 
 对任意自然数 <i>k</i>，外部父号从 1 开始，第二列只含一个头。它的附高先放 <i>k</i> 列双裸，再放一列单裸。于是有
@@ -46,7 +52,7 @@
 
 两端的[分支选择](Proof/R5ZCantorLiftFullPort.lean)、[满价换树](Proof/R5ZCantorLiftFullHead.lean)和[单树换算](Proof/R5ZCantorLiftFullSeed.lean)都在实际读写器上验证。弱侧计算[各行的收费和转交](Proof/R5ZFullReadYPrice.lean)，逆向[逐行分配并补表](Proof/R5ZFullWriteYPair.lean)。普通侧有[实际三遍及反演](Proof/R5ZFullBTPair.lean)，[两个目标](Proof/R5ZFullPairRankNative.lean)均为严格低于 3211 的标准表。换树中没有偶头调用。整词出口有[普通侧反向提议和正向复核](Proof/R5ZCantorLiftFullAtom.lean)。
 
-**这两行在本版的直接结论是整词往返。** 对应的两个弱侧词已经[校准](Proof/R5ZFullPairRankBridge.lean)为带提升 1-Y 的 (1,3,9) 与 (1,4)。更一般地，任意 <i>n</i> ≥ 1 时，弱侧 (1,4)[<i>n</i>] 的秩等于 1-Y 的 (1,<i>n</i>+2) 的秩，见[整数位置证明](Proof/R5ZFullPairRankInteger.lean)及[双向标准化](Proof/R5ZFullPairRankPosition.lean)。普通侧的对应位置参见 HZY 的[整数篇](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L5-L32)。
+**两行均已证明整词往返，第二行还证明了[绝对等秩](Proof/R5ZCantorLiftTowerExact.lean#L32-L33)。** 对应的两个弱侧词已经[校准](Proof/R5ZFullPairRankBridge.lean)为带提升 1-Y 的 (1,3,9) 与 (1,4)。更一般地，任意 <i>n</i> ≥ 1 时，弱侧 (1,4)[<i>n</i>] 的秩等于 1-Y 的 (1,<i>n</i>+2) 的秩，见[整数位置证明](Proof/R5ZFullPairRankInteger.lean)及[双向标准化](Proof/R5ZFullPairRankPosition.lean)。普通侧的对应位置参见 HZY 的[整数篇](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L5-L32)。
 
 ## 弱侧 (1,4) 的全部基本列子项
 
@@ -70,19 +76,33 @@
 
 > <i>T</i><sub>j+1</sub> < <i>B</i><sub>j</sub> < <i>T</i><sub>j+2</sub>。
 
-因此没有任何两支重合。两列都逼近同一个母项秩，且 [ρ(<i>b</i><sub>i</sub>) < <i>R</i>(<i>B</i><sub>i</sub>)](Proof/R5ZCantorLiftTowerSeparate.lean#L35-L51)。这里 ρ 是弱侧的绝对秩，<i>R</i> 是普通侧的绝对秩。关于译表本身，[已经证明的双边估计](Proof/R5ZCantorLiftTowerRank.lean#L18-L28)为
+因此没有任何两支重合。两列都逼近同一个母项秩，且 [ρ(<i>b</i><sub>i</sub>) < <i>R</i>(<i>B</i><sub>i</sub>)](Proof/R5ZCantorLiftTowerSeparate.lean#L35-L51)。这里 ρ 是弱侧的绝对秩，<i>R</i> 是普通侧的绝对秩。
 
-> ρ(<i>b</i><sub>k+2</sub>) ≤ <i>R</i>(<i>T</i><sub>k+2</sub>) < ρ(<i>b</i><sub>2k+62</sub>)。
+### 每一支的绝对秩
 
-左侧不等式采用 HZY [从 Y 到普通表的论证](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L33-L72)。[原生切割](Proof/R5ZHZYCut.lean)和[山图比较](Proof/R5ZHZYMountainJoint.lean#L13-L30)也给出 ρ(1,3,9) ≤ <i>R</i>(`(0)(S,1)`)。对第 0、1 支，程序输出与输入[已经等秩](Proof/R5ZCantorLiftTowerChildren.lean#L35-L39)。本版对其余各支和 (1,3,9) 只收录单向界。严格递增且有共同上确界的两列也可能逐项不同，上面的交错正是一个例子。
+**任意 <i>i</i> ≥ 0 都有 ρ(<i>b</i><sub>i</sub>) = <i>R</i>(<i>T</i><sub>i</sub>)。** [程序定理](Proof/R5ZCantorLiftTowerExact.lean#L15-L53)同时说明，固定一侧为该列的任一项时，另一侧的任意候选与它等秩，当且仅当程序确实返回这一候选。`Tower`、`Self` 的任意正预算以及 `Tower` 的自动预算都满足这条等价式。
 
-[反向论证](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L73-L131)用到了普通森林的附高限制和可证良序的覆盖。对每个固定 <i>k</i>，[等秩判据](Proof/R5ZCantorLiftTowerRank.lean#L45-L51)只需在 <i>T</i><sub>k+2</sub> 的无界多个取支下标上验证覆盖。[物理限制](Proof/R5ZHZYPhys.lean)和[原始递归筛选](Proof/R5ZHZYScr.lean)已给出。若反向界失败，[充分晚的每支](Proof/R5ZCantorLiftTowerChallenge.lean)都有满足筛选的反例模型与下降列。[排除反例的条件定理](Proof/R5ZCantorLiftTowerExclude.lean)将任务缩到一条选定的母列和一次合格的局部运行，仍须构造满足这些条件的表。对裸尾 (1,3,9)，[逐支同宽比较](Proof/R5ZHZYBareGap.lean#L93)不能直接给出等秩，另有[分段的充分条件](Proof/R5ZHZYBare.lean)。
+以第 2 支为例，弱岩浆 ω-Y 的 (1,3,10)、带提升 1-Y 的 (1,4) 和普通 `(0)(S,I)` 三者同秩。推广到每个 <i>k</i> ≥ 0，弱侧第 <i>k</i>+2 支、1-Y 的 (1,<i>k</i>+4) 和第二列有 <i>k</i>+1 个 `S` 再接一个 `I` 的普通表同秩。
+
+证明采用 HZY 关于整数点的[正向论证](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L33-L72)和[反向论证](https://github.com/hzyhhzy/column-ordinal-notations-hzy/blob/c661a684dab7905af3fdc3cc31ce1f1d77e7ade5/research/ordinal-comparisons-20261226/papers/y_btbms/integers.zh.md#L73-L131)。[原生切割](Proof/R5ZHZYCut.lean)和[山图比较](Proof/R5ZHZYMountainJoint.lean#L13-L30)给出弱侧秩不超过普通侧秩。反向先用[覆盖判据](Proof/R5ZCantorLiftTowerRank.lean#L45-L51)把问题缩到普通译表的无界多支。若反向不成立，[充分晚的每支](Proof/R5ZCantorLiftTowerChallenge.lean)都会给出一个反例模型。
+
+在同一份初表中，先让实付域为空，解出裸段，取得[中间切点](Proof/R5ZCantorLiftTowerMiddle.lean)。按时间戳归纳证明，[换用实际价格与排程](Proof/R5ZHZYM.lean)以后，这个切点以前的读取保持一致。由[有限块递归](Proof/R5ZHZYTrace.lean)得到的表满足[实际路线](Proof/R5ZHZYRoute.lean)和[两处次序检查](Proof/R5ZHZYPanel.lean)，因而[排除反例](Proof/R5ZCantorLiftTowerEquality.lean)。
+
+另一个词 (1,3,9) 的译表是 `(0)(S,1)`，末槽为裸槽。[已证的秩界](Proof/R5ZHZYMountainJoint.lean)为 ρ(1,3,9) ≤ <i>R</i>(`(0)(S,1)`)。上述整数点证明不覆盖这个末槽，反向界仍待证明。
 
 ### 程序能判定什么
 
 在上述稳定头上，[两侧的严格序和互逆](Proof/R5ZTowerBasis.lean)可以沿[实际升层调用](Proof/R5ZTowerBasisTransfer.lean)延拓。第 <i>n</i> 层取 1+<i>n</i> 的实头预算即可。这个集合包含任意高的头，中间仍有空缺。
 
 [自动预算](Proof/R5ZTowerTerm.lean)能区分本轮资源不足和所有预算都会失败。反向 `decideBT` 先核普通标准性及 `3211` 的严格界，再复查正向换算。弱侧的[标准词 (1,2,4,8)](Proof/R5ZTowerTermChecks.lean#L117-L123) 在 `Tower` 的每个预算下都会被拒绝。这界定了本版 Lean 程序的覆盖范围。未据此推断网页的行为。
+
+## 收费转交和低接
+
+zball [第 1.3 节](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L59-L80)给出的词 (1,3,10,11,2,5,15,24,51) 在弱侧读出实头 (4,9,24,38,79)。[实际收费](Proof/R5ZSelfReadYNative.lean)中，第 4 列发出的原价由第 5、6 列继续使用。[树的路径](Proof/R5ZSelfReadYTree.lean)依次为高接、低接、高接。[普通侧三遍](Proof/R5ZSelfPassBT.lean)和[读写包](Proof/R5ZSelfPacketBT.lean)给出普通译表 `(0)(S,I,1)`。
+
+沿高接边计数只能得到 2。把低接边也计入以后，[树深](Proof/R5ZCantorLiftSelfDepth.lean#L13-L39)为 4。[逐行写回](Proof/R5ZCantorLiftSelfHead.lean#L22-L45)至少需要 4 步，换树使用 11 步。这两个内部预算与整词调用时给的实头递归预算分别计算。
+
+`Self` 在[任意正预算](Proof/R5ZCantorLiftSelfRun.lean#L13-L26)下都能将这一对逐字还原，并在相同预算下[保留 `Tower` 的每次成功换算](Proof/R5ZCantorLiftSelfRun.lean#L41-L61)。`Tower` 本身[在两个方向的所有预算下都拒绝这一对](Proof/R5ZSelfTermStrict.lean#L82-L108)。这证明了可处理输入的严格扩张。此例的绝对等秩尚待证明。
 
 [实际整词的有限预算定理](Proof/R5ZCantorLiftExecution.lean)给出条件式的全域结论。若两端满足上述稳定头判据，整词正向、反向的成功图都恰是等秩关系。每份有限等秩列表都可以共用一个足够大的预算。没有对所有输入给出一个固定预算。
 
@@ -103,7 +123,8 @@
 在[完成构建](BUILD.md)后，可将以下内容保存为 `Example.lean`，用 `LEAN_PATH="$PWD/.build/proof:$PWD/.build/upstream:$LIBS" lean Example.lean` 运行。
 
 ```lean
-import R5ZCantorLiftTowerSeparate
+import R5ZCantorLiftTowerExact
+import R5ZSelfTermStrict
 import R5ZYLiftPosition
 open R5Z.Cantor.Queries.Seven
 
@@ -153,6 +174,13 @@ def towerRound (x : List Nat) :=
 #eval towerRound [1,3,10,37,151]
 #eval R5ZTowerTerm.decideBT (LiftRun.Tower.output 3)
 #eval R5ZTowerTerm.decideY [1,2,4,8] |>.isNone
+
+#eval towerRound R5ZSelfReadY.original
+#eval (LiftRun.Self.toOrdinary 1 R5ZSelfReadY.original).bind (LiftRun.Self.toWeak 1)
+#eval (R5ZSelfTerm.decideBT R5ZSelfPassBT.B₀).bind R5ZSelfTerm.decideY == some R5ZSelfPassBT.B₀
+
+example (i : Nat) : R5Translator.EqualRank (R5ZYLiftPosition.b i) (LiftRun.Tower.output i) :=
+  LiftRun.Tower.equal_all i
 ```
 
 前两项返回含原词的 `some`，第三项返回 `none`。[最小实头上的一致性](Proof/R5ZCantorSevenHead.lean)还保证，任何一对在两端最小实头上给出正确值的头程序，接入同一外层后都会在第二个初段上得到相同答案。
@@ -161,7 +189,9 @@ def towerRound (x : List Nat) :=
 
 `seedRound` 的四项均返回含原词的 `some`。接下来两项分别列出两个子项的字母和简单收费读树器的停止标记 `[true, true]`。
 
-`fullRound` 前三项返回含原词的 `some`。第 3 支 (1,3,10,37) 需要同一列中的两个 `S`，这个分支返回 `none`。`towerRound` 对第 3、4 支都能恢复原词。随后用自动预算从第 3 支的译表读回 (1,3,10,37)。最后检查 (1,2,4,8) 的拒绝，结果为 `true`。
+`fullRound` 前三项返回含原词的 `some`。第 3 支 (1,3,10,37) 需要同一列中的两个 `S`，这个分支返回 `none`。`towerRound` 对第 3、4 支都能恢复原词。随后用自动预算从第 3 支的译表读回 (1,3,10,37)。对 (1,2,4,8) 的拒绝检查返回 `true`。
+
+收费转交例在 `towerRound` 下返回 `none`，在 `Self` 下返回含原词的 `some`。最后从普通表出发，用自动预算核对往返，结果为 `true`。末尾的 `example` 检查任意支号的等秩定理。
 
 ## 真实升层保证覆盖到哪里
 

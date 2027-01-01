@@ -24,7 +24,8 @@ zball-bz 提出了[双向算法](https://github.com/zball-bz/BTBMS-OmegaY-Conver
 - [两位种子](Proof/R5ZCantorLiftCofinal.lean) (1,<i>k</i>+3) 在整个弱侧共尾，包含 (1,3)、(1,4)。在单树读写分支上，程序能双向处理全部种子，还允许在同一康托尔正规式中[混合不同高度的种子和已证低段的 ε 叶](Proof/R5ZCantorLiftLineGraph.lean)。
 - 按弱侧标准父词的字典序，[两套展开最早分歧于 (1,4)](Proof/R5ZYLiftPositionWeak.lean#L11)。复制两次时，1-Y 得 (1,3,9)，弱岩浆 ω-Y 得 (1,3,10)。弱侧此后[每条基本列子项都触发稳定头解析](Proof/R5ZYLiftPosition.lean#L59)。
 - [提升后的整列互译](Proof/R5ZCantorLiftTowerAll.lean)覆盖弱侧 (1,4) 的每一支。程序从两端的原始输入出发，逐字还原，[严格保持整列的次序](Proof/R5ZCantorLiftTowerChildren.lean#L32-L55)。记第 <i>i</i> 支的译表为 <i>T</i><sub>i</sub>，普通侧对应母项的第 <i>j</i> 支为 <i>B</i><sub>j</sub>。两列[严格交错](Proof/R5ZCantorLiftTowerSeparate.lean)，<i>T</i><sub>j+1</sub> < <i>B</i><sub>j</sub> < <i>T</i><sub>j+2</sub>。同号取支永远不会得到该支的译表。
-- [绝对秩的一个方向](Proof/R5ZHZYMountainJoint.lean)已经证明。每个弱侧子项及 (1,3,9) 的秩都不超过程序输出的秩。本版还给出第 0、1 支的等秩证明。
+- **[每支与自己的译表等秩](Proof/R5ZCantorLiftTowerExact.lean#L15-L38)。** 对任意支号，正反程序[恰好算出唯一的等秩项](Proof/R5ZCantorLiftTowerExact.lean#L41-L53)。这包括 (1,3,10)。另一个词 (1,3,9) 的[一向秩界](Proof/R5ZHZYMountainJoint.lean)已证，反向仍待证明。
+- zball 的[收费转交例](https://github.com/zball-bz/BTBMS-OmegaY-Converter/blob/8218343701c6a49ff18ef955a93a1a07ea7631c7/PROOF.md#L59-L80) (1,3,10,11,2,5,15,24,51) 现在也能[双向逐字还原](Proof/R5ZCantorLiftSelfRun.lean#L13-L26)。该例的绝对等秩仍待证明。
 - [任意正复制次数的秩](Proof/R5ZFullPairRankPosition.lean)已经在两套 Y 之间对齐。弱岩浆 ω-Y 的 (1,4)[<i>n</i>] 与带提升 1-Y 的 (1,<i>n</i>+2) 同秩。
 - 只使用最小双裸字母时，[准确范围](Proof/R5ZCantorQueryFirst.lean#L102)是两侧所有秩低于 ε<sub>ω</sub> 的标准项。
 - 允许最小实头构成任意有限深度的树时，[双向互逆、严格保序和逐项等秩](Proof/R5ZCantorSevenDomain.lean#L21-L66)恰好覆盖弱词 (1,2,4,7) 以下及其[普通侧对应点](Proof/R5ZCantorSeventh.lean#L14-L18)以下的全部标准项。这个程序已能处理[秩为 ε<sub>ω</sub> 的 (1,2,4,5)](Proof/R5ZCantorSevenLimit.lean#L72-L98)。
